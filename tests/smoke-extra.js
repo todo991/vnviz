@@ -81,6 +81,14 @@ const checks = [
     await p.evaluate(() => localStorage.removeItem('vnviz-watch'));
     return pressed === 'true' && rows === 'FPT,VIC' && /FPT/.test(lg) && /VIC/.test(lg) && cvOk && /P\/E/.test(mt) && evCodes.every(c => c === 'FPT' || c === 'VIC');
   }],
+  ['Fix: chuyển nhanh giữa hai mã không hiện cổ đông của mã trước', async (p) => {
+    const ctx = await p.context().browser().newContext(); const q = await ctx.newPage();
+    await q.route('**/data/holders/F.json', async r => { await new Promise(res => setTimeout(res, 2500)); r.continue(); });
+    await q.goto(p.url().split('#')[0] + '#ma-FPT'); await q.waitForSelector('#hold', {state: 'attached', timeout: 15000});
+    await q.evaluate(() => { location.hash = 'ma-HPG'; }); await q.waitForTimeout(3500);
+    const t = await q.textContent('#hold'); await ctx.close();
+    return !t.includes('Trương Gia Bình');
+  }],
 ];
 checks.views = ['nganh', 'lich', 'theo-doi'];
 module.exports = checks;

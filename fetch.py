@@ -137,7 +137,9 @@ def rsi(xs, n=14):
         d = xs[i] - xs[i - 1]
         g = (g * (n - 1) + max(d, 0)) / n
         l = (l * (n - 1) + max(-d, 0)) / n
-    return 100.0 if l == 0 else 100 - 100 / (1 + g / l)
+    if l == 0:
+        return 50.0 if g == 0 else 100.0
+    return 100 - 100 / (1 + g / l)
 
 
 def perf(cl, dates, back_days=None, since=None):

@@ -12,7 +12,14 @@ def foreign_summary(rows):
     tot = last.get("totalRoom") or 0
     return {"fnet": last.get("netVal") or 0, "fbuy": last.get("buyVal") or 0, "fsell": last.get("sellVal") or 0,
             "f5": sum(net[-5:]), "f20": sum(net[-20:]),
-            "room": (last.get("currentRoom") or 0) / tot * 100 if tot else None}
+            "room": _room(last.get("currentRoom") or 0, tot)}
+
+
+def _room(cur, tot):
+    """Room ngoại còn lại (% room); None khi dữ liệu nguồn vô lý."""
+    if not tot or cur < 0 or cur > tot:
+        return None
+    return cur / tot * 100
 
 
 SIGNALS = {
@@ -102,6 +109,8 @@ def detect(rows):
     o = [r[1] or r[4] for r in rows]; h = [r[2] or r[4] for r in rows]; l = [r[3] or r[4] for r in rows]
     c = [r[4] for r in rows]; v = [r[5] or 0 for r in rows]
     out = []
+    # mã ít thanh khoản: giá đứng/nhảy vì không ai giao dịch, không phải tín hiệu
+    liquid = n >= 20 and sum(v[-20:]) / 20 >= 10000 and sum(1 for x in v[-20:] if x > 0) >= 15
     if n >= 21:
         avg = sum(v[-21:-1]) / 20
         volok = avg > 0 and v[-1] > 1.5 * avg
@@ -114,7 +123,7 @@ def detect(rows):
             out.append("cross20up")
         if c[-2] >= s20[-2] and c[-1] < s20[-1]:
             out.append("cross20dn")
-    if n >= 20:
+    if liquid:
         lo20 = min(l[-20:])
         if lo20 > 0 and (max(h[-20:]) - lo20) / lo20 < 0.08:
             out.append("squeeze")
@@ -124,15 +133,15 @@ def detect(rows):
             out.append("golden")
         if _crossed(s200, s50, 5):
             out.append("death")
-    if _double(h, l, c, True):
+    if liquid and _double(h, l, c, True):
         out.append("doubletop")
-    if _double(h, l, c, False):
+    if liquid and _double(h, l, c, False):
         out.append("doublebottom")
-    if o[-1] > h[-2] * 1.02:
+    if liquid and o[-1] > h[-2] * 1.02:
         out.append("gapup")
-    if o[-1] < l[-2] * 0.98:
+    if liquid and o[-1] < l[-2] * 0.98:
         out.append("gapdn")
-    if n >= 60:
+    if n >= 240:
         if h[-1] > max(h[-250:-1]):
             out.append("newhigh")
         if l[-1] < min(l[-250:-1]):
@@ -164,7 +173,12 @@ def normalize_event(raw):
 
 def top_holders(rows, n=15):
     """Cổ đông lớn / ban lãnh đạo, sắp theo tỷ lệ sở hữu giảm dần (thiếu tỷ lệ xếp cuối)."""
-    rows = sorted(rows, key=lambda r: -(r.get("ownershipPct") if r.get("ownershipPct") is not None else -1))
+    latest = {}
+    for r in rows:  # nguồn có bản ghi trùng và cũ: giữ bản mới nhất cho mỗi tên
+        k = " ".join((r.get("shareholderName") or "").lower().split())
+        if k not in latest or (r.get("effectiveDate") or "") > (latest[k].get("effectiveDate") or ""):
+            latest[k] = r
+    rows = sorted(latest.values(), key=lambda r: -(r.get("ownershipPct") if r.get("ownershipPct") is not None else -1))
     return [{"name": (r.get("shareholderName") or "").strip(), "role": (r.get("roleType") or "").strip(),
              "type": r.get("shareholderType"), "shares": r.get("numberOfShares"), "pct": r.get("ownershipPct"),
              "date": r.get("effectiveDate")} for r in rows[:n]]

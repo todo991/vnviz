@@ -607,9 +607,10 @@ function viewQuote(code) {
   <p class="muted" style="font-size:13px">Xem thêm báo cáo tài chính trên <a href="https://dstock.vndirect.com.vn/tong-quan/${encodeURIComponent(s.c)}" target="_blank" rel="noopener">VNDirect dstock</a>.</p>`;
   rowLinks();
   { const b = $('#star'); starBtn(b); b.onclick = () => { togW(code); starBtn(b); }; }
-  loadEvents().then(ev => { const a = ev.filter(e => e.c === code), box = $('#evp'); if (!a.length || !box) return;
+  const evBox = $('#evp'), holdBox = $('#hold');
+  loadEvents().then(ev => { const a = ev.filter(e => e.c === code), box = evBox; if (!a.length || !document.body.contains(box)) return;
     box.innerHTML = `<section class="panel" style="margin-top:14px"><h2>Sự kiện quyền</h2>${a.map(e => `<div class="evrow"><span>${fmtDate(e.d)}</span><span class="evl ev-${esc(e.type)}">${esc(e.label)}</span><span class="evn">${esc(e.note)}</span><span class="num">${esc(evValue(e))}</span></div>`).join('')}</section>`; });
-  loadHolders(code).then(hh => { const a = hh[code] || [], box = $('#hold'); if (!a.length || !box) return;
+  loadHolders(code).then(hh => { const a = hh[code] || [], box = holdBox; if (!a.length || !document.body.contains(box)) return;
     const mx = Math.max(...a.map(x => x.pct || 0), 1);
     box.innerHTML = `<section class="panel" style="margin-top:14px;padding:14px 0 0"><h2 style="padding:0 14px">Cổ đông lớn và ban lãnh đạo</h2><div class="scroll"><table><thead><tr><th>Tên</th><th>Vai trò</th><th class="num">Số cổ phiếu</th><th style="min-width:160px">Tỷ lệ sở hữu</th><th class="num">Cập nhật</th></tr></thead><tbody>${a.map(x => `
       <tr style="cursor:default"><td class="name">${esc(x.name)}</td><td class="muted">${esc(x.role)}</td><td class="num">${F.int(x.shares)}</td><td><span class="own"><i style="width:${(x.pct || 0) / mx * 100}%"></i></span><span class="num">${x.pct == null ? '—' : n2.format(x.pct) + '%'}</span></td><td class="num muted">${fmtDate(x.date)}</td></tr>`).join('')}</tbody></table></div></section>`; });

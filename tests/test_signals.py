@@ -34,7 +34,7 @@ if __name__ == "__main__":
     unittest.main()
 
 
-def bars(prices, vol=1000, last_vol=None):
+def bars(prices, vol=20000, last_vol=None):
     rows = [["2026-01-01", p, p, p, p, vol] for p in prices]
     if last_vol is not None:
         rows[-1][5] = last_vol
@@ -53,9 +53,9 @@ class Detect(unittest.TestCase):
 
     def test_breakout_needs_volume(self):
         base = [10.0] * 30
-        self.assertIn("breakout20", signals.detect(bars(base + [11.0], last_vol=3000)))
-        self.assertNotIn("breakout20", signals.detect(bars(base + [11.0], last_vol=1000)))
-        self.assertIn("breakdown20", signals.detect(bars(base + [9.0], last_vol=3000)))
+        self.assertIn("breakout20", signals.detect(bars(base + [11.0], last_vol=60000)))
+        self.assertNotIn("breakout20", signals.detect(bars(base + [11.0], last_vol=20000)))
+        self.assertIn("breakdown20", signals.detect(bars(base + [9.0], last_vol=60000)))
 
     def test_cross20(self):
         sig = signals.detect(bars([10.0] * 40 + [11.0]))
@@ -64,12 +64,12 @@ class Detect(unittest.TestCase):
 
     def test_gap_up(self):
         rows = bars([10.0] * 30)
-        rows.append(["2026-01-02", 10.5, 10.6, 10.4, 10.5, 1000])
+        rows.append(["2026-01-02", 10.5, 10.6, 10.4, 10.5, 20000])
         self.assertIn("gapup", signals.detect(rows))
         self.assertNotIn("gapdn", signals.detect(rows))
 
     def test_new_high_strict(self):
-        rising = [10 + i * 0.1 for i in range(100)]
+        rising = [10 + i * 0.1 for i in range(260)]
         self.assertIn("newhigh", signals.detect(bars(rising)))
         self.assertNotIn("newhigh", signals.detect(bars(rising + [rising[-1] - 1])))
 
@@ -144,3 +144,35 @@ class Holders(unittest.TestCase):
     def test_missing_pct_goes_last(self):
         rows = [self.raw("A", None), self.raw("B", 1.5)]
         self.assertEqual([h["name"] for h in signals.top_holders(rows)], ["B", "A"])
+
+
+class ReviewFixes(unittest.TestCase):
+    def test_illiquid_flat_stock_is_not_squeeze(self):
+        self.assertNotIn("squeeze", signals.detect(bars([10.0] * 60, vol=0)))
+        self.assertNotIn("squeeze", signals.detect(bars([10.0, 10.3] * 15, vol=500)))
+
+    def test_illiquid_gap_ignored(self):
+        rows = bars([10.0] * 30, vol=300)
+        rows.append(["2026-01-02", 10.5, 10.6, 10.4, 10.5, 300])
+        self.assertNotIn("gapup", signals.detect(rows))
+
+    def test_new_high_needs_a_year_of_history(self):
+        self.assertNotIn("newhigh", signals.detect(bars([10 + i * 0.1 for i in range(100)])))
+
+    def test_room_impossible_values_are_none(self):
+        self.assertIsNone(signals.foreign_summary([frow("2026-11-01", 0, cur=300, tot=100)])["room"])
+        self.assertIsNone(signals.foreign_summary([frow("2026-11-01", 0, cur=-5, tot=100)])["room"])
+
+    def test_holders_dedupe_keep_latest_per_name(self):
+        rows = [
+            {"shareholderName": "Nguyễn Minh Nhật", "roleType": "Chủ tịch", "ownershipPct": 4.32, "numberOfShares": 1, "effectiveDate": "2023-12-31"},
+            {"shareholderName": "Nguyễn Minh Nhật", "roleType": "Chủ tịch", "ownershipPct": 4.32, "numberOfShares": 1, "effectiveDate": "2023-12-31"},
+            {"shareholderName": "nguyễn minh nhật ", "roleType": "Chủ tịch", "ownershipPct": 3.0, "numberOfShares": 1, "effectiveDate": "2026-06-30"},
+            {"shareholderName": "SCIC", "roleType": "Cổ đông lớn", "ownershipPct": 3.5, "numberOfShares": 1, "effectiveDate": "2020-01-01"},
+        ]
+        out = signals.top_holders(rows)
+        self.assertEqual([(h["name"], h["pct"]) for h in out], [("SCIC", 3.5), ("nguyễn minh nhật", 3.0)])
+
+    def test_fetch_rsi_flat_is_50(self):
+        import fetch
+        self.assertEqual(fetch.rsi([10.0] * 30), 50.0)
