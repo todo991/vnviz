@@ -1,0 +1,88 @@
+# Cập nhật dữ liệu sau mỗi phiên giao dịch và xuất bản lên GitHub Pages.
+# 08:30 UTC = 15:30 giờ Việt Nam, thứ Hai đến thứ Sáu. Có thể chạy tay ở tab Actions.
+name: Cập nhật dữ liệu
+
+on:
+  schedule:
+    - cron: "30 8 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # tải CSV lên Releases
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Lưu đệm dữ liệu thô theo tháng: lần đầu tải toàn bộ từ 2013 (~25 phút), các lần sau chỉ tải tháng hiện tại.
+      - name: Khôi phục dữ liệu thô
+        uses: actions/cache/restore@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+
+      - name: Kiểm thử Python
+        run: python -m unittest discover -s tests
+
+      - name: Dữ liệu thị trường, sự kiện, cổ đông
+        run: python fetch.py
+
+      - name: Lịch sử đầy đủ và CSV
+        run: python fetch_full.py
+
+      - name: Lưu đệm dữ liệu thô
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+
+      - name: Dashboard một file
+        run: python build_single.py
+
+      - name: Chuẩn bị trang
+        run: |
+          mkdir -p _site
+          cp index.html app.css app.js lib.js _site/
+          rsync -a --exclude raw data _site/
+          cp dist/vnviz-dashboard.html _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Xuất bản GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
+
+      # Một bản phát hành "du-lieu-moi-nhat" luôn giữ CSV mới nhất; đầu mỗi tháng thêm một bản lưu theo tháng.
+      - name: Tải CSV lên Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files="export/vn_stock_prices_daily.csv.gz export/vn_foreign_trading_daily.csv.gz export/vn_indices_daily.csv.gz export/summary.json dist/vnviz-dashboard.html"
+          day=$(TZ=Asia/Ho_Chi_Minh date +%d/%m/%Y)
+          gh release view du-lieu-moi-nhat >/dev/null 2>&1 || \
+            gh release create du-lieu-moi-nhat --title "Dữ liệu mới nhất" --notes "Tự cập nhật sau mỗi phiên. Giá từ 2013, khối ngoại từ 08/2018, chỉ số từ 08/2017."
+          gh release upload du-lieu-moi-nhat $files --clobber
+          gh release edit du-lieu-moi-nhat --notes "Cập nhật ngày $day. Giá từ 2013, khối ngoại từ 08/2018, chỉ số từ 08/2017. Mô tả các cột: README.md của repo."
+          tag="du-lieu-$(TZ=Asia/Ho_Chi_Minh date +%Y-%m)"
+          gh release view "$tag" >/dev/null 2>&1 || \
+            gh release create "$tag" $files --title "Dữ liệu tháng $(TZ=Asia/Ho_Chi_Minh date +%m/%Y)" --notes "Bản lưu đầu tháng, cập nhật ngày $day."
