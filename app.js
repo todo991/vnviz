@@ -15,6 +15,8 @@ const F = {
   pc1: v => v == null ? '—' : n1.format(v) + '%',
   vol: v => v == null ? '—' : v >= 1e9 ? n2.format(v / 1e9) + ' tỷ' : v >= 1e6 ? n2.format(v / 1e6) + ' tr' : v >= 1e3 ? n1.format(v / 1e3) + ' N' : n0.format(v),
   vnd: v => v == null ? '—' : n0.format(v) + ' đ',
+  money: v => v == null ? '—' : (v < 0 ? '−' : v > 0 ? '+' : '') + F.vol(Math.abs(v)),
+  ty: v => v == null ? '—' : n1.format(v / 1e9),
 };
 const pc = v => v == null || v === 0 ? 'ref' : v > 0 ? 'up' : 'dn';
 const bc = s => !s.p || !s.ref ? 'ref' : s.ce && s.p >= s.ce ? 'ce' : s.fl && s.p <= s.fl ? 'fl' : s.p > s.ref ? 'up' : s.p < s.ref ? 'dn' : 'ref';
@@ -41,7 +43,7 @@ async function load() {
   }
   const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
   M = JSON.parse(new TextDecoder().decode(buf));
-  for (const s of M.stocks) BY[s.c] = s;
+  for (const s of M.stocks) { BY[s.c] = s; s.fnetMc = s.mc > 0 && s.fnet != null ? s.fnet / (s.mc * 1e9) * 100 : null; }
   $('#asof').textContent = 'phiên ' + fmtDate(M.asOf) + ', cập nhật ' + M.generated.replace('T', ' ') + ' (giờ Việt Nam)';
 }
 
@@ -61,7 +63,9 @@ function squarify(vals, x, y, w, h) {
   }
   return out;
 }
-const METRICS = {pct: ['1 phiên', 4], perfW: ['1 tuần', 8], perfM: ['1 tháng', 15], perfQ: ['3 tháng', 25], perfYTD: ['Từ đầu năm', 40], perfY: ['1 năm', 50]};
+const METRICS = {pct: ['1 phiên', 4], perfW: ['1 tuần', 8], perfM: ['1 tháng', 15], perfQ: ['3 tháng', 25], perfYTD: ['Từ đầu năm', 40], perfY: ['1 năm', 50],
+  fnetMc: ['Khối ngoại ròng phiên', .05, s => F.money(s.fnet), t => n2.format(t) + '%']};
+const mlabel = (m, s) => (METRICS[m][2] || (x => F.pct(x[m])))(s);
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 function heat(v, cap, s, metric) {
   if (metric === 'pct' && s) { const c = bc(s); if (c === 'ce') return 'rgb(150,45,190)'; if (c === 'fl') return 'rgb(14,128,170)'; }
@@ -73,7 +77,7 @@ function heat(v, cap, s, metric) {
 }
 function scaleHTML(metric) {
   const cap = METRICS[metric][1], st = [-1, -.66, -.33, 0, .33, .66, 1];
-  return '<div class="scale" aria-label="Thang màu">' + st.map(t => `<i style="background:${heat(t * cap, cap)}">${(t > 0 ? '+' : '') + n0.format(t * cap)}%</i>`).join('') + '</div>';
+  return '<div class="scale" aria-label="Thang màu">' + st.map(t => `<i style="background:${heat(t * cap, cap)}">${(t > 0 ? '+' : '') + (METRICS[metric][3] || (x => n0.format(x) + '%'))(t * cap)}</i>`).join('') + '</div>';
 }
 function drawMap(cv, list, metric, compact) {
   const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
@@ -104,7 +108,7 @@ function drawMap(cv, list, metric, compact) {
         g.fillStyle = '#fff'; g.font = `700 ${fs}px "Be Vietnam Pro",sans-serif`;
         const two = d > fs * 2.6 && fs >= 10;
         g.fillText(s.c, a + c / 2, b + d / 2 - (two ? fs * .45 : 0));
-        if (two) { g.font = `500 ${Math.max(9, fs * .55)}px "Be Vietnam Pro",sans-serif`; g.fillText(F.pct(s[metric]), a + c / 2, b + d / 2 + fs * .6); }
+        if (two) { g.font = `500 ${Math.max(9, fs * .55)}px "Be Vietnam Pro",sans-serif`; g.fillText(mlabel(metric, s), a + c / 2, b + d / 2 + fs * .6); }
       }
     });
   });
@@ -120,7 +124,7 @@ function bindMap(cv, metricFn) {
     const peers = M.stocks.filter(p => p.ind === s.ind && p.mc > 0).sort((a, b) => b.mc - a.mc).slice(0, 10);
     if (!peers.includes(s)) peers.push(s);
     tip.innerHTML = `<h3>${esc(s.c)} <span class="muted">${esc(s.ex)}</span></h3><div class="muted">${esc(s.n)}<br>${esc(s.sec)} › ${esc(s.ind)}</div>
-      <table><tbody>${peers.map(p => `<tr class="${p === s ? 'me' : ''}"><td>${esc(p.c)}</td><td class="num ${bc(p)}">${F.p(p.p)}</td><td class="num ${pc(p[m])}">${F.pct(p[m])}</td></tr>`).join('')}</tbody></table>`;
+      <table><tbody>${peers.map(p => `<tr class="${p === s ? 'me' : ''}"><td>${esc(p.c)}</td><td class="num ${bc(p)}">${F.p(p.p)}</td><td class="num ${pc(p[m])}">${mlabel(m, p)}</td></tr>`).join('')}</tbody></table>`;
     tip.hidden = false;
     const tw = tip.offsetWidth, th = tip.offsetHeight;
     tip.style.left = Math.min(innerWidth - tw - 8, e.clientX + 16) + 'px';
@@ -176,6 +180,8 @@ function viewHome() {
     ${miniTable('Tăng mạnh nhất', top(liq, (a, b) => b.pct - a.pct), 'vol', F.vol, 'KL')}
     ${miniTable('Giảm mạnh nhất', top(liq, (a, b) => a.pct - b.pct), 'vol', F.vol, 'KL')}
     ${miniTable('Giá trị giao dịch lớn nhất', top(traded, (a, b) => b.val - a.val), 'val', v => F.vol(v), 'GTGD')}
+    ${miniTable('Khối ngoại mua ròng', top(traded.filter(s => s.fnet > 0), (a, b) => b.fnet - a.fnet), 'fnet', F.money, 'NN ròng')}
+    ${miniTable('Khối ngoại bán ròng', top(traded.filter(s => s.fnet < 0), (a, b) => a.fnet - b.fnet), 'fnet', F.money, 'NN ròng')}
     ${miniTable('Khối lượng đột biến', top(liq.filter(s => s.relVol), (a, b) => b.relVol - a.relVol), 'relVol', v => n1.format(v) + '×', 'KL/TB20')}
     ${miniTable('Đỉnh 52 tuần mới', top(liq.filter(s => s.p >= s.hi52 * .995), (a, b) => b.pct - a.pct), 'hi52', F.p, 'Đỉnh 52T')}
     ${miniTable('Đáy 52 tuần mới', top(liq.filter(s => s.p <= s.lo52 * 1.005), (a, b) => a.pct - b.pct), 'lo52', F.p, 'Đáy 52T')}
@@ -212,6 +218,7 @@ const FILTERS = [
   {id: 's50', l: 'SMA 50', opts: [['Giá trên SMA50', s => s.sma50 > 0], ['Giá dưới SMA50', s => s.sma50 < 0]]},
   {id: 's200', l: 'SMA 200', opts: [['Giá trên SMA200', s => s.sma200 > 0], ['Giá dưới SMA200', s => s.sma200 < 0]]},
   {id: 'hi', l: 'Đỉnh/đáy 52 tuần', opts: [['Sát đỉnh, trong 5%', s => s.fromHi > -5], ['Cách đỉnh trên 30%', s => s.fromHi < -30], ['Cách đỉnh trên 50%', s => s.fromHi < -50], ['Sát đáy, trong 5%', s => s.fromLo < 5], ['Cao hơn đáy trên 50%', s => s.fromLo > 50]]},
+  {id: 'fn', l: 'Khối ngoại', opts: [['Mua ròng phiên', s => s.fnet > 0], ['Bán ròng phiên', s => s.fnet < 0], ['Mua ròng trên 10 tỷ', s => s.fnet > 1e10], ['Bán ròng trên 10 tỷ', s => s.fnet < -1e10], ['Mua ròng 5 phiên', s => s.f5 > 0], ['Bán ròng 5 phiên', s => s.f5 < 0], ['Mua ròng 20 phiên', s => s.f20 > 0], ['Bán ròng 20 phiên', s => s.f20 < 0], ['Room còn dưới 5%', s => s.room != null && s.room < 5]]},
   {id: 'beta', l: 'Beta', opts: [['Dưới 0,5', s => s.beta < .5], ['0,5–1', s => s.beta >= .5 && s.beta <= 1], ['Trên 1', s => s.beta > 1], ['Trên 1,5', s => s.beta > 1.5]]},
 ];
 const PRESETS = [
@@ -239,6 +246,8 @@ const C = {
   sma200: {h: 'SMA200', f: F.pct, k: s => pc(s.sma200)}, hi52: {h: 'Đỉnh 52T', f: F.p}, lo52: {h: 'Đáy 52T', f: F.p},
   fromHi: {h: 'Từ đỉnh', f: F.pct, k: s => pc(s.fromHi)}, fromLo: {h: 'Từ đáy', f: F.pct, k: s => pc(s.fromLo)},
   sh: {h: 'CP lưu hành', f: F.int}, ff: {h: 'Free float', f: F.pc1}, fo: {h: 'Sở hữu NN', f: F.pc1},
+  fnet: {h: 'NN ròng (tỷ)', f: F.ty, k: s => pc(s.fnet)}, fbuy: {h: 'NN mua (tỷ)', f: F.ty}, fsell: {h: 'NN bán (tỷ)', f: F.ty},
+  f5: {h: 'Ròng 5 phiên (tỷ)', f: F.ty, k: s => pc(s.f5)}, f20: {h: 'Ròng 20 phiên (tỷ)', f: F.ty, k: s => pc(s.f20)}, room: {h: 'Room còn lại', f: F.pc1},
 };
 const TABS = {
   ov: ['Tổng quan', ['c', 'n', 'ex', 'sec', 'mc', 'pe', 'p', 'pct', 'vol']],
@@ -246,6 +255,7 @@ const TABS = {
   pf: ['Hiệu suất', ['c', 'perfW', 'perfM', 'perfQ', 'perfH', 'perfYTD', 'perfY', 'vola', 'avgVol', 'relVol', 'p', 'pct']],
   te: ['Kỹ thuật', ['c', 'beta', 'rsi', 'sma20', 'sma50', 'sma200', 'hi52', 'lo52', 'fromHi', 'fromLo', 'p', 'pct']],
   ow: ['Sở hữu', ['c', 'n', 'mc', 'sh', 'ff', 'fo', 'avgVol', 'val', 'p', 'pct']],
+  fr: ['Khối ngoại', ['c', 'n', 'fnet', 'fbuy', 'fsell', 'f5', 'f20', 'fo', 'room', 'p', 'pct']],
 };
 const SP = 50;
 let scr = store.get('vnviz-scr', null) || {f: {}, tab: 'ov', sort: ['mc', -1], page: 0};
@@ -349,6 +359,9 @@ function viewQuote(code) {
   <section class="panel"><div class="bar2" style="margin:0 0 8px"><div class="seg" role="group" aria-label="Khoảng thời gian">${RANGES.map(r => `<button class="btn" data-r="${r[1]}">${r[0]}</button>`).join('')}</div>
     <span class="legend"><span><b style="background:#e39b2d"></b>SMA20</span><span><b style="background:#3d7fd9"></b>SMA50</span></span><span class="ohlc muted" id="ohlc" style="margin-left:auto"></span></div>
     <div class="chartwrap"><canvas id="ch" aria-label="Biểu đồ nến giá ${esc(s.c)}"></canvas></div></section>
+  <section class="panel" style="margin-top:14px"><h2>Khối ngoại</h2>
+    <div class="qmeta" style="margin-bottom:8px"><span>Mua <b>${F.vol(s.fbuy)}</b></span><span>Bán <b>${F.vol(s.fsell)}</b></span><span>Ròng phiên <b class="${pc(s.fnet)}">${F.money(s.fnet)}</b></span><span>Ròng 5 phiên <b class="${pc(s.f5)}">${F.money(s.f5)}</b></span><span>Ròng 20 phiên <b class="${pc(s.f20)}">${F.money(s.f20)}</b></span><span>Sở hữu NN <b>${F.pc1(s.fo)}</b></span><span>Room ngoại còn lại <b>${F.pc1(s.room)}</b></span></div>
+    <div class="chartwrap" style="height:180px"><canvas id="fch" aria-label="Giá trị mua bán ròng của khối ngoại 60 phiên"></canvas></div></section>
   <div class="grid qgrid">
     <section class="panel"><h2>Chỉ số cơ bản và kỹ thuật</h2><div class="kv">${kv.map(x => `<div><span>${x[0]}</span><b class="${x[2] || ''}">${x[1]}</b></div>`).join('')}</div></section>
     <section class="panel" style="padding:14px 0 0"><h2 style="padding:0 14px">Cùng nhóm ngành: ${esc(s.ind)}</h2><div class="scroll"><table><thead><tr><th>Mã</th><th>Tên</th><th class="num">Vốn hoá (tỷ)</th><th class="num">P/E</th><th class="num">P/B</th><th class="num">ROE</th><th class="num">1 năm</th><th class="num">Giá</th><th class="num">% phiên</th></tr></thead>
@@ -362,10 +375,27 @@ function viewQuote(code) {
   setR();
   const draw = () => drawChart(cv, data, qRange, hover);
   onResize(cv, draw);
-  loadHist(code).then(h => { if (!document.body.contains(cv)) return; data = (h[code] || []); if (!data.length) $('#ohlc').textContent = 'Chưa có dữ liệu lịch sử'; draw(); })
+  const fcv = $('#fch'); onResize(fcv, () => drawFlow(fcv, data));
+  loadHist(code).then(h => { if (!document.body.contains(cv)) return; data = (h[code] || []); if (!data.length) $('#ohlc').textContent = 'Chưa có dữ liệu lịch sử'; draw(); drawFlow(fcv, data); })
     .catch(() => { $('#ohlc').textContent = 'Không tải được lịch sử giá'; });
   cv.onmousemove = e => { if (!cv._x) return; const r = cv.getBoundingClientRect(); hover = cv._x(e.clientX - r.left); draw(); };
   cv.onmouseleave = () => { hover = -1; draw(); };
+}
+function drawFlow(cv, rows) {
+  const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (!W || !H || !rows || !rows.length) return;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const D = rows.slice(-60), n = D.length, R = 58, B = 20, PW = W - R - 4, PH = H - B - 6;
+  const mx = Math.max(1, ...D.map(r => Math.abs(r[6] || 0)));
+  const Y = v => 6 + PH / 2 - v / mx * PH / 2, X = i => 4 + (i + .5) * PW / n, bw = Math.max(1, PW / n * .7);
+  const up = col('up'), dn = col('dn'), ink = col('muted'), line = col('gridc');
+  g.strokeStyle = line; g.beginPath(); g.moveTo(4, Math.round(Y(0)) + .5); g.lineTo(4 + PW, Math.round(Y(0)) + .5); g.stroke();
+  D.forEach((r, i) => { const v = r[6] || 0; g.fillStyle = v >= 0 ? up : dn; const y = Y(Math.max(v, 0)); g.fillRect(X(i) - bw / 2, y, bw, Math.max(v ? 1 : 0, Math.abs(Y(v) - Y(0)))); });
+  g.fillStyle = ink; g.font = '12px "Be Vietnam Pro",sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  for (const v of [mx, 0, -mx]) g.fillText(F.money(v).replace('+', ''), W - R + 6, Y(v));
+  g.textAlign = 'center'; const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(PW / 90))));
+  for (let i = Math.floor(every / 2); i < n; i += every) g.fillText(D[i][0].slice(8, 10) + '/' + D[i][0].slice(5, 7), X(i), H - B / 2);
 }
 function drawChart(cv, rows, range, hover) {
   const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;

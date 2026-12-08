@@ -8,6 +8,7 @@ Chỉ dùng thư viện chuẩn của Python.
 """
 import json, os, sys, time, math, datetime as dt, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
+import signals
 
 BASE = "https://api-finfo.vndirect.com.vn/v4"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
@@ -67,15 +68,31 @@ def ratios(codes):
     return out
 
 
-def history(days):
+def month_ranges(days):
     end = dt.date.today()
-    start = end - dt.timedelta(days=days)
+    a = end - dt.timedelta(days=days)
     months = []
-    a = start
     while a <= end:
         b = min(end, (a.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1))
         months.append((a, b))
         a = b + dt.timedelta(days=1)
+    return months
+
+
+def foreign_history(days):
+    def job(m):
+        return get("foreigns", {"q": f"tradingDate:gte:{m[0]}~tradingDate:lte:{m[1]}~type:STOCK", "size": 100000,
+                                "fields": "code,tradingDate,netVal,buyVal,sellVal,currentRoom,totalRoom"})["data"]
+    by = {}
+    with ThreadPoolExecutor(4) as ex:
+        for part in ex.map(job, month_ranges(days)):
+            for r in part:
+                by.setdefault(r["code"], []).append(r)
+    return by
+
+
+def history(days):
+    months = month_ranges(days)
     def job(m):
         return get("stock_prices", {"q": f"date:gte:{m[0]}~date:lte:{m[1]}~type:STOCK", "size": 100000,
                                     "fields": "code,date,adOpen,adHigh,adLow,adClose,nmVolume,basicPrice,"
@@ -180,6 +197,8 @@ def main():
     print("3/4 Lịch sử giá…")
     hist = history(days)
     ih = index_history(days)
+    print("   khối ngoại…")
+    fh = foreign_history(days)
     print("4/4 Tính toán và ghi file…")
     as_of = max((v[-1]["date"] for v in hist.values() if v), default=None)
     stocks, hfiles = [], {}
@@ -199,6 +218,10 @@ def main():
                "last": last.get("date")}
         for k, v in rt.items():
             row[k] = v
+        fs = signals.foreign_summary(fh.get(c, []))
+        if fs and max(r["tradingDate"] for r in fh[c]) != as_of:
+            fs.update(fnet=0, fbuy=0, fsell=0)  # không giao dịch phiên mới nhất
+        row.update(fs)
         # đơn vị hiển thị: tỷ đồng cho vốn hoá; % cho các tỷ lệ
         if row.get("mc") is not None:
             row["mc"] = row["mc"] / 1e9
@@ -211,8 +234,10 @@ def main():
                 row[k] = r2(v, 2 if abs(v) < 1e6 else 0)
         stocks.append(row)
         if h:
+            fnet = {r["tradingDate"]: r.get("netVal") or 0 for r in fh.get(c, [])}
             hfiles.setdefault(c[0], {})[c] = [[r["date"], r2(r["adOpen"]), r2(r["adHigh"]), r2(r["adLow"]),
-                                               r2(r["adClose"]), int(r.get("nmVolume") or 0)] for r in h]
+                                               r2(r["adClose"]), int(r.get("nmVolume") or 0),
+                                               int(fnet.get(r["date"], 0))] for r in h]
     idx = {}
     for code, rows in ih.items():
         l = rows[-1]
