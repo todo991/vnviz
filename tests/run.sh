@@ -9,3 +9,5 @@ python3 -m http.server $PORT >/dev/null 2>&1 & SRV=$!
 trap 'kill $SRV' EXIT
 sleep 0.6
 node tests/smoke.js "http://localhost:$PORT"
+python3 build_single.py >/dev/null
+node tests/single.js

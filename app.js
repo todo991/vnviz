@@ -58,7 +58,6 @@ async function load() {
   M.signals = M.signals || {};
   FILTERS.find(f => f.id === 'sig').opts = Object.entries(M.signals).map(([k, l]) => [l, s => (s.sig || []).includes(k)]);
   for (const s of M.stocks) { BY[s.c] = s; s.fnetMc = s.mc > 0 && s.fnet != null ? s.fnet / (s.mc * 1e9) * 100 : null; }
-  $('#asof').textContent = 'phiên ' + fmtDate(M.asOf) + ', cập nhật ' + M.generated.replace('T', ' ') + ' (giờ Việt Nam)';
 }
 
 // ---------- treemap (squarified) ----------
