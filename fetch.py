@@ -3,11 +3,13 @@
 và xuất ra các file JSON tĩnh cho website VNViz.
 
 Chạy:  python3 fetch.py            (mặc định 1 năm lịch sử)
+       python3 fetch.py extras     (chỉ sự kiện quyền và cổ đông)
 Kết quả: data/market.json  +  data/hist/<A-Z>.json
 Chỉ dùng thư viện chuẩn của Python.
 """
 import json, os, sys, time, math, datetime as dt, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
+import signals
 
 BASE = "https://api-finfo.vndirect.com.vn/v4"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
@@ -67,15 +69,31 @@ def ratios(codes):
     return out
 
 
-def history(days):
+def month_ranges(days):
     end = dt.date.today()
-    start = end - dt.timedelta(days=days)
+    a = end - dt.timedelta(days=days)
     months = []
-    a = start
     while a <= end:
         b = min(end, (a.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1))
         months.append((a, b))
         a = b + dt.timedelta(days=1)
+    return months
+
+
+def foreign_history(days):
+    def job(m):
+        return get("foreigns", {"q": f"tradingDate:gte:{m[0]}~tradingDate:lte:{m[1]}~type:STOCK", "size": 100000,
+                                "fields": "code,tradingDate,netVal,buyVal,sellVal,currentRoom,totalRoom"})["data"]
+    by = {}
+    with ThreadPoolExecutor(4) as ex:
+        for part in ex.map(job, month_ranges(days)):
+            for r in part:
+                by.setdefault(r["code"], []).append(r)
+    return by
+
+
+def history(days):
+    months = month_ranges(days)
     def job(m):
         return get("stock_prices", {"q": f"date:gte:{m[0]}~date:lte:{m[1]}~type:STOCK", "size": 100000,
                                     "fields": "code,date,adOpen,adHigh,adLow,adClose,nmVolume,basicPrice,"
@@ -119,7 +137,9 @@ def rsi(xs, n=14):
         d = xs[i] - xs[i - 1]
         g = (g * (n - 1) + max(d, 0)) / n
         l = (l * (n - 1) + max(-d, 0)) / n
-    return 100.0 if l == 0 else 100 - 100 / (1 + g / l)
+    if l == 0:
+        return 50.0 if g == 0 else 100.0
+    return 100 - 100 / (1 + g / l)
 
 
 def perf(cl, dates, back_days=None, since=None):
@@ -168,8 +188,44 @@ def technicals(h):
     return t
 
 
+def fetch_events():
+    a, b = dt.date.today() - dt.timedelta(days=14), dt.date.today() + dt.timedelta(days=90)
+    rows = get("events", {"q": f"effectiveDate:gte:{a}~effectiveDate:lte:{b}~locale:VN", "size": 10000, "sort": "effectiveDate"})["data"]
+    ev = [e for e in (signals.normalize_event(r) for r in rows) if e]
+    ev.sort(key=lambda e: (e["d"], e["c"]))
+    with open(os.path.join(OUT, "events.json"), "w", encoding="utf-8") as f:
+        json.dump(ev, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"   {len(ev)} sự kiện")
+
+
+def fetch_holders():
+    codes = [r["code"] for r in get("stocks", {"q": "type:stock~floor:HOSE,HNX,UPCOM~status:listed", "size": 5000, "fields": "code"})["data"]]
+    def job(batch):
+        return get("shareholders", {"q": "code:" + ",".join(batch), "size": 20000})["data"]
+    by = {}
+    with ThreadPoolExecutor(4) as ex:
+        for rows in ex.map(job, [codes[i:i + 60] for i in range(0, len(codes), 60)]):
+            for r in rows:
+                by.setdefault(r["code"], []).append(r)
+    files = {}
+    for c, rows in by.items():
+        files.setdefault(c[0], {})[c] = signals.top_holders(rows)
+    os.makedirs(os.path.join(OUT, "holders"), exist_ok=True)
+    for k, v in files.items():
+        with open(os.path.join(OUT, "holders", f"{k}.json"), "w", encoding="utf-8") as f:
+            json.dump(v, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"   cổ đông của {len(by)} mã")
+
+
+def extras():
+    print("Sự kiện quyền…")
+    fetch_events()
+    print("Cổ đông lớn…")
+    fetch_holders()
+
+
 def main():
-    days = int(sys.argv[1]) if len(sys.argv) > 1 else 400
+    days = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 400
     os.makedirs(os.path.join(OUT, "hist"), exist_ok=True)
     print("1/4 Danh sách mã và ngành…")
     lst, secmap, sectors = stocks_and_sectors()
@@ -180,6 +236,8 @@ def main():
     print("3/4 Lịch sử giá…")
     hist = history(days)
     ih = index_history(days)
+    print("   khối ngoại…")
+    fh = foreign_history(days)
     print("4/4 Tính toán và ghi file…")
     as_of = max((v[-1]["date"] for v in hist.values() if v), default=None)
     stocks, hfiles = [], {}
@@ -199,6 +257,10 @@ def main():
                "last": last.get("date")}
         for k, v in rt.items():
             row[k] = v
+        fs = signals.foreign_summary(fh.get(c, []))
+        if fs and max(r["tradingDate"] for r in fh[c]) != as_of:
+            fs.update(fnet=0, fbuy=0, fsell=0)  # không giao dịch phiên mới nhất
+        row.update(fs)
         # đơn vị hiển thị: tỷ đồng cho vốn hoá; % cho các tỷ lệ
         if row.get("mc") is not None:
             row["mc"] = row["mc"] / 1e9
@@ -211,8 +273,11 @@ def main():
                 row[k] = r2(v, 2 if abs(v) < 1e6 else 0)
         stocks.append(row)
         if h:
-            hfiles.setdefault(c[0], {})[c] = [[r["date"], r2(r["adOpen"]), r2(r["adHigh"]), r2(r["adLow"]),
-                                               r2(r["adClose"]), int(r.get("nmVolume") or 0)] for r in h]
+            fnet = {r["tradingDate"]: r.get("netVal") or 0 for r in fh.get(c, [])}
+            hrows = [[r["date"], r2(r["adOpen"]), r2(r["adHigh"]), r2(r["adLow"]),
+                      r2(r["adClose"]), int(r.get("nmVolume") or 0), int(fnet.get(r["date"], 0))] for r in h]
+            hfiles.setdefault(c[0], {})[c] = hrows
+            row["sig"] = signals.detect(hrows) if fresh else []
     idx = {}
     for code, rows in ih.items():
         l = rows[-1]
@@ -221,7 +286,7 @@ def main():
                      "val": l.get("accumulatedVal"), "vol": l.get("accumulatedVol"),
                      "hist": [[r["date"], r["close"]] for r in rows]}
     market = {"asOf": as_of, "generated": dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).strftime("%Y-%m-%dT%H:%M"),
-              "source": "VNDirect finfo API", "sectors": sectors, "indices": idx, "stocks": stocks}
+              "source": "VNDirect finfo API", "signals": signals.SIGNALS, "sectors": sectors, "indices": idx, "stocks": stocks}
     with open(os.path.join(OUT, "market.json"), "w", encoding="utf-8") as f:
         json.dump(market, f, ensure_ascii=False, separators=(",", ":"))
     for k, v in hfiles.items():
@@ -231,4 +296,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["extras"]:
+        extras()
+    else:
+        main()
+        extras()

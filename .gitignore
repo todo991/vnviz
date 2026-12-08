@@ -2,3 +2,4 @@ data/
 .superpowers/
 __pycache__/
 node_modules/
+export/

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VNViz chứng khoán</title>
-<meta name="claude:search" content="Trang phân tích cổ phiếu Việt Nam kiểu Finviz: tổng quan thị trường, bộ lọc cổ phiếu theo hàng chục tiêu chí, bản đồ nhiệt HOSE/HNX/UPCoM theo ngành và trang chi tiết từng mã với biểu đồ nến. Giao diện dày đặc số liệu, màu theo quy ước bảng điện (tím trần, xanh tăng, vàng tham chiếu, đỏ giảm, xanh lam sàn). Còn gọi là stock screener, heatmap, bảng giá chứng khoán.">
+<meta name="claude:search" content="Trang phân tích cổ phiếu Việt Nam kiểu Finviz: tổng quan thị trường, khối ngoại mua bán ròng, bộ lọc cổ phiếu với tín hiệu kỹ thuật và lưới biểu đồ, bản đồ nhiệt và bản đồ bong bóng, hiệu suất nhóm ngành, lịch cổ tức và ĐHCĐ, trang mã có biểu đồ nến kèm RSI, MACD, Bollinger, cổ đông lớn, danh mục theo dõi và so sánh. Màu theo quy ước bảng điện. Còn gọi là stock screener, heatmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,6 +17,9 @@
     <a href="#tong-quan" data-v="tong-quan">Tổng quan</a>
     <a href="#bo-loc" data-v="bo-loc">Bộ lọc</a>
     <a href="#ban-do" data-v="ban-do">Bản đồ</a>
+    <a href="#nganh" data-v="nganh">Ngành</a>
+    <a href="#lich" data-v="lich">Lịch</a>
+    <a href="#theo-doi" data-v="theo-doi">Theo dõi</a>
   </nav>
   <form class="search" id="search" autocomplete="off" role="search">
     <input id="q" type="search" placeholder="Tìm mã hoặc tên…" aria-label="Tìm mã cổ phiếu" spellcheck="false">
@@ -30,6 +33,7 @@
   <p>Dữ liệu: API công khai của VNDirect, <span id="asof">—</span>. Giá tính bằng nghìn đồng, vốn hoá tính bằng tỷ đồng. Biểu đồ dùng giá đã điều chỉnh. Thông tin chỉ để tham khảo, không phải khuyến nghị đầu tư.</p>
 </footer>
 <div id="tip" class="tip" hidden></div>
+<script src="lib.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
