@@ -29,6 +29,14 @@ const fmtDate = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0,
 let M = null, BY = {}, cleanup = [];
 const hist = {};
 const loadHist = c => hist[c[0]] ??= fetch('data/hist/' + c[0] + '.json').then(r => r.json());
+// Lịch sử đầy đủ (từ 2013) của một mã; nếu thiếu file thì dùng bản 1 năm.
+const full = {};
+const okJson = r => r.ok ? r.json() : Promise.reject(new Error(r.status));
+const loadFull = c => full[c] ??= fetch('data/full/' + c + '.json').then(okJson).then(e => window.VNLib.decodeFull(e))
+  .catch(() => loadHist(c).then(h => h[c] || []));
+let idxFull = null;
+const loadIdx = () => idxFull ??= fetch('data/full/_indices.json').then(okJson).then(o => o.VNINDEX || [])
+  .catch(() => (M.indices.VNINDEX && M.indices.VNINDEX.hist) || []);
 const holders = {};
 const loadHolders = c => holders[c[0]] ??= fetch('data/holders/' + c[0] + '.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
 function onResize(el, fn) { const ro = new ResizeObserver(() => fn()); ro.observe(el); cleanup.push(() => ro.disconnect()); }
@@ -506,7 +514,7 @@ function viewWatch() {
     <form id="wadd" class="wadd"><label for="wc" class="sr">Thêm mã</label><input id="wc" placeholder="Thêm mã, ví dụ HPG" autocomplete="off" spellcheck="false"><button class="btn">Thêm</button></form><span class="count" id="wmsg"></span></div>
     ${watch.length ? `<div class="panel" style="padding:0"><div class="scroll"><table id="wt"><thead><tr><th><span class="sr">Theo dõi</span></th><th>So sánh</th><th>Mã</th><th>Tên</th><th class="num">Giá</th><th class="num">% phiên</th><th class="num">1 tháng</th><th class="num">1 năm</th><th class="num">Vốn hoá (tỷ)</th><th class="num">P/E</th><th class="num">NN ròng (tỷ)</th></tr></thead><tbody>${watch.map(c => { const s = BY[c]; return `
       <tr data-c="${esc(c)}"><td>${star(c)}</td><td><input type="checkbox" data-cmp="${esc(c)}" aria-label="So sánh ${esc(c)}" ${sel.includes(c) ? 'checked' : ''}></td><td class="code"><a href="#ma-${esc(c)}">${esc(c)}</a></td><td class="name">${esc(s.n)}</td><td class="num ${bc(s)}">${F.p(s.p)}</td><td class="num ${pc(s.pct)}">${F.pct(s.pct)}</td><td class="num ${pc(s.perfM)}">${F.pct(s.perfM)}</td><td class="num ${pc(s.perfY)}">${F.pct(s.perfY)}</td><td class="num">${F.int(s.mc)}</td><td class="num">${F.n2(s.pe)}</td><td class="num ${pc(s.fnet)}">${F.ty(s.fnet)}</td></tr>`; }).join('')}</tbody></table></div></div>
-    <section class="panel" style="margin-top:14px"><div class="bar2" style="margin:0 0 8px"><h2 style="margin:0">So sánh hiệu suất</h2><div class="seg" role="group" aria-label="Khoảng thời gian">${RANGES.slice(0, 4).map(r => `<button class="btn" data-wr="${r[1]}">${r[0]}</button>`).join('')}</div><span class="legend" id="cmpl"></span></div>
+    <section class="panel" style="margin-top:14px"><div class="bar2" style="margin:0 0 8px"><h2 style="margin:0">So sánh hiệu suất</h2><div class="seg" role="group" aria-label="Khoảng thời gian">${RANGES.map(r => `<button class="btn" data-wr="${r[1]}">${r[0]}</button>`).join('')}</div><span class="legend" id="cmpl"></span></div>
       <div class="chartwrap" style="height:clamp(280px,45vh,440px)"><canvas id="cmpc" aria-label="Biểu đồ so sánh hiệu suất"></canvas></div></section>
     <section class="panel" style="margin-top:14px;padding:14px 0 0"><h2 style="padding:0 14px">So sánh chỉ số</h2><div class="scroll"><table id="cmpm"></table></div></section>`
     : `<section class="panel empty"><h2>Chưa có mã nào</h2><p>Bấm nút Theo dõi trên trang một mã, bấm ngôi sao trong bộ lọc, hoặc gõ mã vào ô Thêm ở trên. Danh mục được lưu trên trình duyệt này.</p></section>`}`;
@@ -526,35 +534,40 @@ function viewWatch() {
     const cur = [...app.querySelectorAll('[data-cmp]:checked')].map(x => x.dataset.cmp);
     app.querySelectorAll('[data-wr]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.wr === wSt.r));
     $('#cmpl').innerHTML = cur.map((c, i) => `<span><b style="background:${PAL[i]}"></b>${esc(c)}</span>`).join('') + '<span><b style="background:var(--mut)"></b>VN-Index</span>';
-    drawCompare(cv, cur.map((c, i) => [c, series[c] || [], PAL[i]]), wSt.r);
+    drawCompare(cv, cur.map((c, i) => [c, series[c] || [], PAL[i]]), wSt.r, series._idx);
     const rowsM = [['Giá', s => F.p(s.p)], ['% phiên', s => F.pct(s.pct)], ['Vốn hoá (tỷ)', s => F.int(s.mc)], ['P/E', s => F.n2(s.pe)], ['P/B', s => F.n2(s.pb)], ['ROE', s => F.pc1(s.roe)], ['Tỷ suất cổ tức', s => F.pc1(s.dy)], ['Hiệu suất 1 tháng', s => F.pct(s.perfM)], ['Hiệu suất 1 năm', s => F.pct(s.perfY)], ['RSI (14)', s => F.n1(s.rsi)], ['Beta', s => F.n2(s.beta)], ['NN ròng 20 phiên', s => F.money(s.f20)], ['Sở hữu NN', s => F.pc1(s.fo)]];
     $('#cmpm').innerHTML = cur.length ? `<thead><tr><th>Chỉ số</th>${cur.map((c, i) => `<th class="num" style="color:${PAL[i]}">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rowsM.map(r => `<tr style="cursor:default"><td>${r[0]}</td>${cur.map(c => `<td class="num">${r[1](BY[c])}</td>`).join('')}</tr>`).join('')}</tbody>` : '<tbody><tr><td class="empty">Chọn ít nhất một mã để so sánh</td></tr></tbody>';
   };
   onResize(cv, draw);
-  for (const c of watch) loadHist(c).then(h => { series[c] = h[c] || []; draw(); }).catch(() => {});
+  for (const c of watch) loadHist(c).then(h => { if (!series[c]) { series[c] = h[c] || []; draw(); } }).catch(() => {});
+  for (const c of watch) loadFull(c).then(rows => { if (!document.body.contains(cv)) return; series[c] = rows; draw(); });
+  loadIdx().then(ix => { if (!document.body.contains(cv)) return; series._idx = ix; draw(); });
 }
-function drawCompare(cv, list, range) {
+function drawCompare(cv, list, range, idx0) {
   const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (!W || !H) return;
   cv.width = W * dpr; cv.height = H * dpr;
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  const idx = (M.indices.VNINDEX && M.indices.VNINDEX.hist) || [];
-  const dates = idx.slice(-range).map(x => x[0]);
+  const idx = (idx0 && idx0.length ? idx0 : (M.indices.VNINDEX && M.indices.VNINDEX.hist) || []).map(x => [x[0], 0, 0, 0, x[1]]);
+  // Trục ngày = hợp các ngày giao dịch của mọi đường (chỉ số chỉ có từ 2017, cổ phiếu từ 2013).
+  const all = new Set(idx.map(x => x[0])); for (const [, rows] of list) for (const r of rows) all.add(r[0]);
+  const dates = [...all].sort().slice(-range);
   if (!dates.length) return;
   const L = window.VNLib, d0 = dates[0];
   const toPct = rows => { const m = new Map(rows.map(r => [r[0], r[4]])); let last = null; const before = rows.filter(r => r[0] <= d0).pop(); if (before) last = before[4]; return L.normalize(dates.map(d => { const v = m.get(d); if (v != null) last = v; return last; })); };
   const lines = list.map(([c, rows, color]) => [c, toPct(rows), color]);
-  lines.push(['VN-Index', L.normalize(idx.slice(-range).map(x => x[1])), col('muted')]);
+  lines.push(['VN-Index', toPct(idx), col('muted')]);
   let lo = 0, hi = 0; for (const [, a] of lines) for (const v of a) if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
   const pad = (hi - lo) * .06 || 1; lo -= pad; hi += pad;
-  const Lm = 48, Rr = W < 520 ? 84 : 112, B = 22, T = 8, PW = W - Rr - Lm, PH = H - B - T, n = dates.length;
+  g.font = '12px "Be Vietnam Pro",sans-serif';
+  const Lm = Math.max(48, 12 + g.measureText('+' + n0.format(Math.max(Math.abs(lo), Math.abs(hi))) + '%').width), Rr = W < 520 ? 84 : 112, B = 22, T = 8, PW = W - Rr - Lm, PH = H - B - T, n = dates.length;
   const X = i => Lm + i / Math.max(1, n - 1) * PW, Y = v => T + (hi - v) / (hi - lo) * PH;
   const ink = col('muted'), line = col('gridc');
   g.font = '12px "Be Vietnam Pro",sans-serif'; g.textBaseline = 'middle'; g.strokeStyle = line; g.fillStyle = ink; g.textAlign = 'left';
   const step = niceStep((hi - lo) / Math.max(3, Math.floor(PH / 55)));
-  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) { const y = Math.round(Y(v)) + .5; g.beginPath(); g.moveTo(Lm, y); g.lineTo(Lm + PW, y); g.stroke(); g.textAlign = 'right'; g.fillText((v > 0 ? '+' : '') + n0.format(v) + '%', Lm - 6, y); }
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) { const y = Math.round(Y(v)) + .5; g.beginPath(); g.moveTo(Lm, y); g.lineTo(Lm + PW, y); g.stroke(); g.textAlign = 'right'; v = Math.abs(v) < step / 1e6 ? 0 : v; g.fillText((v > 0 ? '+' : '') + n0.format(v) + '%', Lm - 6, y); }
   g.textAlign = 'center'; const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(PW / 90))));
-  for (let i = Math.floor(every / 2); i < n; i += every) g.fillText(dates[i].slice(8, 10) + '/' + dates[i].slice(5, 7), X(i), H - B / 2);
+  for (let i = Math.floor(every / 2); i < n; i += every) g.fillText(n <= 260 ? dates[i].slice(8, 10) + '/' + dates[i].slice(5, 7) : dates[i].slice(5, 7) + '/' + dates[i].slice(2, 4), X(i), H - B / 2);
   for (const [c, a, color] of lines.slice().reverse()) {
     g.strokeStyle = color; g.lineWidth = c === 'VN-Index' ? 1.5 : 2; g.setLineDash(c === 'VN-Index' ? [5, 4] : []); g.beginPath(); let on = false;
     a.forEach((v, i) => { if (v == null) return; on ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v)); on = true; }); g.stroke(); g.setLineDash([]);
@@ -566,7 +579,7 @@ function drawCompare(cv, list, range) {
 }
 
 // ---------- CHI TIẾT MÃ ----------
-const RANGES = [['1 tháng', 22], ['3 tháng', 66], ['6 tháng', 130], ['1 năm', 250], ['Tất cả', 9999]];
+const RANGES = [['1 tháng', 22], ['3 tháng', 66], ['6 tháng', 130], ['1 năm', 250], ['3 năm', 750], ['5 năm', 1250], ['Tất cả', 99999]];
 let qRange = store.get('vnviz-range', 130);
 const qOpt = Object.assign({tf: 'D', ind: {}}, store.get('vnviz-chart', {}));
 function viewQuote(code) {
@@ -592,7 +605,7 @@ function viewQuote(code) {
     <div class="seg" role="group" aria-label="Khung thời gian">${[['D', 'Ngày'], ['W', 'Tuần'], ['M', 'Tháng']].map(t => `<button class="btn" data-tf="${t[0]}">${t[1]}</button>`).join('')}</div>
     <div class="seg" role="group" aria-label="Khoảng thời gian">${RANGES.map(r => `<button class="btn" data-r="${r[1]}">${r[0]}</button>`).join('')}</div>
     <div class="seg" role="group" aria-label="Chỉ báo">${[['bb', 'Bollinger'], ['rsi', 'RSI'], ['macd', 'MACD'], ['cmp', 'So với VN-Index']].map(t => `<button class="btn" data-ind="${t[0]}">${t[1]}</button>`).join('')}</div>
-    <span class="legend" id="lg"></span><span class="ohlc muted" id="ohlc" style="flex-basis:100%"></span></div>
+    <span class="legend" id="lg"></span><span class="muted" id="since" style="font-size:12px"></span><span class="ohlc muted" id="ohlc" style="flex-basis:100%"></span></div>
     <div class="chartwrap"><canvas id="ch" aria-label="Biểu đồ nến giá ${esc(s.c)}"></canvas></div></section>
   <section class="panel" style="margin-top:14px"><h2>Khối ngoại</h2>
     <div class="qmeta" style="margin-bottom:8px"><span>Mua <b>${F.vol(s.fbuy)}</b></span><span>Bán <b>${F.vol(s.fsell)}</b></span><span>Ròng phiên <b class="${pc(s.fnet)}">${F.money(s.fnet)}</b></span><span>Ròng 5 phiên <b class="${pc(s.f5)}">${F.money(s.f5)}</b></span><span>Ròng 20 phiên <b class="${pc(s.f20)}">${F.money(s.f20)}</b></span><span>Sở hữu NN <b>${F.pc1(s.fo)}</b></span><span>Room ngoại còn lại <b>${F.pc1(s.room)}</b></span></div>
@@ -629,12 +642,16 @@ function viewQuote(code) {
   app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { qRange = +b.dataset.r; store.set('vnviz-range', qRange); save(); });
   app.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => { qOpt.tf = b.dataset.tf; save(); });
   app.querySelectorAll('[data-ind]').forEach(b => b.onclick = () => { qOpt.ind[b.dataset.ind] = !qOpt.ind[b.dataset.ind]; save(); });
-  const draw = () => drawChart(cv, data, {range: qRange, tf: qOpt.tf, ind: qOpt.ind, idx: M.indices.VNINDEX && M.indices.VNINDEX.hist, hover, code});
+  let qIdx = M.indices.VNINDEX && M.indices.VNINDEX.hist;
+  const draw = () => drawChart(cv, data, {range: qRange, tf: qOpt.tf, ind: qOpt.ind, idx: qIdx, hover, code});
   setR();
   onResize(cv, draw);
   const fcv = $('#fch'); onResize(fcv, () => drawFlow(fcv, data));
-  loadHist(code).then(h => { if (!document.body.contains(cv)) return; data = (h[code] || []); if (!data.length) $('#ohlc').textContent = 'Chưa có dữ liệu lịch sử'; draw(); drawFlow(fcv, data); })
-    .catch(() => { $('#ohlc').textContent = 'Không tải được lịch sử giá'; });
+  let gotFull = false;
+  loadHist(code).then(h => { if (gotFull || !document.body.contains(cv)) return; data = (h[code] || []); if (!data.length) $('#ohlc').textContent = 'Chưa có dữ liệu lịch sử'; draw(); drawFlow(fcv, data); })
+    .catch(() => { if (!gotFull) $('#ohlc').textContent = 'Không tải được lịch sử giá'; });
+  loadFull(code).then(rows => { if (!document.body.contains(cv) || !rows.length) return; gotFull = true; data = rows; $('#since').textContent = 'Lịch sử từ ' + fmtDate(rows[0][0]); draw(); drawFlow(fcv, data); }).catch(() => {});
+  loadIdx().then(ix => { if (!document.body.contains(cv) || !ix.length) return; qIdx = ix; draw(); });
   cv.onmousemove = e => { if (!cv._x) return; const r = cv.getBoundingClientRect(); hover = cv._x(e.clientX - r.left); draw(); };
   cv.onmouseleave = () => { hover = -1; draw(); };
 }
@@ -690,7 +707,7 @@ function drawChart(cv, rows0, o) {
   g.font = '12px "Be Vietnam Pro",sans-serif'; g.textBaseline = 'middle'; g.lineWidth = 1;
   const yAxis = (a, b, top, h, fmt, ticks) => {
     const step = niceStep((b - a) / Math.max(2, ticks)); g.strokeStyle = line; g.fillStyle = ink; g.textAlign = 'left';
-    for (let v = Math.ceil(a / step) * step; v <= b; v += step) { const y = Math.round(top + (b - v) / (b - a) * h) + .5; g.beginPath(); g.moveTo(4, y); g.lineTo(4 + PW, y); g.stroke(); g.fillText(fmt(v), W - R + 6, y); }
+    for (let v = Math.ceil(a / step) * step; v <= b; v += step) { const y = Math.round(top + (b - v) / (b - a) * h) + .5; g.beginPath(); g.moveTo(4, y); g.lineTo(4 + PW, y); g.stroke(); g.fillText(fmt(Math.abs(v) < step / 1e6 ? 0 : v), W - R + 6, y); }
   };
   yAxis(lo, hi, T, PH, cmp ? (v => (v > 0 ? '+' : '') + n0.format(v) + '%') : (v => n2.format(v)), Math.floor(PH / 60));
   g.textAlign = 'center'; g.fillStyle = ink;

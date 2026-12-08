@@ -91,5 +91,15 @@
     const b = xs.findIndex(v => v != null && v !== 0);
     return xs.map((v, i) => b < 0 || i < b || v == null ? null : (v / xs[b] - 1) * 100);
   }
-  return {sma, ema, rsi, macd, bollinger, resample, median, sectorStats, quantile, normalize};
+  // Lịch sử dài hạn theo cột (xem history.py) -> [[d,o,h,l,c,v,fnet], ...]
+  function decodeFull(e) {
+    const out = []; if (!e || !e.t0) return out;
+    let t = Date.parse(e.t0 + 'T00:00:00Z');
+    for (let i = 0; i < e.dd.length; i++) {
+      t += e.dd[i] * 864e5;
+      out.push([new Date(t).toISOString().slice(0, 10), e.o[i] / 100, e.h[i] / 100, e.l[i] / 100, e.c[i] / 100, e.v[i], e.f[i] * 1e6]);
+    }
+    return out;
+  }
+  return {sma, ema, rsi, macd, bollinger, resample, median, sectorStats, quantile, normalize, decodeFull};
 });

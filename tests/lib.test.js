@@ -79,3 +79,12 @@ test('normalize: % thay đổi so với giá trị đầu tiên khác 0, giữ n
   assert.deepEqual(L.normalize([null, 0, 4, 5]), [null, null, 0, 25]);
   assert.deepEqual(L.normalize([]), []);
 });
+
+test('decodeFull giải mã lịch sử theo cột', () => {
+  const e = {t0: '2016-02-26', dd: [0, 3, 1], o: [1000, 1010, 990], h: [1020, 1030, 1000], l: [990, 1000, 980], c: [1010, 1020, 985], v: [5, 6, 7], f: [2, 0, -3]};
+  assert.deepStrictEqual(L.decodeFull(e), [
+    ['2016-02-26', 10, 10.2, 9.9, 10.1, 5, 2e6],
+    ['2016-02-29', 10.1, 10.3, 10, 10.2, 6, 0],
+    ['2016-03-01', 9.9, 10, 9.8, 9.85, 7, -3e6]]);
+  assert.deepStrictEqual(L.decodeFull({t0: null, dd: []}), []);
+});

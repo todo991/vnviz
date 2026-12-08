@@ -89,6 +89,19 @@ const checks = [
     const t = await q.textContent('#hold'); await ctx.close();
     return !t.includes('Trương Gia Bình');
   }],
+  ['Full: trang mã tải lịch sử đầy đủ, có khoảng 3 năm/5 năm', async p => {
+    await go(p, 'ma-FPT'); await p.waitForTimeout(1500);
+    const since = await p.textContent('#since');
+    await p.click('[data-r="99999"]'); await p.waitForTimeout(200); await p.click('[data-r="130"]');
+    return /Lịch sử từ \d\d\/\d\d\/2013/.test(since) && !!(await p.$('[data-r="750"]')) && !!(await p.$('[data-r="1250"]'));
+  }],
+  ['Full: so sánh trong Theo dõi có nút 5 năm', async p => {
+    await p.evaluate(() => localStorage.setItem('vnviz-watch', JSON.stringify(['FPT', 'VNM'])));
+    await go(p, 'theo-doi'); await p.waitForTimeout(1500); await p.click('[data-wr="1250"]'); await p.waitForTimeout(300);
+    const ok = await p.$eval('#cmpc', c => c.width > 0) && /FPT/.test(await p.textContent('#cmpl'));
+    await p.click('[data-wr="130"]'); await p.evaluate(() => localStorage.removeItem('vnviz-watch'));
+    return ok;
+  }],
 ];
 checks.views = ['nganh', 'lich', 'theo-doi'];
 module.exports = checks;
