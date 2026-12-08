@@ -42,3 +42,26 @@ test('resample tháng', () => {
   const rows = [['2026-11-27', 1, 2, 1, 2, 10, 0], ['2026-12-01', 2, 3, 1, 3, 20, 0], ['2026-12-02', 3, 5, 2, 4, 30, 0]];
   assert.deepEqual(L.resample(rows, 'M'), [['2026-11-27', 1, 2, 1, 2, 10, 0], ['2026-12-02', 2, 5, 1, 4, 50, 0]]);
 });
+
+test('median: số lẻ, số chẵn, bỏ null, rỗng', () => {
+  assert.equal(L.median([3, 1, 2]), 2);
+  assert.equal(L.median([4, 1, 3, 2]), 2.5);
+  assert.equal(L.median([null, 5, undefined]), 5);
+  assert.equal(L.median([]), null);
+});
+test('sectorStats: hiệu suất theo vốn hoá, trung vị P/E dương, gom theo khoá', () => {
+  const st = [
+    {sec: 'A', mc: 300, pct: 1, perfW: 2, pe: 10, pb: 1, roe: 20},
+    {sec: 'A', mc: 100, pct: -3, perfW: null, pe: -5, pb: 3, roe: -10},
+    {sec: 'A', mc: 0, pct: 50, pe: 8, pb: 2, roe: 5},
+    {sec: 'B', mc: 50, pct: 2, pe: 20, pb: 2, roe: 10},
+  ];
+  const r = L.sectorStats(st, 'sec');
+  const a = r.find(x => x.name === 'A');
+  assert.equal(a.n, 3); assert.equal(a.mc, 400);
+  assert.equal(a.pct, 0);            // (300*1 + 100*-3) / 400; mc=0 bị bỏ khỏi bình quân
+  assert.equal(a.perfW, 2);          // chỉ mã có giá trị
+  assert.equal(a.pe, 9);             // trung vị P/E dương: 10, 8
+  assert.equal(a.pb, 2); assert.equal(a.roe, 5);
+  assert.equal(r[0].name, 'A');      // sắp xếp theo vốn hoá giảm dần
+});

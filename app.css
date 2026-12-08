@@ -122,3 +122,5 @@ th.s[aria-sort=ascending]::after{content:" ▴"}
 @media(max-width:600px){.icard .v{font-size:19px}.icard svg{height:34px}.icard .br{font-size:12px}}
 .inkc{color:var(--ink)}
 .chartbar .seg .btn{padding:0 10px}
+.gbars .srow{grid-template-columns:minmax(0,16em) minmax(0,1fr) 4.6em}
+@media(max-width:600px){.gbars .srow{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.4em}}

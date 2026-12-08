@@ -200,6 +200,7 @@ const R = (key, opts) => ({key, opts});
 const FILTERS = [
   {id: 'ex', l: 'Sàn', opts: [['HOSE', s => s.ex === 'HOSE'], ['HNX', s => s.ex === 'HNX'], ['UPCOM', s => s.ex === 'UPCOM']]},
   {id: 'sec', l: 'Ngành', dyn: 'sec'},
+  {id: 'ind', l: 'Nhóm ngành', dyn: 'ind'},
   {id: 'mc', l: 'Vốn hoá', opts: [['Rất lớn, trên 100.000 tỷ', s => s.mc > 1e5], ['Lớn, 10.000–100.000 tỷ', s => s.mc >= 1e4 && s.mc <= 1e5], ['Vừa, 1.000–10.000 tỷ', s => s.mc >= 1e3 && s.mc < 1e4], ['Nhỏ, 100–1.000 tỷ', s => s.mc >= 100 && s.mc < 1e3], ['Siêu nhỏ, dưới 100 tỷ', s => s.mc < 100], ['Trên 1.000 tỷ', s => s.mc >= 1e3], ['Trên 10.000 tỷ', s => s.mc >= 1e4]]},
   {id: 'p', l: 'Giá (nghìn đ)', opts: [['Dưới 5', s => s.p < 5], ['5–10', s => s.p >= 5 && s.p < 10], ['10–20', s => s.p >= 10 && s.p < 20], ['20–50', s => s.p >= 20 && s.p < 50], ['Trên 50', s => s.p >= 50], ['Trên 10', s => s.p >= 10]]},
   {id: 'pct', l: 'Thay đổi phiên', opts: [['Tăng', s => s.pct > 0], ['Giảm', s => s.pct < 0], ['Tăng trên 2%', s => s.pct > 2], ['Tăng trên 5%', s => s.pct > 5], ['Giảm quá 2%', s => s.pct < -2], ['Giảm quá 5%', s => s.pct < -5], ['Tăng trần', s => bc(s) === 'ce'], ['Giảm sàn', s => bc(s) === 'fl']]},
@@ -268,10 +269,10 @@ function filtered() {
   }));
 }
 function viewScreener() {
-  const secs = [...new Set(M.stocks.map(s => s.sec))].sort((a, b) => a.localeCompare(b, 'vi'));
+  const uniq = k => [...new Set(M.stocks.map(s => s[k]))].sort((a, b) => a.localeCompare(b, 'vi')).map(x => [x]);
   app.innerHTML = `<h1>Bộ lọc cổ phiếu</h1>
   <div class="bar2"><span class="muted" style="font-size:14px">Mẫu lọc:</span>${PRESETS.map((p, i) => `<button class="btn" data-pre="${i}">${esc(p[0])}</button>`).join('')}<button class="btn" id="reset">Xoá bộ lọc</button></div>
-  <section class="panel filters">${FILTERS.map(f => `<label for="f-${f.id}">${esc(f.l)}<select id="f-${f.id}" data-f="${f.id}"><option value="">Bất kỳ</option>${(f.dyn ? secs.map(x => [x]) : f.opts).map(o => `<option>${esc(o[0])}</option>`).join('')}</select></label>`).join('')}</section>
+  <section class="panel filters">${FILTERS.map(f => `<label for="f-${f.id}">${esc(f.l)}<select id="f-${f.id}" data-f="${f.id}"><option value="">Bất kỳ</option>${(f.dyn ? uniq(f.dyn) : f.opts).map(o => `<option>${esc(o[0])}</option>`).join('')}</select></label>`).join('')}</section>
   <div class="bar2"><div class="seg" role="group" aria-label="Nhóm cột">${Object.entries(TABS).map(([k, t]) => `<button class="btn" data-tab="${k}">${t[0]}</button>`).join('')}</div>
     <button class="btn" id="copy">Sao chép CSV</button><span class="count" id="cnt"></span></div>
   <div class="panel" style="padding:0"><div class="scroll" id="tbl"></div></div><div class="pager" id="pg"></div>`;
@@ -332,6 +333,38 @@ function viewMap() {
   app.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { mapSt.u = b.dataset.u; draw(); });
   $('#mm').onchange = e => { mapSt.m = e.target.value; draw(); };
   onResize(cv, draw); bindMap(cv, () => mapSt.m);
+}
+
+// ---------- NHÓM NGÀNH ----------
+const PERS = [['pct', '1 phiên'], ['perfW', '1 tuần'], ['perfM', '1 tháng'], ['perfQ', '3 tháng'], ['perfH', '6 tháng'], ['perfYTD', 'Từ đầu năm'], ['perfY', '1 năm']];
+let grp = Object.assign({lv: 'sec', per: 'pct', sort: ['mc', -1]}, store.get('vnviz-grp', {}));
+function viewSectors() {
+  app.innerHTML = `<div class="mapbar"><h1 style="margin:0">Nhóm ngành</h1>
+    <div class="seg" role="group" aria-label="Cấp ngành"><button class="btn" data-lv="sec">ICB cấp 2</button><button class="btn" data-lv="ind">ICB cấp 3</button></div>
+    <div class="seg" role="group" aria-label="Kỳ">${PERS.map(p => `<button class="btn" data-per="${p[0]}">${p[1]}</button>`).join('')}</div></div>
+    <section class="panel"><h2 id="gtitle"></h2><div class="gbars" id="gbars"></div></section>
+    <div class="panel" style="padding:0;margin-top:14px"><div class="scroll"><table id="gt"></table></div></div>
+    <p class="muted" style="font-size:13px">Hiệu suất bình quân theo vốn hoá; P/E, P/B, ROE là trung vị của các mã trong ngành. Bấm một dòng để lọc cổ phiếu của ngành đó.</p>`;
+  app.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { grp.lv = b.dataset.lv; renderGrp(); });
+  app.querySelectorAll('[data-per]').forEach(b => b.onclick = () => { grp.per = b.dataset.per; renderGrp(); });
+  renderGrp();
+}
+function renderGrp() {
+  store.set('vnviz-grp', grp);
+  app.querySelectorAll('[data-lv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lv === grp.lv));
+  app.querySelectorAll('[data-per]').forEach(b => b.setAttribute('aria-pressed', b.dataset.per === grp.per));
+  const rows = window.VNLib.sectorStats(M.stocks, grp.lv).filter(r => r.name !== 'Khác'), per = grp.per, pl = PERS.find(p => p[0] === per)[1];
+  const bar = rows.filter(r => r[per] != null).sort((a, b) => b[per] - a[per]);
+  const mx = Math.max(.5, ...bar.map(r => Math.abs(r[per])));
+  $('#gtitle').textContent = bar.length ? `${pl}: mạnh nhất ${bar[0].name} (${F.pct(bar[0][per])}), yếu nhất ${bar[bar.length - 1].name} (${F.pct(bar[bar.length - 1][per])})` : pl;
+  $('#gbars').innerHTML = bar.map(r => { const w = Math.abs(r[per]) / mx * 50; return `<div class="srow"><span title="${esc(r.name)}">${esc(r.name)}</span><span class="t"><i class="${pc(r[per])}" style="background:currentColor;width:${w}%;left:${r[per] >= 0 ? 50 : 50 - w}%"></i></span><span class="num ${pc(r[per])}">${F.pct(r[per])}</span></div>`; }).join('');
+  const cols = [['name', 'Ngành'], ['n', 'Số mã', F.int], ['mc', 'Vốn hoá (tỷ)', F.int], ...PERS.map(p => [p[0], p[1], F.pct, 1]), ['pe', 'P/E', F.n2], ['pb', 'P/B', F.n2], ['roe', 'ROE', F.pc1], ['fnet', 'NN ròng (tỷ)', F.ty, 1]];
+  const [k, d] = grp.sort;
+  rows.sort((a, b) => { const x = a[k], y = b[k]; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y, 'vi') : x - y) * d; });
+  $('#gt').innerHTML = `<thead><tr>${cols.map(c => `<th class="s ${c[2] ? 'num' : ''}" data-k="${c[0]}" ${k === c[0] ? `aria-sort="${d > 0 ? 'ascending' : 'descending'}"` : ''}>${c[1]}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r => `<tr data-g="${esc(r.name)}">${cols.map(c => c[2] ? `<td class="num ${c[3] ? pc(r[c[0]]) : ''}">${c[2](r[c[0]])}</td>` : `<td><b>${esc(r.name)}</b></td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#gt').querySelectorAll('th.s').forEach(th => th.onclick = () => { const kk = th.dataset.k; grp.sort = [kk, grp.sort[0] === kk ? -grp.sort[1] : (kk === 'name' ? 1 : -1)]; renderGrp(); });
+  $('#gt').querySelectorAll('tbody tr').forEach(tr => tr.onclick = () => { scr.f = {[grp.lv]: tr.dataset.g}; scr.page = 0; store.set('vnviz-scr', scr); location.hash = 'bo-loc'; });
 }
 
 // ---------- CHI TIẾT MÃ ----------
@@ -530,9 +563,9 @@ function bindSearch() {
 function route() {
   cleanup.forEach(f => f()); cleanup = [];
   const h = decodeURIComponent(location.hash.slice(1)) || 'tong-quan';
-  const v = h.startsWith('ma-') ? 'ma' : ['bo-loc', 'ban-do'].includes(h) ? h : 'tong-quan';
+  const v = h.startsWith('ma-') ? 'ma' : ['bo-loc', 'ban-do', 'nganh'].includes(h) ? h : 'tong-quan';
   document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  if (v === 'ma') viewQuote(h.slice(3).toUpperCase()); else if (v === 'bo-loc') viewScreener(); else if (v === 'ban-do') viewMap(); else viewHome();
+  if (v === 'ma') viewQuote(h.slice(3).toUpperCase()); else if (v === 'bo-loc') viewScreener(); else if (v === 'ban-do') viewMap(); else if (v === 'nganh') viewSectors(); else viewHome();
   scrollTo(0, 0);
 }
 bindSearch();

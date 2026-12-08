@@ -14,6 +14,17 @@ const checks = [
     for (const sel of ['[data-ind="bb"]', '[data-ind="rsi"]', '[data-ind="macd"]', '[data-ind="cmp"]']) await p.click(sel);
     return on.includes('bb') && on.includes('cmp') && on.includes('macd') && on.includes('rsi') && /VN-Index/.test(await p.textContent('#ohlc').catch(() => '') + await p.textContent('.chartbar'));
   }],
+  ['T2 tab Ngành: bảng ngành, cấp 3 nhiều dòng hơn, bấm ngành mở bộ lọc', async p => {
+    await go(p, 'nganh');
+    const h = await p.textContent('h1'); const n2 = await p.$$eval('#gt tbody tr', r => r.length);
+    await p.click('[data-lv="ind"]'); await p.waitForTimeout(200); const n3 = await p.$$eval('#gt tbody tr', r => r.length);
+    await p.click('[data-per="perfY"]'); await p.waitForTimeout(200);
+    await p.click('[data-lv="sec"]'); await p.waitForTimeout(200);
+    await p.click('#gt tbody tr:first-child'); await p.waitForTimeout(500);
+    const sel = await p.$eval('#f-sec', e => e.value).catch(() => '');
+    await p.click('#reset');
+    return /Nhóm ngành/.test(h) && n2 >= 15 && n3 > n2 && sel.length > 0;
+  }],
 ];
-checks.views = [];
+checks.views = ['nganh'];
 module.exports = checks;

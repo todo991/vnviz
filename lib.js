@@ -61,5 +61,25 @@
     }
     return out;
   }
-  return {sma, ema, rsi, macd, bollinger, resample};
+  function median(arr) {
+    const a = arr.filter(v => v != null && isFinite(v)).sort((x, y) => x - y);
+    if (!a.length) return null;
+    const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  }
+  const PERF = ['pct', 'perfW', 'perfM', 'perfQ', 'perfH', 'perfYTD', 'perfY'];
+  function sectorStats(stocks, key) {
+    const g = new Map();
+    for (const s of stocks) { const k = s[key] || 'Khác'; if (!g.has(k)) g.set(k, []); g.get(k).push(s); }
+    return [...g].map(([name, a]) => {
+      const r = {name, n: a.length, mc: a.reduce((t, s) => t + (s.mc > 0 ? s.mc : 0), 0)};
+      for (const f of PERF) {
+        let w = 0, v = 0; for (const s of a) if (s.mc > 0 && s[f] != null) { w += s.mc; v += s.mc * s[f]; }
+        r[f] = w ? v / w : null;
+      }
+      r.pe = median(a.map(s => s.pe > 0 ? s.pe : null)); r.pb = median(a.map(s => s.pb > 0 ? s.pb : null));
+      r.roe = median(a.map(s => s.roe)); r.fnet = a.reduce((t, s) => t + (s.fnet || 0), 0);
+      return r;
+    }).sort((x, y) => y.mc - x.mc);
+  }
+  return {sma, ema, rsi, macd, bollinger, resample, median, sectorStats};
 });
