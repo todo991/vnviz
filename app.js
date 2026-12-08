@@ -32,7 +32,9 @@ const loadHist = c => hist[c[0]] ??= fetch('data/hist/' + c[0] + '.json').then(r
 // Lịch sử đầy đủ (từ 2013) của một mã; nếu thiếu file thì dùng bản 1 năm.
 const full = {};
 const okJson = r => r.ok ? r.json() : Promise.reject(new Error(r.status));
-const loadFull = c => full[c] ??= fetch('data/full/' + c + '.json').then(okJson).then(e => window.VNLib.decodeFull(e))
+const fullGrp = {};  // file gộp theo 2 ký tự đầu của mã: {MÃ: lịch sử theo cột}
+const loadFull = c => full[c] ??= (fullGrp[c.slice(0, 2)] ??= fetch('data/full/' + c.slice(0, 2) + '.json').then(okJson))
+  .then(g => { if (!g[c]) throw new Error('thiếu ' + c); return window.VNLib.decodeFull(g[c]); })
   .catch(() => loadHist(c).then(h => h[c] || []));
 let idxFull = null;
 const loadIdx = () => idxFull ??= fetch('data/full/_indices.json').then(okJson).then(o => o.VNINDEX || [])

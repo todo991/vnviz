@@ -7,7 +7,7 @@
 Chạy:  python3 fetch_full.py
 Lưu đệm từng tháng ở data/raw/ (chạy lại sẽ tiếp tục, chỉ tải lại tháng hiện tại).
 Kết quả:
-  data/full/<MÃ>.json      lịch sử theo cột cho website (mã đang niêm yết)
+  data/full/<AB>.json      lịch sử theo cột cho website, gộp theo 2 ký tự đầu của mã
   export/*.csv.gz          toàn bộ dữ liệu dạng CSV, gồm cả mã đã huỷ niêm yết
 """
 import csv, datetime as dt, gzip, json, os, sys, time, urllib.parse, urllib.request
@@ -81,6 +81,18 @@ def collect(kind, start, fetcher):
     return out
 
 
+def write_groups(groups):
+    """Mỗi file data/full/<2 ký tự đầu>.json chứa {MÃ: lịch sử theo cột} (ít file, tải nhỏ)."""
+    os.makedirs(FULL, exist_ok=True)
+    for f in os.listdir(FULL):
+        if f.endswith(".json") and f != "_indices.json":
+            os.remove(os.path.join(FULL, f))
+    for k, g in groups.items():
+        with open(os.path.join(FULL, f"{k}.json"), "w", encoding="utf-8") as f:
+            json.dump(g, f, separators=(",", ":"))
+    return sum(len(g) for g in groups.values())
+
+
 def write_csv(name, header, rows):
     os.makedirs(EXPORT, exist_ok=True)
     path = os.path.join(EXPORT, name)
@@ -107,8 +119,7 @@ def main():
     by = {}
     for r in prices:
         by.setdefault(r["code"], []).append(r)
-    os.makedirs(FULL, exist_ok=True)
-    n_full = 0
+    groups = {}
     for code, rows in by.items():
         if code not in listed:
             continue
@@ -116,9 +127,8 @@ def main():
         hrows = history.merge([[r["date"], r.get("adOpen") or r.get("adClose"), r.get("adHigh") or r.get("adClose"),
                                 r.get("adLow") or r.get("adClose"), r["adClose"], r.get("nmVolume") or 0,
                                 fnet.get((code, r["date"]), 0)] for r in rows if r.get("adClose")])
-        with open(os.path.join(FULL, f"{code}.json"), "w", encoding="utf-8") as f:
-            json.dump(history.encode(hrows), f, separators=(",", ":"))
-        n_full += 1
+        groups.setdefault(code[:2], {})[code] = history.encode(hrows)
+    n_full = write_groups(groups)
 
     ix = {}
     for r in sorted(idx, key=lambda r: r["date"]):
