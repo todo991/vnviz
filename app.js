@@ -1,0 +1,456 @@
+{
+'use strict';
+// ---------- tiện ích ----------
+const $ = (s, r = document) => r.querySelector(s);
+const app = $('#app');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const NF = d => new Intl.NumberFormat('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d});
+const n0 = NF(0), n1 = NF(1), n2 = NF(2);
+const F = {
+  p: v => v == null ? '—' : n2.format(v),
+  n2: v => v == null ? '—' : n2.format(v),
+  n1: v => v == null ? '—' : n1.format(v),
+  int: v => v == null ? '—' : n0.format(v),
+  pct: v => v == null ? '—' : (v > 0 ? '+' : '') + n2.format(v) + '%',
+  pc1: v => v == null ? '—' : n1.format(v) + '%',
+  vol: v => v == null ? '—' : v >= 1e9 ? n2.format(v / 1e9) + ' tỷ' : v >= 1e6 ? n2.format(v / 1e6) + ' tr' : v >= 1e3 ? n1.format(v / 1e3) + ' N' : n0.format(v),
+  vnd: v => v == null ? '—' : n0.format(v) + ' đ',
+};
+const pc = v => v == null || v === 0 ? 'ref' : v > 0 ? 'up' : 'dn';
+const bc = s => !s.p || !s.ref ? 'ref' : s.ce && s.p >= s.ce ? 'ce' : s.fl && s.p <= s.fl ? 'fl' : s.p > s.ref ? 'up' : s.p < s.ref ? 'dn' : 'ref';
+const fold = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
+const store = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }};
+const probe = document.createElement('span'); probe.hidden = true; document.body.append(probe);
+const col = c => { probe.className = c; probe.hidden = false; const v = getComputedStyle(probe).color; probe.hidden = true; return v; };
+const fmtDate = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '—';
+
+let M = null, BY = {}, cleanup = [];
+const hist = {};
+const loadHist = c => hist[c[0]] ??= fetch('data/hist/' + c[0] + '.json').then(r => r.json());
+function onResize(el, fn) { const ro = new ResizeObserver(() => fn()); ro.observe(el); cleanup.push(() => ro.disconnect()); }
+
+// ---------- tải dữ liệu có tiến trình ----------
+async function load() {
+  const r = await fetch('data/market.json');
+  const rd = r.body.getReader(); const parts = []; let got = 0; const est = 1.2e6;
+  for (;;) {
+    const {done, value} = await rd.read(); if (done) break;
+    parts.push(value); got += value.length;
+    $('#lp').style.width = Math.min(95, got / est * 100) + '%';
+    $('#lt').textContent = n0.format(got / 1024) + ' KB';
+  }
+  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  M = JSON.parse(new TextDecoder().decode(buf));
+  for (const s of M.stocks) BY[s.c] = s;
+  $('#asof').textContent = 'phiên ' + fmtDate(M.asOf) + ', cập nhật ' + M.generated.replace('T', ' ') + ' (giờ Việt Nam)';
+}
+
+// ---------- treemap (squarified) ----------
+function squarify(vals, x, y, w, h) {
+  const out = []; let i = 0;
+  const worst = (sum, mx, mn, s) => Math.max(s * s * mx / (sum * sum), sum * sum / (s * s * mn));
+  while (i < vals.length) {
+    const s = Math.min(w, h); let sum = vals[i], mx = vals[i], mn = vals[i], j = i + 1, best = worst(sum, mx, mn, s);
+    while (j < vals.length) {
+      const v = vals[j], ns = sum + v, wr = worst(ns, Math.max(mx, v), Math.min(mn, v), s);
+      if (wr > best) break; sum = ns; mx = Math.max(mx, v); mn = Math.min(mn, v); best = wr; j++;
+    }
+    if (w >= h) { const cw = h ? sum / h : 0; let yy = y; for (let k = i; k < j; k++) { const hh = cw ? vals[k] / cw : 0; out.push([x, yy, cw, hh]); yy += hh; } x += cw; w -= cw; }
+    else { const ch = w ? sum / w : 0; let xx = x; for (let k = i; k < j; k++) { const ww = ch ? vals[k] / ch : 0; out.push([xx, y, ww, ch]); xx += ww; } y += ch; h -= ch; }
+    i = j;
+  }
+  return out;
+}
+const METRICS = {pct: ['1 phiên', 4], perfW: ['1 tuần', 8], perfM: ['1 tháng', 15], perfQ: ['3 tháng', 25], perfYTD: ['Từ đầu năm', 40], perfY: ['1 năm', 50]};
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+function heat(v, cap, s, metric) {
+  if (metric === 'pct' && s) { const c = bc(s); if (c === 'ce') return 'rgb(150,45,190)'; if (c === 'fl') return 'rgb(14,128,170)'; }
+  if (v == null) return 'rgb(70,72,78)';
+  const t = Math.max(-1, Math.min(1, v / cap)), z = [64, 67, 74];
+  const c = t >= 0 ? (t < .5 ? mix(z, [22, 120, 68], t * 2) : mix([22, 120, 68], [30, 190, 100], t * 2 - 1))
+                   : (t > -.5 ? mix(z, [140, 34, 40], -t * 2) : mix([140, 34, 40], [236, 60, 64], -t * 2 - 1));
+  return `rgb(${c})`;
+}
+function scaleHTML(metric) {
+  const cap = METRICS[metric][1], st = [-1, -.66, -.33, 0, .33, .66, 1];
+  return '<div class="scale" aria-label="Thang màu">' + st.map(t => `<i style="background:${heat(t * cap, cap)}">${(t > 0 ? '+' : '') + n0.format(t * cap)}%</i>`).join('') + '</div>';
+}
+function drawMap(cv, list, metric, compact) {
+  const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (!W || !H) return;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = col('mapbg'); g.fillRect(0, 0, W, H);
+  const cap = METRICS[metric][1], hits = [];
+  const secs = {};
+  for (const s of list) if (s.mc > 0) (secs[s.sec] ??= []).push(s);
+  const sl = Object.entries(secs).map(([k, a]) => [k, a.sort((x, y) => y.mc - x.mc), a.reduce((t, s) => t + s.mc, 0)]).sort((a, b) => b[2] - a[2]);
+  const tot = sl.reduce((t, x) => t + x[2], 0);
+  const rs = squarify(sl.map(x => x[2] / tot * W * H), 0, 0, W, H);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  sl.forEach(([name, arr, sum], i) => {
+    let [x, y, w, h] = rs[i];
+    const head = h > 44 && w > 70 ? 16 : 0;
+    if (head) { g.fillStyle = col('maphead'); g.font = '600 11px "Be Vietnam Pro",sans-serif'; g.textAlign = 'left'; g.fillText(fit(g, name.toUpperCase(), w - 8), x + 4, y + 9); g.textAlign = 'center'; }
+    const ix = x + 1, iy = y + head + 1, iw = Math.max(0, w - 2), ih = Math.max(0, h - head - 2);
+    const r2 = squarify(arr.map(s => s.mc / sum * iw * ih), ix, iy, iw, ih);
+    arr.forEach((s, k) => {
+      const [a, b, c, d] = r2[k];
+      g.fillStyle = heat(s[metric], cap, s, metric); g.fillRect(a, b, c, d);
+      g.strokeStyle = col('mapbg'); g.lineWidth = 1; g.strokeRect(a + .5, b + .5, c - 1, d - 1);
+      hits.push([a, b, c, d, s]);
+      const fs = Math.min(compact ? 22 : 30, (c - 4) / (s.c.length * .8), d / 2.2);
+      if (fs >= 8) {
+        g.fillStyle = '#fff'; g.font = `700 ${fs}px "Be Vietnam Pro",sans-serif`;
+        const two = d > fs * 2.6 && fs >= 10;
+        g.fillText(s.c, a + c / 2, b + d / 2 - (two ? fs * .45 : 0));
+        if (two) { g.font = `500 ${Math.max(9, fs * .55)}px "Be Vietnam Pro",sans-serif`; g.fillText(F.pct(s[metric]), a + c / 2, b + d / 2 + fs * .6); }
+      }
+    });
+  });
+  cv._hits = hits;
+}
+function fit(g, t, w) { if (g.measureText(t).width <= w) return t; while (t.length > 1 && g.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; }
+function bindMap(cv, metricFn) {
+  const tip = $('#tip');
+  const at = e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return (cv._hits || []).find(h => x >= h[0] && x < h[0] + h[2] && y >= h[1] && y < h[1] + h[3]); };
+  cv.onmousemove = e => {
+    const h = at(e); if (!h) { tip.hidden = true; return; }
+    const s = h[4], m = metricFn();
+    const peers = M.stocks.filter(p => p.ind === s.ind && p.mc > 0).sort((a, b) => b.mc - a.mc).slice(0, 10);
+    if (!peers.includes(s)) peers.push(s);
+    tip.innerHTML = `<h3>${esc(s.c)} <span class="muted">${esc(s.ex)}</span></h3><div class="muted">${esc(s.n)}<br>${esc(s.sec)} › ${esc(s.ind)}</div>
+      <table><tbody>${peers.map(p => `<tr class="${p === s ? 'me' : ''}"><td>${esc(p.c)}</td><td class="num ${bc(p)}">${F.p(p.p)}</td><td class="num ${pc(p[m])}">${F.pct(p[m])}</td></tr>`).join('')}</tbody></table>`;
+    tip.hidden = false;
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    tip.style.left = Math.min(innerWidth - tw - 8, e.clientX + 16) + 'px';
+    tip.style.top = Math.max(8, Math.min(innerHeight - th - 8, e.clientY + 16)) + 'px';
+  };
+  cv.onmouseleave = () => { tip.hidden = true; };
+  cv.onclick = e => { const h = at(e); if (h) location.hash = 'ma-' + h[4].c; };
+  cleanup.push(() => { tip.hidden = true; });
+}
+
+// ---------- TỔNG QUAN ----------
+const INAME = {VNINDEX: 'VN-Index', VN30: 'VN30', HNX: 'HNX-Index', UPCOM: 'UPCoM-Index'};
+function spark(h) {
+  const a = h.slice(-120).map(x => x[1]), mn = Math.min(...a), mx = Math.max(...a), n = a.length;
+  const pts = a.map((v, i) => `${(i / (n - 1) * 200).toFixed(1)},${(46 - (v - mn) / (mx - mn || 1) * 42).toFixed(1)}`).join(' ');
+  const up = a[n - 1] >= a[0];
+  return `<svg viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" class="${up ? 'up' : 'dn'}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function miniTable(title, rows, valKey, valFmt, valHead) {
+  return `<section class="panel"><h2>${title}</h2>${rows.length ? `<table><thead><tr><th>Mã</th><th class="num">Giá</th><th class="num">%</th><th class="num">${valHead}</th></tr></thead><tbody>${rows.map(s =>
+    `<tr data-c="${esc(s.c)}"><td class="code"><a href="#ma-${esc(s.c)}">${esc(s.c)}</a></td><td class="num ${bc(s)}">${F.p(s.p)}</td><td class="num ${pc(s.pct)}">${F.pct(s.pct)}</td><td class="num">${valFmt(s[valKey])}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">Không có mã nào hôm nay</p>'}</section>`;
+}
+function viewHome() {
+  const S = M.stocks, traded = S.filter(s => s.vol > 0 && s.p), liq = traded.filter(s => (s.avgVol || 0) >= 100000);
+  const top = (a, f, n = 8) => [...a].sort(f).slice(0, n);
+  const br = {ce: 0, up: 0, ref: 0, dn: 0, fl: 0}; for (const s of traded) br[bc(s)]++;
+  const brN = traded.length || 1;
+  const BRN = {ce: 'Trần', up: 'Tăng', ref: 'Đứng giá', dn: 'Giảm', fl: 'Sàn'};
+  const sec = {}; for (const s of traded) if (s.mc > 0 && s.sec !== 'Khác') { const o = sec[s.sec] ??= [0, 0]; o[0] += s.mc * s.pct; o[1] += s.mc; }
+  const secs = Object.entries(sec).map(([k, [a, b]]) => [k, a / b]).sort((a, b) => b[1] - a[1]);
+  const smax = Math.max(...secs.map(x => Math.abs(x[1])), .5);
+  const vn = M.indices.VNINDEX;
+  const headline = !vn ? 'Thị trường hôm nay' : `VN-Index ${vn.pct >= 0 ? 'tăng' : 'giảm'} ${n2.format(Math.abs(vn.pct))}% ${vn.pct >= 0 ? 'lên' : 'xuống'} ${n2.format(vn.close)} điểm`;
+  app.innerHTML = `
+  <h1>${esc(headline)}, ${br.up + br.ce} mã tăng và ${br.dn + br.fl} mã giảm</h1>
+  <div class="grid idx">${['VNINDEX', 'VN30', 'HNX', 'UPCOM'].filter(k => M.indices[k]).map(k => { const x = M.indices[k]; return `
+    <div class="panel icard"><span class="nm">${INAME[k]}</span><span class="num ${pc(x.pct)}">${F.pct(x.pct)}</span>
+    <span class="v">${n2.format(x.close)}</span><span class="num ${pc(x.chg)}">${(x.chg > 0 ? '+' : '') + n2.format(x.chg)}</span>
+    ${spark(x.hist)}<span class="br muted"><span class="up">▲ ${x.adv ?? '—'}</span> · <span class="ref">■ ${x.unch ?? '—'}</span> · <span class="dn">▼ ${x.dec ?? '—'}</span> · GTGD ${F.int((x.val || 0) / 1e9)} tỷ</span></div>`; }).join('')}</div>
+  <div class="grid home">
+    <section class="panel mappanel"><div class="mapbar"><h2 style="margin:0">Bản đồ sàn HOSE, phiên ${fmtDate(M.asOf)}</h2>${scaleHTML('pct')}</div>
+      <div class="fig"><canvas id="hm" aria-label="Bản đồ nhiệt cổ phiếu HOSE theo ngành"></canvas></div>
+      <p class="muted" style="margin:6px 0 0;font-size:13px">Diện tích ô theo vốn hoá, màu theo % thay đổi trong phiên. Tím là trần, xanh lam là sàn. Bấm vào một ô để xem chi tiết mã. <a href="#ban-do">Mở bản đồ đầy đủ</a></p></section>
+    <div class="grid" style="align-content:start">
+      <section class="panel"><h2>Độ rộng thị trường, ${n0.format(traded.length)} mã có giao dịch</h2>
+        <div class="breadth">${Object.keys(br).map(k => `<i class="${k}" style="width:${br[k] / brN * 100}%;background:currentColor" title="${BRN[k]}: ${br[k]}"></i>`).join('')}</div>
+        <div class="legend">${Object.keys(br).map(k => `<span><b class="${k}" style="background:currentColor"></b>${BRN[k]} ${br[k]}</span>`).join('')}</div></section>
+      <section class="panel"><h2>Ngành, % thay đổi theo vốn hoá</h2>${secs.map(([k, v]) => { const w = Math.abs(v) / smax * 50; return `
+        <div class="srow"><span title="${esc(k)}">${esc(k)}</span><span class="t"><i class="${pc(v)}" style="background:currentColor;width:${w}%;left:${v >= 0 ? 50 : 50 - w}%"></i></span><span class="num ${pc(v)}">${F.pct(v)}</span></div>`; }).join('')}</section>
+    </div>
+  </div>
+  <div class="grid sig">
+    ${miniTable('Tăng mạnh nhất', top(liq, (a, b) => b.pct - a.pct), 'vol', F.vol, 'KL')}
+    ${miniTable('Giảm mạnh nhất', top(liq, (a, b) => a.pct - b.pct), 'vol', F.vol, 'KL')}
+    ${miniTable('Giá trị giao dịch lớn nhất', top(traded, (a, b) => b.val - a.val), 'val', v => F.vol(v), 'GTGD')}
+    ${miniTable('Khối lượng đột biến', top(liq.filter(s => s.relVol), (a, b) => b.relVol - a.relVol), 'relVol', v => n1.format(v) + '×', 'KL/TB20')}
+    ${miniTable('Đỉnh 52 tuần mới', top(liq.filter(s => s.p >= s.hi52 * .995), (a, b) => b.pct - a.pct), 'hi52', F.p, 'Đỉnh 52T')}
+    ${miniTable('Đáy 52 tuần mới', top(liq.filter(s => s.p <= s.lo52 * 1.005), (a, b) => a.pct - b.pct), 'lo52', F.p, 'Đáy 52T')}
+    ${miniTable('Quá mua, RSI trên 70', top(liq.filter(s => s.rsi > 70), (a, b) => b.rsi - a.rsi), 'rsi', F.n1, 'RSI')}
+    ${miniTable('Quá bán, RSI dưới 30', top(liq.filter(s => s.rsi < 30), (a, b) => a.rsi - b.rsi), 'rsi', F.n1, 'RSI')}
+  </div>`;
+  const cv = $('#hm'), hose = S.filter(s => s.ex === 'HOSE');
+  onResize(cv, () => drawMap(cv, hose, 'pct', true));
+  bindMap(cv, () => 'pct');
+  rowLinks();
+}
+function rowLinks() { app.querySelectorAll('tbody tr[data-c]').forEach(tr => tr.onclick = e => { if (e.target.closest('a')) return; location.hash = 'ma-' + tr.dataset.c; }); }
+
+// ---------- BỘ LỌC ----------
+const R = (key, opts) => ({key, opts});
+const FILTERS = [
+  {id: 'ex', l: 'Sàn', opts: [['HOSE', s => s.ex === 'HOSE'], ['HNX', s => s.ex === 'HNX'], ['UPCOM', s => s.ex === 'UPCOM']]},
+  {id: 'sec', l: 'Ngành', dyn: 'sec'},
+  {id: 'mc', l: 'Vốn hoá', opts: [['Rất lớn, trên 100.000 tỷ', s => s.mc > 1e5], ['Lớn, 10.000–100.000 tỷ', s => s.mc >= 1e4 && s.mc <= 1e5], ['Vừa, 1.000–10.000 tỷ', s => s.mc >= 1e3 && s.mc < 1e4], ['Nhỏ, 100–1.000 tỷ', s => s.mc >= 100 && s.mc < 1e3], ['Siêu nhỏ, dưới 100 tỷ', s => s.mc < 100], ['Trên 1.000 tỷ', s => s.mc >= 1e3], ['Trên 10.000 tỷ', s => s.mc >= 1e4]]},
+  {id: 'p', l: 'Giá (nghìn đ)', opts: [['Dưới 5', s => s.p < 5], ['5–10', s => s.p >= 5 && s.p < 10], ['10–20', s => s.p >= 10 && s.p < 20], ['20–50', s => s.p >= 20 && s.p < 50], ['Trên 50', s => s.p >= 50], ['Trên 10', s => s.p >= 10]]},
+  {id: 'pct', l: 'Thay đổi phiên', opts: [['Tăng', s => s.pct > 0], ['Giảm', s => s.pct < 0], ['Tăng trên 2%', s => s.pct > 2], ['Tăng trên 5%', s => s.pct > 5], ['Giảm quá 2%', s => s.pct < -2], ['Giảm quá 5%', s => s.pct < -5], ['Tăng trần', s => bc(s) === 'ce'], ['Giảm sàn', s => bc(s) === 'fl']]},
+  {id: 'av', l: 'KL trung bình 20 phiên', opts: [['Trên 50 nghìn', s => s.avgVol > 5e4], ['Trên 100 nghìn', s => s.avgVol > 1e5], ['Trên 500 nghìn', s => s.avgVol > 5e5], ['Trên 1 triệu', s => s.avgVol > 1e6], ['Trên 5 triệu', s => s.avgVol > 5e6]]},
+  {id: 'rv', l: 'KL tương đối', opts: [['Trên 1,5 lần', s => s.relVol > 1.5], ['Trên 2 lần', s => s.relVol > 2], ['Trên 3 lần', s => s.relVol > 3], ['Dưới 0,5 lần', s => s.relVol < .5]]},
+  {id: 'pe', l: 'P/E', opts: [['Dương', s => s.pe > 0], ['Dưới 5', s => s.pe > 0 && s.pe < 5], ['Dưới 10', s => s.pe > 0 && s.pe < 10], ['Dưới 15', s => s.pe > 0 && s.pe < 15], ['Dưới 20', s => s.pe > 0 && s.pe < 20], ['Trên 20', s => s.pe > 20], ['Âm (lỗ)', s => s.pe < 0]]},
+  {id: 'pb', l: 'P/B', opts: [['Dưới 1', s => s.pb > 0 && s.pb < 1], ['Dưới 1,5', s => s.pb > 0 && s.pb < 1.5], ['Dưới 2', s => s.pb > 0 && s.pb < 2], ['Dưới 3', s => s.pb > 0 && s.pb < 3], ['Trên 3', s => s.pb > 3]]},
+  {id: 'roe', l: 'ROE', opts: [['Dương', s => s.roe > 0], ['Trên 10%', s => s.roe > 10], ['Trên 15%', s => s.roe > 15], ['Trên 20%', s => s.roe > 20], ['Trên 25%', s => s.roe > 25], ['Âm', s => s.roe < 0]]},
+  {id: 'dy', l: 'Tỷ suất cổ tức', opts: [['Có cổ tức', s => s.dy > 0], ['Trên 2%', s => s.dy > 2], ['Trên 4%', s => s.dy > 4], ['Trên 6%', s => s.dy > 6], ['Trên 8%', s => s.dy > 8]]},
+  {id: 'fo', l: 'Sở hữu nước ngoài', opts: [['Trên 5%', s => s.fo > 5], ['Trên 15%', s => s.fo > 15], ['Trên 30%', s => s.fo > 30], ['Trên 45%', s => s.fo > 45]]},
+  {id: 'w', l: 'Hiệu suất 1 tuần', opts: [['Tăng', s => s.perfW > 0], ['Tăng trên 5%', s => s.perfW > 5], ['Tăng trên 10%', s => s.perfW > 10], ['Giảm', s => s.perfW < 0], ['Giảm quá 5%', s => s.perfW < -5], ['Giảm quá 10%', s => s.perfW < -10]]},
+  {id: 'm', l: 'Hiệu suất 1 tháng', opts: [['Tăng', s => s.perfM > 0], ['Tăng trên 10%', s => s.perfM > 10], ['Tăng trên 20%', s => s.perfM > 20], ['Giảm', s => s.perfM < 0], ['Giảm quá 10%', s => s.perfM < -10], ['Giảm quá 20%', s => s.perfM < -20]]},
+  {id: 'y', l: 'Hiệu suất 1 năm', opts: [['Tăng', s => s.perfY > 0], ['Tăng trên 20%', s => s.perfY > 20], ['Tăng trên 50%', s => s.perfY > 50], ['Tăng gấp đôi', s => s.perfY > 100], ['Giảm', s => s.perfY < 0], ['Giảm quá 30%', s => s.perfY < -30]]},
+  {id: 'rsi', l: 'RSI (14)', opts: [['Quá bán, dưới 30', s => s.rsi < 30], ['Dưới 40', s => s.rsi < 40], ['40–60', s => s.rsi >= 40 && s.rsi <= 60], ['Trên 60', s => s.rsi > 60], ['Quá mua, trên 70', s => s.rsi > 70]]},
+  {id: 's20', l: 'SMA 20', opts: [['Giá trên SMA20', s => s.sma20 > 0], ['Giá dưới SMA20', s => s.sma20 < 0], ['Trên 10% so với SMA20', s => s.sma20 > 10], ['Dưới 10% so với SMA20', s => s.sma20 < -10]]},
+  {id: 's50', l: 'SMA 50', opts: [['Giá trên SMA50', s => s.sma50 > 0], ['Giá dưới SMA50', s => s.sma50 < 0]]},
+  {id: 's200', l: 'SMA 200', opts: [['Giá trên SMA200', s => s.sma200 > 0], ['Giá dưới SMA200', s => s.sma200 < 0]]},
+  {id: 'hi', l: 'Đỉnh/đáy 52 tuần', opts: [['Sát đỉnh, trong 5%', s => s.fromHi > -5], ['Cách đỉnh trên 30%', s => s.fromHi < -30], ['Cách đỉnh trên 50%', s => s.fromHi < -50], ['Sát đáy, trong 5%', s => s.fromLo < 5], ['Cao hơn đáy trên 50%', s => s.fromLo > 50]]},
+  {id: 'beta', l: 'Beta', opts: [['Dưới 0,5', s => s.beta < .5], ['0,5–1', s => s.beta >= .5 && s.beta <= 1], ['Trên 1', s => s.beta > 1], ['Trên 1,5', s => s.beta > 1.5]]},
+];
+const PRESETS = [
+  ['Giá trị', {pe: 'Dưới 10', pb: 'Dưới 1,5', roe: 'Trên 15%', mc: 'Trên 1.000 tỷ'}],
+  ['Cổ tức cao', {dy: 'Trên 6%', mc: 'Trên 1.000 tỷ'}],
+  ['Quá bán', {rsi: 'Quá bán, dưới 30', av: 'Trên 100 nghìn'}],
+  ['Đột biến khối lượng', {rv: 'Trên 2 lần', av: 'Trên 100 nghìn'}],
+  ['Sát đỉnh 52 tuần', {hi: 'Sát đỉnh, trong 5%', av: 'Trên 100 nghìn'}],
+  ['Xu hướng tăng', {s20: 'Giá trên SMA20', s50: 'Giá trên SMA50', s200: 'Giá trên SMA200', av: 'Trên 100 nghìn'}],
+];
+const C = {
+  c: {h: 'Mã', r: s => `<td class="code"><a href="#ma-${esc(s.c)}">${esc(s.c)}</a></td>`},
+  n: {h: 'Tên', r: s => `<td class="name" title="${esc(s.nm)}">${esc(s.n)}</td>`},
+  ex: {h: 'Sàn'}, sec: {h: 'Ngành'}, ind: {h: 'Nhóm ngành'},
+  p: {h: 'Giá', f: F.p, k: bc}, pct: {h: '% phiên', f: F.pct, k: s => pc(s.pct)},
+  vol: {h: 'Khối lượng', f: F.int}, val: {h: 'GTGD (tỷ)', f: v => v == null ? '—' : n1.format(v / 1e9)},
+  mc: {h: 'Vốn hoá (tỷ)', f: F.int}, pe: {h: 'P/E', f: F.n2}, pb: {h: 'P/B', f: F.n2}, ps: {h: 'P/S', f: F.n2},
+  eps: {h: 'EPS (đ)', f: F.int}, bvps: {h: 'BVPS (đ)', f: F.int}, dy: {h: 'Cổ tức', f: F.pc1}, roe: {h: 'ROE', f: F.pc1},
+  roa: {h: 'ROA', f: F.pc1}, gm: {h: 'Biên gộp', f: F.pc1}, beta: {h: 'Beta', f: F.n2},
+  perfW: {h: '1 tuần', f: F.pct, k: s => pc(s.perfW)}, perfM: {h: '1 tháng', f: F.pct, k: s => pc(s.perfM)},
+  perfQ: {h: '3 tháng', f: F.pct, k: s => pc(s.perfQ)}, perfH: {h: '6 tháng', f: F.pct, k: s => pc(s.perfH)},
+  perfYTD: {h: 'Từ đầu năm', f: F.pct, k: s => pc(s.perfYTD)}, perfY: {h: '1 năm', f: F.pct, k: s => pc(s.perfY)},
+  vola: {h: 'Biến động ngày', f: F.pc1}, avgVol: {h: 'KLTB 20', f: F.int}, relVol: {h: 'KL tương đối', f: F.n2},
+  rsi: {h: 'RSI', f: F.n1}, sma20: {h: 'SMA20', f: F.pct, k: s => pc(s.sma20)}, sma50: {h: 'SMA50', f: F.pct, k: s => pc(s.sma50)},
+  sma200: {h: 'SMA200', f: F.pct, k: s => pc(s.sma200)}, hi52: {h: 'Đỉnh 52T', f: F.p}, lo52: {h: 'Đáy 52T', f: F.p},
+  fromHi: {h: 'Từ đỉnh', f: F.pct, k: s => pc(s.fromHi)}, fromLo: {h: 'Từ đáy', f: F.pct, k: s => pc(s.fromLo)},
+  sh: {h: 'CP lưu hành', f: F.int}, ff: {h: 'Free float', f: F.pc1}, fo: {h: 'Sở hữu NN', f: F.pc1},
+};
+const TABS = {
+  ov: ['Tổng quan', ['c', 'n', 'ex', 'sec', 'mc', 'pe', 'p', 'pct', 'vol']],
+  va: ['Định giá', ['c', 'mc', 'pe', 'pb', 'ps', 'eps', 'bvps', 'dy', 'roe', 'roa', 'gm', 'p', 'pct']],
+  pf: ['Hiệu suất', ['c', 'perfW', 'perfM', 'perfQ', 'perfH', 'perfYTD', 'perfY', 'vola', 'avgVol', 'relVol', 'p', 'pct']],
+  te: ['Kỹ thuật', ['c', 'beta', 'rsi', 'sma20', 'sma50', 'sma200', 'hi52', 'lo52', 'fromHi', 'fromLo', 'p', 'pct']],
+  ow: ['Sở hữu', ['c', 'n', 'mc', 'sh', 'ff', 'fo', 'avgVol', 'val', 'p', 'pct']],
+};
+const SP = 50;
+let scr = store.get('vnviz-scr', null) || {f: {}, tab: 'ov', sort: ['mc', -1], page: 0};
+function filtered() {
+  const act = FILTERS.filter(f => scr.f[f.id]);
+  return M.stocks.filter(s => act.every(f => {
+    const v = scr.f[f.id];
+    if (f.dyn) return s[f.dyn] === v;
+    const o = f.opts.find(o => o[0] === v); return !o || o[1](s);
+  }));
+}
+function viewScreener() {
+  const secs = [...new Set(M.stocks.map(s => s.sec))].sort((a, b) => a.localeCompare(b, 'vi'));
+  app.innerHTML = `<h1>Bộ lọc cổ phiếu</h1>
+  <div class="bar2"><span class="muted" style="font-size:14px">Mẫu lọc:</span>${PRESETS.map((p, i) => `<button class="btn" data-pre="${i}">${esc(p[0])}</button>`).join('')}<button class="btn" id="reset">Xoá bộ lọc</button></div>
+  <section class="panel filters">${FILTERS.map(f => `<label for="f-${f.id}">${esc(f.l)}<select id="f-${f.id}" data-f="${f.id}"><option value="">Bất kỳ</option>${(f.dyn ? secs.map(x => [x]) : f.opts).map(o => `<option>${esc(o[0])}</option>`).join('')}</select></label>`).join('')}</section>
+  <div class="bar2"><div class="seg" role="group" aria-label="Nhóm cột">${Object.entries(TABS).map(([k, t]) => `<button class="btn" data-tab="${k}">${t[0]}</button>`).join('')}</div>
+    <button class="btn" id="copy">Sao chép CSV</button><span class="count" id="cnt"></span></div>
+  <div class="panel" style="padding:0"><div class="scroll" id="tbl"></div></div><div class="pager" id="pg"></div>`;
+  app.querySelectorAll('select[data-f]').forEach(el => el.onchange = () => { scr.f[el.dataset.f] = el.value; if (!el.value) delete scr.f[el.dataset.f]; scr.page = 0; renderScr(); });
+  app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { scr.tab = b.dataset.tab; renderScr(); });
+  app.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { scr.f = {...PRESETS[b.dataset.pre][1]}; scr.page = 0; renderScr(); });
+  $('#reset').onclick = () => { scr.f = {}; scr.page = 0; renderScr(); };
+  $('#copy').onclick = async () => {
+    const cols = TABS[scr.tab][1], rows = sorted(filtered());
+    const csv = [cols.map(k => C[k].h).join(','), ...rows.map(s => cols.map(k => { const v = s[k]; return typeof v === 'string' ? '"' + v.replace(/"/g, '""') + '"' : v ?? ''; }).join(','))].join('\n');
+    try { await navigator.clipboard.writeText(csv); $('#copy').textContent = 'Đã sao chép ' + rows.length + ' dòng'; } catch { $('#copy').textContent = 'Trình duyệt chặn sao chép'; }
+    setTimeout(() => { const b = $('#copy'); if (b) b.textContent = 'Sao chép CSV'; }, 2500);
+  };
+  renderScr();
+}
+function sorted(rows) {
+  const [k, d] = scr.sort;
+  return rows.sort((a, b) => { const x = a[k], y = b[k]; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y, 'vi') : x - y) * d; });
+}
+function renderScr() {
+  store.set('vnviz-scr', scr);
+  app.querySelectorAll('select[data-f]').forEach(el => { el.value = scr.f[el.dataset.f] || ''; el.classList.toggle('on', !!el.value); });
+  app.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === scr.tab));
+  const rows = sorted(filtered()), cols = TABS[scr.tab][1], pages = Math.max(1, Math.ceil(rows.length / SP));
+  scr.page = Math.min(scr.page, pages - 1);
+  const slice = rows.slice(scr.page * SP, scr.page * SP + SP);
+  $('#cnt').textContent = `${n0.format(rows.length)} / ${n0.format(M.stocks.length)} mã`;
+  const isNum = k => !!C[k].f;
+  $('#tbl').innerHTML = rows.length ? `<table><thead><tr><th class="num">#</th>${cols.map(k => `<th class="s ${isNum(k) ? 'num' : ''}" data-k="${k}" ${scr.sort[0] === k ? `aria-sort="${scr.sort[1] > 0 ? 'ascending' : 'descending'}"` : ''}>${C[k].h}</th>`).join('')}</tr></thead>
+    <tbody>${slice.map((s, i) => `<tr data-c="${esc(s.c)}"><td class="num muted">${scr.page * SP + i + 1}</td>${cols.map(k => {
+      const c = C[k]; if (c.r) return c.r(s); if (!c.f) return `<td>${esc(s[k])}</td>`;
+      return `<td class="num ${c.k ? c.k(s) : ''}">${c.f(s[k])}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`
+    : '<p class="empty">Không có mã nào khớp tất cả điều kiện. Thử bỏ bớt một bộ lọc.</p>';
+  $('#tbl').querySelectorAll('th.s').forEach(th => th.onclick = () => { const k = th.dataset.k; scr.sort = [k, scr.sort[0] === k ? -scr.sort[1] : (isNum(k) ? -1 : 1)]; renderScr(); });
+  $('#pg').innerHTML = pages > 1 ? Array.from({length: pages}, (_, i) => i).filter(i => i < 2 || i >= pages - 2 || Math.abs(i - scr.page) <= 2)
+    .map((i, j, a) => (j && i - a[j - 1] > 1 ? '<span class="muted" style="padding:8px 4px">…</span>' : '') + `<button class="btn" data-p="${i}" aria-pressed="${i === scr.page}">${i + 1}</button>`).join('') : '';
+  $('#pg').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { scr.page = +b.dataset.p; renderScr(); $('#tbl').scrollIntoView({block: 'nearest'}); });
+  rowLinks();
+}
+
+// ---------- BẢN ĐỒ ----------
+let mapSt = store.get('vnviz-map', {u: 'HOSE', m: 'pct'});
+function viewMap() {
+  const U = {HOSE: 'HOSE', HNX: 'HNX', UPCOM: 'UPCoM', ALL: 'Toàn thị trường'};
+  app.innerHTML = `<div class="mapbar"><h1 style="margin:0;font-size:26px">Bản đồ thị trường</h1>
+    <div class="seg" role="group" aria-label="Sàn">${Object.entries(U).map(([k, v]) => `<button class="btn" data-u="${k}">${v}</button>`).join('')}</div>
+    <label for="mm">Màu theo<select id="mm">${Object.entries(METRICS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select></label>
+    <span id="msc" style="margin-left:auto"></span></div>
+    <div class="fig bigmap"><canvas id="bm" aria-label="Bản đồ nhiệt cổ phiếu theo ngành"></canvas></div>
+    <p class="muted" style="font-size:13px;margin:6px 0 0">Diện tích ô theo vốn hoá, nhóm theo ngành ICB cấp 2. Rê chuột để so sánh với các mã cùng nhóm ngành, bấm để mở trang mã.</p>`;
+  const cv = $('#bm');
+  const draw = () => {
+    app.querySelectorAll('[data-u]').forEach(b => b.setAttribute('aria-pressed', b.dataset.u === mapSt.u));
+    $('#mm').value = mapSt.m; $('#msc').innerHTML = scaleHTML(mapSt.m);
+    drawMap(cv, mapSt.u === 'ALL' ? M.stocks : M.stocks.filter(s => s.ex === mapSt.u), mapSt.m, false);
+    store.set('vnviz-map', mapSt);
+  };
+  app.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { mapSt.u = b.dataset.u; draw(); });
+  $('#mm').onchange = e => { mapSt.m = e.target.value; draw(); };
+  onResize(cv, draw); bindMap(cv, () => mapSt.m);
+}
+
+// ---------- CHI TIẾT MÃ ----------
+const RANGES = [['1 tháng', 22], ['3 tháng', 66], ['6 tháng', 130], ['1 năm', 250], ['Tất cả', 9999]];
+let qRange = store.get('vnviz-range', 130);
+function viewQuote(code) {
+  const s = BY[code];
+  if (!s) { app.innerHTML = `<h1>Không tìm thấy mã ${esc(code)}</h1><p><a href="#bo-loc">Về bộ lọc</a></p>`; return; }
+  document.title = s.c + ' · VNViz';
+  cleanup.push(() => { document.title = 'VNViz chứng khoán'; });
+  const k = bc(s);
+  const kv = [['Vốn hoá', F.int(s.mc) + ' tỷ'], ['P/E', F.n2(s.pe)], ['P/B', F.n2(s.pb)], ['P/S', F.n2(s.ps)], ['EPS 4 quý', F.vnd(s.eps)], ['BVPS', F.vnd(s.bvps)],
+    ['ROE', F.pc1(s.roe)], ['ROA', F.pc1(s.roa)], ['Biên lợi nhuận gộp', F.pc1(s.gm)], ['Tỷ suất cổ tức', F.pc1(s.dy)], ['Beta', F.n2(s.beta)], ['CP lưu hành', F.vol(s.sh)],
+    ['Free float', F.pc1(s.ff)], ['Sở hữu nước ngoài', F.pc1(s.fo)], ['Đỉnh 52 tuần', F.p(s.hi52)], ['Đáy 52 tuần', F.p(s.lo52)], ['Cách đỉnh 52T', F.pct(s.fromHi), pc(s.fromHi)], ['Cách đáy 52T', F.pct(s.fromLo), pc(s.fromLo)],
+    ['RSI (14)', F.n1(s.rsi)], ['So với SMA20', F.pct(s.sma20), pc(s.sma20)], ['So với SMA50', F.pct(s.sma50), pc(s.sma50)], ['So với SMA200', F.pct(s.sma200), pc(s.sma200)], ['KLTB 20 phiên', F.vol(s.avgVol)], ['KL tương đối', s.relVol == null ? '—' : n2.format(s.relVol) + '×'],
+    ['Biến động ngày', F.pc1(s.vola)], ['Hiệu suất 1 tuần', F.pct(s.perfW), pc(s.perfW)], ['Hiệu suất 1 tháng', F.pct(s.perfM), pc(s.perfM)], ['Hiệu suất 3 tháng', F.pct(s.perfQ), pc(s.perfQ)], ['Hiệu suất 6 tháng', F.pct(s.perfH), pc(s.perfH)], ['Từ đầu năm', F.pct(s.perfYTD), pc(s.perfYTD)], ['Hiệu suất 1 năm', F.pct(s.perfY), pc(s.perfY)]];
+  const peers = M.stocks.filter(p => p.ind === s.ind && p.mc > 0).sort((a, b) => b.mc - a.mc).slice(0, 12);
+  if (!peers.includes(s)) peers.push(s);
+  app.innerHTML = `
+  <div class="qhead"><div><h1>${esc(s.c)} <span class="muted" style="font-weight:500;font-size:.6em">${esc(s.ex)}</span></h1><div>${esc(s.nm || s.n)}</div>
+      <div class="qmeta"><span>${esc(s.sec)} › ${esc(s.ind)}</span></div></div>
+    <div><div class="px ${k}">${F.p(s.p)}</div><div class="chg ${k}">${s.chg > 0 ? '+' : ''}${F.n2(s.chg)} (${F.pct(s.pct)})</div></div>
+    <div class="qmeta"><span>Tham chiếu <b class="ref">${F.p(s.ref)}</b></span><span>Trần <b class="ce">${F.p(s.ce)}</b></span><span>Sàn <b class="fl">${F.p(s.fl)}</b></span>
+      <span>Mở cửa <b>${F.p(s.o)}</b></span><span>Cao <b>${F.p(s.h)}</b></span><span>Thấp <b>${F.p(s.l)}</b></span><span>Khối lượng <b>${F.int(s.vol)}</b></span><span>Giá trị <b>${F.vol(s.val)}</b></span><span>Phiên <b>${fmtDate(s.last)}</b></span></div></div>
+  <section class="panel"><div class="bar2" style="margin:0 0 8px"><div class="seg" role="group" aria-label="Khoảng thời gian">${RANGES.map(r => `<button class="btn" data-r="${r[1]}">${r[0]}</button>`).join('')}</div>
+    <span class="legend"><span><b style="background:#e39b2d"></b>SMA20</span><span><b style="background:#3d7fd9"></b>SMA50</span></span><span class="ohlc muted" id="ohlc" style="margin-left:auto"></span></div>
+    <div class="chartwrap"><canvas id="ch" aria-label="Biểu đồ nến giá ${esc(s.c)}"></canvas></div></section>
+  <div class="grid qgrid">
+    <section class="panel"><h2>Chỉ số cơ bản và kỹ thuật</h2><div class="kv">${kv.map(x => `<div><span>${x[0]}</span><b class="${x[2] || ''}">${x[1]}</b></div>`).join('')}</div></section>
+    <section class="panel" style="padding:14px 0 0"><h2 style="padding:0 14px">Cùng nhóm ngành: ${esc(s.ind)}</h2><div class="scroll"><table><thead><tr><th>Mã</th><th>Tên</th><th class="num">Vốn hoá (tỷ)</th><th class="num">P/E</th><th class="num">P/B</th><th class="num">ROE</th><th class="num">1 năm</th><th class="num">Giá</th><th class="num">% phiên</th></tr></thead>
+      <tbody>${peers.map(p => `<tr data-c="${esc(p.c)}" ${p === s ? 'style="font-weight:700;background:var(--hover)"' : ''}><td class="code"><a href="#ma-${esc(p.c)}">${esc(p.c)}</a></td><td class="name">${esc(p.n)}</td><td class="num">${F.int(p.mc)}</td><td class="num">${F.n2(p.pe)}</td><td class="num">${F.n2(p.pb)}</td><td class="num">${F.pc1(p.roe)}</td><td class="num ${pc(p.perfY)}">${F.pct(p.perfY)}</td><td class="num ${bc(p)}">${F.p(p.p)}</td><td class="num ${pc(p.pct)}">${F.pct(p.pct)}</td></tr>`).join('')}</tbody></table></div></section>
+  </div>
+  <p class="muted" style="font-size:13px">Xem thêm báo cáo tài chính trên <a href="https://dstock.vndirect.com.vn/tong-quan/${encodeURIComponent(s.c)}" target="_blank" rel="noopener">VNDirect dstock</a>.</p>`;
+  rowLinks();
+  const cv = $('#ch'); let data = null, hover = -1;
+  const setR = () => app.querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === qRange));
+  app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { qRange = +b.dataset.r; store.set('vnviz-range', qRange); setR(); draw(); });
+  setR();
+  const draw = () => drawChart(cv, data, qRange, hover);
+  onResize(cv, draw);
+  loadHist(code).then(h => { if (!document.body.contains(cv)) return; data = (h[code] || []); if (!data.length) $('#ohlc').textContent = 'Chưa có dữ liệu lịch sử'; draw(); })
+    .catch(() => { $('#ohlc').textContent = 'Không tải được lịch sử giá'; });
+  cv.onmousemove = e => { if (!cv._x) return; const r = cv.getBoundingClientRect(); hover = cv._x(e.clientX - r.left); draw(); };
+  cv.onmouseleave = () => { hover = -1; draw(); };
+}
+function drawChart(cv, rows, range, hover) {
+  const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (!W || !H) return;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  if (!rows) { g.fillStyle = col('muted'); g.font = '14px "Be Vietnam Pro",sans-serif'; g.fillText('Đang tải biểu đồ…', 12, 24); return; }
+  if (!rows.length) return;
+  const cl = rows.map(r => r[4]);
+  const sma = n => cl.map((_, i) => i < n - 1 ? null : cl.slice(i - n + 1, i + 1).reduce((a, b) => a + b, 0) / n);
+  const s20 = sma(20), s50 = sma(50);
+  const st = Math.max(0, rows.length - range), D = rows.slice(st), n = D.length;
+  const R = 58, B = 22, T = 8, PH = (H - B - T) * .78, VT = T + PH + 8, VH = H - B - VT, PW = W - R - 4;
+  let lo = Infinity, hi = -Infinity, vmax = 0;
+  D.forEach((r, i) => { lo = Math.min(lo, r[3]); hi = Math.max(hi, r[2]); vmax = Math.max(vmax, r[5]); for (const a of [s20, s50]) { const v = a[st + i]; if (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); } } });
+  const pad = (hi - lo) * .06 || 1; lo -= pad; hi += pad;
+  const X = i => 4 + (i + .5) * PW / n, Y = v => T + (hi - v) / (hi - lo) * PH;
+  const ink = col('muted'), line = col('gridc'), up = col('up'), dn = col('dn');
+  g.font = '12px "Be Vietnam Pro",sans-serif'; g.textBaseline = 'middle';
+  const step = niceStep((hi - lo) / Math.max(3, Math.floor(PH / 60)));
+  g.strokeStyle = line; g.lineWidth = 1; g.fillStyle = ink; g.textAlign = 'left';
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) { const y = Math.round(Y(v)) + .5; g.beginPath(); g.moveTo(4, y); g.lineTo(4 + PW, y); g.stroke(); g.fillText(n2.format(v), W - R + 6, y); }
+  const lblEvery = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(PW / 90))));
+  g.textAlign = 'center';
+  for (let i = Math.floor(lblEvery / 2); i < n; i += lblEvery) { const d = D[i][0]; g.fillText(n > 260 ? d.slice(5, 7) + '/' + d.slice(2, 4) : d.slice(8, 10) + '/' + d.slice(5, 7), X(i), H - B / 2); }
+  const cw = Math.max(1, PW / n * .7);
+  D.forEach((r, i) => {
+    const [, o, h, l, c, v] = r, x = X(i), clr = c >= o ? up : dn;
+    g.strokeStyle = g.fillStyle = clr;
+    g.beginPath(); g.moveTo(Math.round(x) + .5, Y(h)); g.lineTo(Math.round(x) + .5, Y(l)); g.stroke();
+    const y1 = Y(Math.max(o, c)), y2 = Y(Math.min(o, c)); g.fillRect(x - cw / 2, y1, cw, Math.max(1, y2 - y1));
+    g.globalAlpha = .45; const vh = vmax ? v / vmax * VH : 0; g.fillRect(x - cw / 2, VT + VH - vh, cw, vh); g.globalAlpha = 1;
+  });
+  for (const [a, c] of [[s20, '#e39b2d'], [s50, '#3d7fd9']]) {
+    g.strokeStyle = c; g.lineWidth = 1.5; g.beginPath(); let on = false;
+    D.forEach((_, i) => { const v = a[st + i]; if (v == null) return; on ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v)); on = true; }); g.stroke();
+  }
+  g.lineWidth = 1;
+  const last = D[n - 1][4], ly = Y(last); g.fillStyle = last >= (D[n - 2] || D[n - 1])[4] ? up : dn;
+  g.fillRect(W - R + 1, ly - 9, R - 2, 18); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText(n2.format(last), W - R + 6, ly);
+  cv._x = px => Math.max(0, Math.min(n - 1, Math.floor((px - 4) / PW * n)));
+  const i = hover >= 0 ? hover : n - 1, r = D[i];
+  if (hover >= 0) { g.strokeStyle = ink; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(Math.round(X(i)) + .5, T); g.lineTo(Math.round(X(i)) + .5, H - B); g.stroke(); g.setLineDash([]); }
+  const prev = D[i - 1] || rows[st - 1], chg = prev ? (r[4] / prev[4] - 1) * 100 : null;
+  const el = document.getElementById('ohlc');
+  if (el) el.textContent = `${fmtDate(r[0])}  Mở ${n2.format(r[1])}  Cao ${n2.format(r[2])}  Thấp ${n2.format(r[3])}  Đóng ${n2.format(r[4])}  ${chg == null ? '' : F.pct(chg)}  KL ${F.vol(r[5])}`;
+}
+function niceStep(x) { const p = 10 ** Math.floor(Math.log10(x)), f = x / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
+
+// ---------- tìm kiếm ----------
+function bindSearch() {
+  const q = $('#q'), ul = $('#sugg'); let items = [], sel = 0;
+  const show = () => {
+    const t = fold(q.value.trim()); if (!t || !M) { ul.hidden = true; return; }
+    const T = t.toUpperCase();
+    items = M.stocks.filter(s => s.c.startsWith(T)).sort((a, b) => a.c.length - b.c.length || (b.mc || 0) - (a.mc || 0))
+      .concat(M.stocks.filter(s => !s.c.startsWith(T) && fold(s.n + ' ' + s.nm).includes(t)).sort((a, b) => (b.mc || 0) - (a.mc || 0))).slice(0, 8);
+    sel = 0; ul.hidden = !items.length;
+    ul.innerHTML = items.map((s, i) => `<li role="option" data-i="${i}" aria-selected="${i === sel}"><b>${esc(s.c)}</b><span>${esc(s.n)} · ${esc(s.ex)}</span></li>`).join('');
+  };
+  const go = s => { if (!s) return; location.hash = 'ma-' + s.c; q.value = ''; ul.hidden = true; q.blur(); };
+  q.oninput = show;
+  q.onkeydown = e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; ul.querySelectorAll('li').forEach((li, i) => li.setAttribute('aria-selected', i === sel)); }
+    if (e.key === 'Escape') ul.hidden = true;
+  };
+  $('#search').onsubmit = e => { e.preventDefault(); go(items[sel] || BY[q.value.trim().toUpperCase()]); };
+  ul.onmousedown = e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); go(items[+li.dataset.i]); } };
+  q.onblur = () => setTimeout(() => { ul.hidden = true; }, 150);
+  addEventListener('keydown', e => { if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); q.focus(); } });
+}
+
+// ---------- điều hướng ----------
+function route() {
+  cleanup.forEach(f => f()); cleanup = [];
+  const h = decodeURIComponent(location.hash.slice(1)) || 'tong-quan';
+  const v = h.startsWith('ma-') ? 'ma' : ['bo-loc', 'ban-do'].includes(h) ? h : 'tong-quan';
+  document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (v === 'ma') viewQuote(h.slice(3).toUpperCase()); else if (v === 'bo-loc') viewScreener(); else if (v === 'ban-do') viewMap(); else viewHome();
+  scrollTo(0, 0);
+}
+bindSearch();
+load().then(() => {
+  addEventListener('hashchange', route); route();
+  new MutationObserver(route).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', route);
+}).catch(e => { app.innerHTML = `<div class="empty"><h1>Không tải được dữ liệu</h1><p>${esc(e.message)}</p></div>`; });
+}

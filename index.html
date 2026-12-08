@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VNViz chứng khoán</title>
+<meta name="claude:search" content="Trang phân tích cổ phiếu Việt Nam kiểu Finviz: tổng quan thị trường, bộ lọc cổ phiếu theo hàng chục tiêu chí, bản đồ nhiệt HOSE/HNX/UPCoM theo ngành và trang chi tiết từng mã với biểu đồ nến. Giao diện dày đặc số liệu, màu theo quy ước bảng điện (tím trần, xanh tăng, vàng tham chiếu, đỏ giảm, xanh lam sàn). Còn gọi là stock screener, heatmap, bảng giá chứng khoán.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#tong-quan" aria-label="VNViz trang chủ"><svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><rect x="1" y="1" width="12" height="16" fill="#0fa958"/><rect x="15" y="1" width="12" height="9" fill="#e5383b"/><rect x="15" y="12" width="12" height="15" fill="#0fa958" opacity=".7"/><rect x="1" y="19" width="12" height="8" fill="#b44fd6"/></svg>VNViz</a>
+  <nav class="tabs" aria-label="Điều hướng">
+    <a href="#tong-quan" data-v="tong-quan">Tổng quan</a>
+    <a href="#bo-loc" data-v="bo-loc">Bộ lọc</a>
+    <a href="#ban-do" data-v="ban-do">Bản đồ</a>
+  </nav>
+  <form class="search" id="search" autocomplete="off" role="search">
+    <input id="q" type="search" placeholder="Tìm mã hoặc tên…" aria-label="Tìm mã cổ phiếu" spellcheck="false">
+    <ul id="sugg" class="sugg" role="listbox" hidden></ul>
+  </form>
+</header>
+<main id="app">
+  <div class="loading" id="loading"><p>Đang tải dữ liệu thị trường…</p><div class="bar"><i id="lp"></i></div><p class="muted" id="lt">0 KB</p></div>
+</main>
+<footer class="foot band">
+  <p>Dữ liệu: API công khai của VNDirect, <span id="asof">—</span>. Giá tính bằng nghìn đồng, vốn hoá tính bằng tỷ đồng. Biểu đồ dùng giá đã điều chỉnh. Thông tin chỉ để tham khảo, không phải khuyến nghị đầu tư.</p>
+</footer>
+<div id="tip" class="tip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
