@@ -61,6 +61,11 @@ const checks = [
     const q = await p.textContent('main');
     return /Lịch sự kiện/.test(h) && days >= 3 && labels.length === 1 && labels[0] === 'Cổ tức tiền mặt' && q.includes('Sự kiện quyền');
   }],
+  ['T8 trang mã có bảng cổ đông lớn', async p => {
+    await go(p, 'ma-FPT'); await p.waitForTimeout(1000);
+    const t = await p.textContent('#hold').catch(() => '');
+    return t.includes('Cổ đông lớn và ban lãnh đạo') && t.includes('Trương Gia Bình');
+  }],
 ];
 checks.views = ['nganh', 'lich'];
 module.exports = checks;

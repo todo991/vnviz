@@ -128,3 +128,19 @@ class Events(unittest.TestCase):
         self.assertIsNone(signals.normalize_event({"code": "X", "type": "LISTED", "locale": "VN", "effectiveDate": "2027-01-01"}))
         self.assertIsNone(signals.normalize_event({"code": "X", "type": "DIVIDEND", "locale": "EN", "effectiveDate": "2027-01-01"}))
         self.assertIsNone(signals.normalize_event({"code": "X", "type": "DIVIDEND", "locale": "VN"}))
+
+
+class Holders(unittest.TestCase):
+    def raw(self, name, pct, role="Cổ đông lớn", typ="COMPANY"):
+        return {"code": "FPT", "shareholderName": name, "roleType": role, "shareholderType": typ,
+                "numberOfShares": pct * 1e6 if pct is not None else None, "ownershipPct": pct, "effectiveDate": "2026-09-21"}
+
+    def test_sorted_and_limited(self):
+        rows = [self.raw(f"N{i}", i) for i in range(20)]
+        out = signals.top_holders(rows, 5)
+        self.assertEqual([h["name"] for h in out], ["N19", "N18", "N17", "N16", "N15"])
+        self.assertEqual(out[0], {"name": "N19", "role": "Cổ đông lớn", "type": "COMPANY", "shares": 19e6, "pct": 19, "date": "2026-09-21"})
+
+    def test_missing_pct_goes_last(self):
+        rows = [self.raw("A", None), self.raw("B", 1.5)]
+        self.assertEqual([h["name"] for h in signals.top_holders(rows)], ["B", "A"])

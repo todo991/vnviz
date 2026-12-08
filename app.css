@@ -147,3 +147,5 @@ th.s[aria-sort=ascending]::after{content:" ▴"}
 .ev-ISSUE{color:var(--ce)}
 .evn{color:var(--mut)}
 @media(max-width:600px){.evrow{grid-template-columns:4.5em minmax(0,1fr) auto}.evn{grid-column:1/-1;grid-row:2}}
+.own{display:inline-block;width:90px;height:8px;background:var(--hover);border-radius:4px;margin-right:8px;vertical-align:middle;overflow:hidden}
+.own i{display:block;height:100%;background:var(--fl)}

@@ -196,9 +196,30 @@ def fetch_events():
     print(f"   {len(ev)} sự kiện")
 
 
+def fetch_holders():
+    codes = [r["code"] for r in get("stocks", {"q": "type:stock~floor:HOSE,HNX,UPCOM~status:listed", "size": 5000, "fields": "code"})["data"]]
+    def job(batch):
+        return get("shareholders", {"q": "code:" + ",".join(batch), "size": 20000})["data"]
+    by = {}
+    with ThreadPoolExecutor(4) as ex:
+        for rows in ex.map(job, [codes[i:i + 60] for i in range(0, len(codes), 60)]):
+            for r in rows:
+                by.setdefault(r["code"], []).append(r)
+    files = {}
+    for c, rows in by.items():
+        files.setdefault(c[0], {})[c] = signals.top_holders(rows)
+    os.makedirs(os.path.join(OUT, "holders"), exist_ok=True)
+    for k, v in files.items():
+        with open(os.path.join(OUT, "holders", f"{k}.json"), "w", encoding="utf-8") as f:
+            json.dump(v, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"   cổ đông của {len(by)} mã")
+
+
 def extras():
     print("Sự kiện quyền…")
     fetch_events()
+    print("Cổ đông lớn…")
+    fetch_holders()
 
 
 def main():

@@ -29,6 +29,8 @@ const fmtDate = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0,
 let M = null, BY = {}, cleanup = [];
 const hist = {};
 const loadHist = c => hist[c[0]] ??= fetch('data/hist/' + c[0] + '.json').then(r => r.json());
+const holders = {};
+const loadHolders = c => holders[c[0]] ??= fetch('data/holders/' + c[0] + '.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
 function onResize(el, fn) { const ro = new ResizeObserver(() => fn()); ro.observe(el); cleanup.push(() => ro.disconnect()); }
 
 // ---------- tải dữ liệu có tiến trình ----------
@@ -516,6 +518,7 @@ function viewQuote(code) {
     <div class="qmeta" style="margin-bottom:8px"><span>Mua <b>${F.vol(s.fbuy)}</b></span><span>Bán <b>${F.vol(s.fsell)}</b></span><span>Ròng phiên <b class="${pc(s.fnet)}">${F.money(s.fnet)}</b></span><span>Ròng 5 phiên <b class="${pc(s.f5)}">${F.money(s.f5)}</b></span><span>Ròng 20 phiên <b class="${pc(s.f20)}">${F.money(s.f20)}</b></span><span>Sở hữu NN <b>${F.pc1(s.fo)}</b></span><span>Room ngoại còn lại <b>${F.pc1(s.room)}</b></span></div>
     <div class="chartwrap" style="height:180px"><canvas id="fch" aria-label="Giá trị mua bán ròng của khối ngoại 60 phiên"></canvas></div></section>
   <div id="evp"></div>
+  <div id="hold"></div>
   <div class="grid qgrid">
     <section class="panel"><h2>Chỉ số cơ bản và kỹ thuật</h2><div class="kv">${kv.map(x => `<div><span>${x[0]}</span><b class="${x[2] || ''}">${x[1]}</b></div>`).join('')}</div></section>
     <section class="panel" style="padding:14px 0 0"><h2 style="padding:0 14px">Cùng nhóm ngành: ${esc(s.ind)}</h2><div class="scroll"><table><thead><tr><th>Mã</th><th>Tên</th><th class="num">Vốn hoá (tỷ)</th><th class="num">P/E</th><th class="num">P/B</th><th class="num">ROE</th><th class="num">1 năm</th><th class="num">Giá</th><th class="num">% phiên</th></tr></thead>
@@ -525,6 +528,10 @@ function viewQuote(code) {
   rowLinks();
   loadEvents().then(ev => { const a = ev.filter(e => e.c === code), box = $('#evp'); if (!a.length || !box) return;
     box.innerHTML = `<section class="panel" style="margin-top:14px"><h2>Sự kiện quyền</h2>${a.map(e => `<div class="evrow"><span>${fmtDate(e.d)}</span><span class="evl ev-${esc(e.type)}">${esc(e.label)}</span><span class="evn">${esc(e.note)}</span><span class="num">${esc(evValue(e))}</span></div>`).join('')}</section>`; });
+  loadHolders(code).then(hh => { const a = hh[code] || [], box = $('#hold'); if (!a.length || !box) return;
+    const mx = Math.max(...a.map(x => x.pct || 0), 1);
+    box.innerHTML = `<section class="panel" style="margin-top:14px;padding:14px 0 0"><h2 style="padding:0 14px">Cổ đông lớn và ban lãnh đạo</h2><div class="scroll"><table><thead><tr><th>Tên</th><th>Vai trò</th><th class="num">Số cổ phiếu</th><th style="min-width:160px">Tỷ lệ sở hữu</th><th class="num">Cập nhật</th></tr></thead><tbody>${a.map(x => `
+      <tr style="cursor:default"><td class="name">${esc(x.name)}</td><td class="muted">${esc(x.role)}</td><td class="num">${F.int(x.shares)}</td><td><span class="own"><i style="width:${(x.pct || 0) / mx * 100}%"></i></span><span class="num">${x.pct == null ? '—' : n2.format(x.pct) + '%'}</span></td><td class="num muted">${fmtDate(x.date)}</td></tr>`).join('')}</tbody></table></div></section>`; });
   const cv = $('#ch'); let data = null, hover = -1;
   const wrap = cv.parentElement, base = wrap.style.height;
   const setR = () => {

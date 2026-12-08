@@ -160,3 +160,11 @@ def normalize_event(raw):
     if t == "DIVIDEND":
         e["pay"] = raw.get("expiredDate")
     return e
+
+
+def top_holders(rows, n=15):
+    """Cổ đông lớn / ban lãnh đạo, sắp theo tỷ lệ sở hữu giảm dần (thiếu tỷ lệ xếp cuối)."""
+    rows = sorted(rows, key=lambda r: -(r.get("ownershipPct") if r.get("ownershipPct") is not None else -1))
+    return [{"name": (r.get("shareholderName") or "").strip(), "role": (r.get("roleType") or "").strip(),
+             "type": r.get("shareholderType"), "shares": r.get("numberOfShares"), "pct": r.get("ownershipPct"),
+             "date": r.get("effectiveDate")} for r in rows[:n]]
