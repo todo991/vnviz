@@ -81,5 +81,11 @@
       return r;
     }).sort((x, y) => y.mc - x.mc);
   }
-  return {sma, ema, rsi, macd, bollinger, resample, median, sectorStats};
+  function quantile(arr, q) {
+    const a = arr.filter(v => v != null && isFinite(v)).sort((x, y) => x - y);
+    if (!a.length) return null;
+    const pos = (a.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return a[lo] + (a[hi] - a[lo]) * (pos - lo);
+  }
+  return {sma, ema, rsi, macd, bollinger, resample, median, sectorStats, quantile};
 });

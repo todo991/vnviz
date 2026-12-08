@@ -65,3 +65,11 @@ test('sectorStats: hiệu suất theo vốn hoá, trung vị P/E dương, gom th
   assert.equal(a.pb, 2); assert.equal(a.roe, 5);
   assert.equal(r[0].name, 'A');      // sắp xếp theo vốn hoá giảm dần
 });
+
+test('quantile: nội suy tuyến tính, bỏ null', () => {
+  assert.equal(L.quantile([1, 2, 3, 4, 5], 0), 1);
+  assert.equal(L.quantile([5, 1, 3, 2, 4], 0.5), 3);
+  assert.equal(L.quantile([1, 2, 3, 4], 0.5), 2.5);
+  assert.equal(L.quantile([0, 10, null], 0.25), 2.5);
+  assert.equal(L.quantile([], 0.5), null);
+});

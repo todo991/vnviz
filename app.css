@@ -136,3 +136,5 @@ th.s[aria-sort=ascending]::after{content:" ▴"}
 .sigs .btn:disabled{opacity:.45;cursor:default}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tags span{font-size:12px;padding:2px 8px;border-radius:12px;background:var(--hover);border:1px solid var(--line)}
+.fig>canvas[hidden]{display:none}
+[hidden]{display:none!important}

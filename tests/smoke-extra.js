@@ -41,6 +41,15 @@ const checks = [
     await p.click('#reset');
     return n >= 5 && v.length > 0 && !/^0 /.test(cnt);
   }],
+  ['T6 bản đồ bong bóng: đổi trục, rê chuột có tooltip', async p => {
+    await go(p, 'ban-do'); await p.click('[data-mode="bub"]'); await p.waitForTimeout(400);
+    await p.selectOption('#bx', 'pb'); await p.selectOption('#by', 'perfY'); await p.waitForTimeout(300);
+    const cv = await p.$('#bub'); const r = await cv.boundingBox();
+    let tip = false;
+    for (let i = 0; i < 40 && !tip; i++) { await p.mouse.move(r.x + r.width * (0.2 + 0.6 * Math.random()), r.y + r.height * (0.2 + 0.6 * Math.random())); await p.waitForTimeout(40); tip = await p.$eval('#tip', e => !e.hidden); }
+    await p.click('[data-mode="tree"]');
+    return tip;
+  }],
 ];
 checks.views = ['nganh'];
 module.exports = checks;

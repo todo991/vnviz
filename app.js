@@ -119,7 +119,7 @@ function drawMap(cv, list, metric, compact) {
 function fit(g, t, w) { if (g.measureText(t).width <= w) return t; while (t.length > 1 && g.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; }
 function bindMap(cv, metricFn) {
   const tip = $('#tip');
-  const at = e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return (cv._hits || []).find(h => x >= h[0] && x < h[0] + h[2] && y >= h[1] && y < h[1] + h[3]); };
+  const at = e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (cv._find) return cv._find(x, y); return (cv._hits || []).find(h => x >= h[0] && x < h[0] + h[2] && y >= h[1] && y < h[1] + h[3]); };
   cv.onmousemove = e => {
     const h = at(e); if (!h) { tip.hidden = true; return; }
     const s = h[4], m = metricFn();
@@ -342,25 +342,81 @@ function renderScr() {
 
 // ---------- BẢN ĐỒ ----------
 let mapSt = store.get('vnviz-map', {u: 'HOSE', m: 'pct'});
+const BXAX = {pe: 'P/E', pb: 'P/B', roe: 'ROE (%)', beta: 'Beta', rsi: 'RSI 14', fo: 'Sở hữu nước ngoài (%)'};
+const BYAX = {pct: '1 phiên', perfW: '1 tuần', perfM: '1 tháng', perfQ: '3 tháng', perfYTD: 'Từ đầu năm', perfY: '1 năm'};
 function viewMap() {
+  mapSt = Object.assign({mode: 'tree', bx: 'pe', by: 'perfY'}, mapSt);
   const U = {HOSE: 'HOSE', HNX: 'HNX', UPCOM: 'UPCoM', ALL: 'Toàn thị trường'};
   app.innerHTML = `<div class="mapbar"><h1 style="margin:0;font-size:26px">Bản đồ thị trường</h1>
+    <div class="seg" role="group" aria-label="Kiểu bản đồ"><button class="btn" data-mode="tree">Ô vuông</button><button class="btn" data-mode="bub">Bong bóng</button></div>
     <div class="seg" role="group" aria-label="Sàn">${Object.entries(U).map(([k, v]) => `<button class="btn" data-u="${k}">${v}</button>`).join('')}</div>
-    <label for="mm">Màu theo<select id="mm">${Object.entries(METRICS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select></label>
+    <label for="mm" class="m-tree">Màu theo<select id="mm">${Object.entries(METRICS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select></label>
+    <label for="bx" class="m-bub">Trục ngang<select id="bx">${Object.entries(BXAX).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
+    <label for="by" class="m-bub">Trục dọc<select id="by">${Object.entries(BYAX).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
     <span id="msc" style="margin-left:auto"></span></div>
-    <div class="fig bigmap"><canvas id="bm" aria-label="Bản đồ nhiệt cổ phiếu theo ngành"></canvas></div>
-    <p class="muted" style="font-size:13px;margin:6px 0 0">Diện tích ô theo vốn hoá, nhóm theo ngành ICB cấp 2. Rê chuột để so sánh với các mã cùng nhóm ngành, bấm để mở trang mã.</p>`;
-  const cv = $('#bm');
+    <div class="fig bigmap"><canvas id="bm" class="m-tree" aria-label="Bản đồ nhiệt cổ phiếu theo ngành"></canvas><canvas id="bub" class="m-bub" aria-label="Bản đồ bong bóng cổ phiếu"></canvas></div>
+    <p class="muted m-tree" style="font-size:13px;margin:6px 0 0">Diện tích ô theo vốn hoá, nhóm theo ngành ICB cấp 2. Rê chuột để so sánh với các mã cùng nhóm ngành, bấm để mở trang mã.</p>
+    <p class="muted m-bub" style="font-size:13px;margin:6px 0 0">Mỗi bong bóng là một mã, cỡ theo vốn hoá, màu theo hiệu suất trục dọc. Trục cắt bớt phần đuôi (P/E, P/B cao bất thường); mã ngoài khoảng được ghim ở mép. P/E, P/B chỉ tính mã có giá trị dương.</p>`;
+  const cv = $('#bm'), bv = $('#bub');
+  const list = () => mapSt.u === 'ALL' ? M.stocks : M.stocks.filter(s => s.ex === mapSt.u);
   const draw = () => {
     app.querySelectorAll('[data-u]').forEach(b => b.setAttribute('aria-pressed', b.dataset.u === mapSt.u));
-    $('#mm').value = mapSt.m; $('#msc').innerHTML = scaleHTML(mapSt.m);
-    drawMap(cv, mapSt.u === 'ALL' ? M.stocks : M.stocks.filter(s => s.ex === mapSt.u), mapSt.m, false);
+    app.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mapSt.mode));
+    app.querySelectorAll('.m-tree').forEach(e => { e.hidden = mapSt.mode !== 'tree'; });
+    app.querySelectorAll('.m-bub').forEach(e => { e.hidden = mapSt.mode !== 'bub'; });
+    $('#mm').value = mapSt.m; $('#bx').value = mapSt.bx; $('#by').value = mapSt.by;
+    const met = mapSt.mode === 'tree' ? mapSt.m : mapSt.by;
+    $('#msc').innerHTML = scaleHTML(met);
+    if (mapSt.mode === 'tree') drawMap(cv, list(), mapSt.m, false); else drawBubble(bv, list(), mapSt.bx, mapSt.by);
     store.set('vnviz-map', mapSt);
   };
   app.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { mapSt.u = b.dataset.u; draw(); });
+  app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mapSt.mode = b.dataset.mode; draw(); });
   $('#mm').onchange = e => { mapSt.m = e.target.value; draw(); };
-  onResize(cv, draw); bindMap(cv, () => mapSt.m);
+  $('#bx').onchange = e => { mapSt.bx = e.target.value; draw(); };
+  $('#by').onchange = e => { mapSt.by = e.target.value; draw(); };
+  onResize(cv.parentElement, draw); bindMap(cv, () => mapSt.m); bindMap(bv, () => mapSt.by);
 }
+function drawBubble(cv, list, bx, by) {
+  const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (!W || !H) return;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const pos = bx === 'pe' || bx === 'pb';
+  const pts = list.filter(s => s.mc > 0 && s[bx] != null && s[by] != null && (!pos || s[bx] > 0) && (s.avgVol || 0) > 0);
+  const Q = window.VNLib.quantile, xs = pts.map(s => s[bx]), ys = pts.map(s => s[by]);
+  if (!pts.length) { g.fillStyle = col('muted'); g.font = '14px "Be Vietnam Pro",sans-serif'; g.fillText('Không có dữ liệu cho cặp trục này', 16, 30); cv._find = () => null; return; }
+  let x0 = Q(xs, .03), x1 = Q(xs, pos ? .92 : .97), y0 = Math.min(0, Q(ys, .02)), y1 = Math.max(0, Q(ys, .98));
+  if (x1 === x0) x1 = x0 + 1; if (y1 === y0) y1 = y0 + 1;
+  const px = (x1 - x0) * .03, py = (y1 - y0) * .05; x0 -= px; x1 += px; y0 -= py; y1 += py;
+  const L = 56, Rm = 16, T = 12, B = 40, PW = W - L - Rm, PH = H - T - B;
+  const X = v => L + (Math.min(x1, Math.max(x0, v)) - x0) / (x1 - x0) * PW, Y = v => T + (y1 - Math.min(y1, Math.max(y0, v))) / (y1 - y0) * PH;
+  const ink = col('muted'), line = col('gridc'), fg = col('inkc'), cap = METRICS[by][1];
+  g.font = '12px "Be Vietnam Pro",sans-serif'; g.textBaseline = 'middle'; g.strokeStyle = line; g.fillStyle = ink; g.lineWidth = 1;
+  const sy = niceStep((y1 - y0) / Math.max(3, Math.floor(PH / 60))); g.textAlign = 'right';
+  for (let v = Math.ceil(y0 / sy) * sy; v <= y1; v += sy) { const y = Math.round(Y(v)) + .5; g.beginPath(); g.moveTo(L, y); g.lineTo(L + PW, y); g.stroke(); g.fillText((v > 0 ? '+' : '') + n0.format(v) + '%', L - 6, y); }
+  const sx = niceStep((x1 - x0) / Math.max(3, Math.floor(PW / 90))); g.textAlign = 'center';
+  for (let v = Math.ceil(x0 / sx) * sx; v <= x1; v += sx) { const x = Math.round(X(v)) + .5; g.beginPath(); g.moveTo(x, T); g.lineTo(x, T + PH); g.stroke(); g.fillText(sx < 1 ? n1.format(v) : n0.format(v), x, T + PH + 14); }
+  g.fillText(BXAX[bx] + ' →', L + PW / 2, H - 9);
+  g.strokeStyle = ink; g.beginPath(); g.moveTo(L, Math.round(Y(0)) + .5); g.lineTo(L + PW, Math.round(Y(0)) + .5); g.stroke();
+  const med = window.VNLib.median(xs); g.setLineDash([4, 4]); g.beginPath(); g.moveTo(Math.round(X(med)) + .5, T); g.lineTo(Math.round(X(med)) + .5, T + PH); g.stroke(); g.setLineDash([]);
+  g.textAlign = 'left'; g.fillText('Trung vị ' + n1.format(med), X(med) + 4, T + 8);
+  g.save(); g.translate(14, T + PH / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText('Hiệu suất ' + BYAX[by], 0, 0); g.restore();
+  const mx = Math.max(...pts.map(s => s.mc)), rr = s => 2.5 + Math.sqrt(s.mc / mx) * Math.min(34, W / 30);
+  const hits = pts.map(s => [X(s[bx]), Y(s[by]), rr(s), s]).sort((a, b) => b[2] - a[2]);
+  g.strokeStyle = col('mapbg');
+  for (const [x, y, r, s] of hits) { g.globalAlpha = .85; g.fillStyle = heat(s[by], cap); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.globalAlpha = 1; g.stroke(); }
+  g.fillStyle = fg; g.textAlign = 'center'; g.font = '600 11px "Be Vietnam Pro",sans-serif';
+  const used = [];
+  for (const [x, y, r, s] of hits.slice(0, 40)) {
+    if (r < 7) continue;
+    const w = g.measureText(s.c).width + 4, bx = [x - w / 2, y - r - 14, w, 13];
+    if (bx[1] < T || used.some(u => bx[0] < u[0] + u[2] && u[0] < bx[0] + bx[2] && bx[1] < u[1] + u[3] && u[1] < bx[1] + bx[3])) continue;
+    used.push(bx); g.fillText(s.c, x, y - r - 7);
+  }
+  cv._find = (x, y) => { let best = null, bd = 1e9; for (const h of hits) { const d = Math.hypot(h[0] - x, h[1] - y) - h[2]; if (d < bd) { bd = d; best = h; } } return best && bd < 14 ? [0, 0, 0, 0, best[3]] : null; };
+}
+
 
 // ---------- NHÓM NGÀNH ----------
 const PERS = [['pct', '1 phiên'], ['perfW', '1 tuần'], ['perfM', '1 tháng'], ['perfQ', '3 tháng'], ['perfH', '6 tháng'], ['perfYTD', 'Từ đầu năm'], ['perfY', '1 năm']];
