@@ -124,3 +124,10 @@ th.s[aria-sort=ascending]::after{content:" ▴"}
 .chartbar .seg .btn{padding:0 10px}
 .gbars .srow{grid-template-columns:minmax(0,16em) minmax(0,1fr) 4.6em}
 @media(max-width:600px){.gbars .srow{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.4em}}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:1px;background:var(--line)}
+.mini{display:block;background:var(--panel);padding:10px 12px;text-decoration:none}
+.mini:hover{background:var(--hover)}
+.mh{display:flex;gap:10px;align-items:baseline}
+.mh b{font-size:16px;margin-right:auto}
+.mn{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini canvas{display:block;width:100%;height:110px;margin-top:6px}

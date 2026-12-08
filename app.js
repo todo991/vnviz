@@ -257,6 +257,7 @@ const TABS = {
   te: ['Kỹ thuật', ['c', 'beta', 'rsi', 'sma20', 'sma50', 'sma200', 'hi52', 'lo52', 'fromHi', 'fromLo', 'p', 'pct']],
   ow: ['Sở hữu', ['c', 'n', 'mc', 'sh', 'ff', 'fo', 'avgVol', 'val', 'p', 'pct']],
   fr: ['Khối ngoại', ['c', 'n', 'fnet', 'fbuy', 'fsell', 'f5', 'f20', 'fo', 'room', 'p', 'pct']],
+  ch: ['Biểu đồ', ['c', 'n', 'ex', 'sec', 'mc', 'pe', 'p', 'pct', 'vol']],
 };
 const SP = 50;
 let scr = store.get('vnviz-scr', null) || {f: {}, tab: 'ov', sort: ['mc', -1], page: 0};
@@ -288,6 +289,26 @@ function viewScreener() {
   };
   renderScr();
 }
+function renderMinis(list) {
+  $('#tbl').innerHTML = `<div class="minis">${list.map(s => `<a class="mini" href="#ma-${esc(s.c)}"><div class="mh"><b>${esc(s.c)}</b><span class="num ${bc(s)}">${F.p(s.p)}</span><span class="num ${pc(s.pct)}">${F.pct(s.pct)}</span></div><div class="mn">${esc(s.n)}</div><canvas data-c="${esc(s.c)}" aria-label="Biểu đồ 3 tháng ${esc(s.c)}"></canvas></a>`).join('')}</div>`;
+  const tbl = $('#tbl'), draw = () => tbl.querySelectorAll('.mini canvas').forEach(cv => { const h = hist[cv.dataset.c[0]]; if (h && h.done) drawMini(cv, h.done[cv.dataset.c] || []); });
+  for (const L of new Set(list.map(s => s.c[0]))) loadHist(L).then(h => { hist[L].done = h; draw(); }).catch(() => {});
+  onResize(tbl, draw);
+}
+function drawMini(cv, rows) {
+  const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (!W || !H) return;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cl = rows.map(r => r[4]), s20 = window.VNLib.sma(cl, 20), st = Math.max(0, rows.length - 66), D = rows.slice(st), n = D.length;
+  if (!n) { g.fillStyle = col('muted'); g.font = '12px "Be Vietnam Pro",sans-serif'; g.fillText('Chưa có dữ liệu', 6, 16); return; }
+  let lo = Infinity, hi = -Infinity; D.forEach(r => { lo = Math.min(lo, r[3]); hi = Math.max(hi, r[2]); });
+  const pad = (hi - lo) * .05 || 1; lo -= pad; hi += pad;
+  const X = i => (i + .5) * W / n, Y = v => (hi - v) / (hi - lo) * H, cw = Math.max(1, W / n * .65), up = col('up'), dn = col('dn');
+  D.forEach((r, i) => { g.strokeStyle = g.fillStyle = r[4] >= r[1] ? up : dn; g.beginPath(); g.moveTo(Math.round(X(i)) + .5, Y(r[2])); g.lineTo(Math.round(X(i)) + .5, Y(r[3])); g.stroke(); const a = Y(Math.max(r[1], r[4])); g.fillRect(X(i) - cw / 2, a, cw, Math.max(1, Y(Math.min(r[1], r[4])) - a)); });
+  g.strokeStyle = '#e39b2d'; g.lineWidth = 1.2; g.beginPath(); let on = false;
+  D.forEach((_, i) => { const v = s20[st + i]; if (v == null) return; on ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v)); on = true; }); g.stroke();
+}
 function sorted(rows) {
   const [k, d] = scr.sort;
   return rows.sort((a, b) => { const x = a[k], y = b[k]; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y, 'vi') : x - y) * d; });
@@ -306,6 +327,7 @@ function renderScr() {
       const c = C[k]; if (c.r) return c.r(s); if (!c.f) return `<td>${esc(s[k])}</td>`;
       return `<td class="num ${c.k ? c.k(s) : ''}">${c.f(s[k])}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`
     : '<p class="empty">Không có mã nào khớp tất cả điều kiện. Thử bỏ bớt một bộ lọc.</p>';
+  if (scr.tab === 'ch' && rows.length) renderMinis(slice);
   $('#tbl').querySelectorAll('th.s').forEach(th => th.onclick = () => { const k = th.dataset.k; scr.sort = [k, scr.sort[0] === k ? -scr.sort[1] : (isNum(k) ? -1 : 1)]; renderScr(); });
   $('#pg').innerHTML = pages > 1 ? Array.from({length: pages}, (_, i) => i).filter(i => i < 2 || i >= pages - 2 || Math.abs(i - scr.page) <= 2)
     .map((i, j, a) => (j && i - a[j - 1] > 1 ? '<span class="muted" style="padding:8px 4px">…</span>' : '') + `<button class="btn" data-p="${i}" aria-pressed="${i === scr.page}">${i + 1}</button>`).join('') : '';

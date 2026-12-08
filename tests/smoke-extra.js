@@ -25,6 +25,13 @@ const checks = [
     await p.click('#reset');
     return /Nhóm ngành/.test(h) && n2 >= 15 && n3 > n2 && sel.length > 0;
   }],
+  ['T4 bộ lọc dạng lưới biểu đồ', async p => {
+    await go(p, 'bo-loc'); await p.click('[data-tab="ch"]'); await p.waitForTimeout(1500);
+    const n = await p.$$eval('.minis .mini canvas', a => a.filter(c => c.width > 0).length);
+    const t = await p.textContent('.minis .mini');
+    await p.click('[data-tab="ov"]');
+    return n >= 10 && /VIC/.test(t);
+  }],
 ];
 checks.views = ['nganh'];
 module.exports = checks;
