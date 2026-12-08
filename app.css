@@ -120,3 +120,5 @@ th.s[aria-sort=ascending]::after{content:" ▴"}
 .mappanel{display:flex;flex-direction:column}
 .mappanel .fig{flex:1}
 @media(max-width:600px){.icard .v{font-size:19px}.icard svg{height:34px}.icard .br{font-size:12px}}
+.inkc{color:var(--ink)}
+.chartbar .seg .btn{padding:0 10px}

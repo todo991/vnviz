@@ -337,6 +337,7 @@ function viewMap() {
 // ---------- CHI TIẾT MÃ ----------
 const RANGES = [['1 tháng', 22], ['3 tháng', 66], ['6 tháng', 130], ['1 năm', 250], ['Tất cả', 9999]];
 let qRange = store.get('vnviz-range', 130);
+const qOpt = Object.assign({tf: 'D', ind: {}}, store.get('vnviz-chart', {}));
 function viewQuote(code) {
   const s = BY[code];
   if (!s) { app.innerHTML = `<h1>Không tìm thấy mã ${esc(code)}</h1><p><a href="#bo-loc">Về bộ lọc</a></p>`; return; }
@@ -356,8 +357,11 @@ function viewQuote(code) {
     <div><div class="px ${k}">${F.p(s.p)}</div><div class="chg ${k}">${s.chg > 0 ? '+' : ''}${F.n2(s.chg)} (${F.pct(s.pct)})</div></div>
     <div class="qmeta"><span>Tham chiếu <b class="ref">${F.p(s.ref)}</b></span><span>Trần <b class="ce">${F.p(s.ce)}</b></span><span>Sàn <b class="fl">${F.p(s.fl)}</b></span>
       <span>Mở cửa <b>${F.p(s.o)}</b></span><span>Cao <b>${F.p(s.h)}</b></span><span>Thấp <b>${F.p(s.l)}</b></span><span>Khối lượng <b>${F.int(s.vol)}</b></span><span>Giá trị <b>${F.vol(s.val)}</b></span><span>Phiên <b>${fmtDate(s.last)}</b></span></div></div>
-  <section class="panel"><div class="bar2" style="margin:0 0 8px"><div class="seg" role="group" aria-label="Khoảng thời gian">${RANGES.map(r => `<button class="btn" data-r="${r[1]}">${r[0]}</button>`).join('')}</div>
-    <span class="legend"><span><b style="background:#e39b2d"></b>SMA20</span><span><b style="background:#3d7fd9"></b>SMA50</span></span><span class="ohlc muted" id="ohlc" style="margin-left:auto"></span></div>
+  <section class="panel"><div class="bar2 chartbar" style="margin:0 0 8px">
+    <div class="seg" role="group" aria-label="Khung thời gian">${[['D', 'Ngày'], ['W', 'Tuần'], ['M', 'Tháng']].map(t => `<button class="btn" data-tf="${t[0]}">${t[1]}</button>`).join('')}</div>
+    <div class="seg" role="group" aria-label="Khoảng thời gian">${RANGES.map(r => `<button class="btn" data-r="${r[1]}">${r[0]}</button>`).join('')}</div>
+    <div class="seg" role="group" aria-label="Chỉ báo">${[['bb', 'Bollinger'], ['rsi', 'RSI'], ['macd', 'MACD'], ['cmp', 'So với VN-Index']].map(t => `<button class="btn" data-ind="${t[0]}">${t[1]}</button>`).join('')}</div>
+    <span class="legend" id="lg"></span><span class="ohlc muted" id="ohlc" style="flex-basis:100%"></span></div>
     <div class="chartwrap"><canvas id="ch" aria-label="Biểu đồ nến giá ${esc(s.c)}"></canvas></div></section>
   <section class="panel" style="margin-top:14px"><h2>Khối ngoại</h2>
     <div class="qmeta" style="margin-bottom:8px"><span>Mua <b>${F.vol(s.fbuy)}</b></span><span>Bán <b>${F.vol(s.fsell)}</b></span><span>Ròng phiên <b class="${pc(s.fnet)}">${F.money(s.fnet)}</b></span><span>Ròng 5 phiên <b class="${pc(s.f5)}">${F.money(s.f5)}</b></span><span>Ròng 20 phiên <b class="${pc(s.f20)}">${F.money(s.f20)}</b></span><span>Sở hữu NN <b>${F.pc1(s.fo)}</b></span><span>Room ngoại còn lại <b>${F.pc1(s.room)}</b></span></div>
@@ -370,10 +374,22 @@ function viewQuote(code) {
   <p class="muted" style="font-size:13px">Xem thêm báo cáo tài chính trên <a href="https://dstock.vndirect.com.vn/tong-quan/${encodeURIComponent(s.c)}" target="_blank" rel="noopener">VNDirect dstock</a>.</p>`;
   rowLinks();
   const cv = $('#ch'); let data = null, hover = -1;
-  const setR = () => app.querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === qRange));
-  app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { qRange = +b.dataset.r; store.set('vnviz-range', qRange); setR(); draw(); });
+  const wrap = cv.parentElement, base = wrap.style.height;
+  const setR = () => {
+    app.querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === qRange));
+    app.querySelectorAll('[data-tf]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tf === qOpt.tf));
+    app.querySelectorAll('[data-ind]').forEach(b => b.setAttribute('aria-pressed', !!qOpt.ind[b.dataset.ind]));
+    const extraH = (qOpt.ind.rsi ? 84 : 0) + (qOpt.ind.macd ? 96 : 0);
+    wrap.style.height = extraH ? `calc(clamp(320px,52vh,520px) + ${extraH}px)` : base;
+    const lg = qOpt.ind.cmp ? [[col('inkc'), esc(code)], [col('muted'), 'VN-Index']] : [['#e39b2d', 'SMA20'], ['#3d7fd9', 'SMA50'], ...(qOpt.ind.bb ? [['#8a7fd6', 'Bollinger 20,2']] : [])];
+    $('#lg').innerHTML = lg.map(x => `<span><b style="background:${x[0]}"></b>${x[1]}</span>`).join('');
+  };
+  const save = () => { store.set('vnviz-chart', qOpt); setR(); draw(); };
+  app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { qRange = +b.dataset.r; store.set('vnviz-range', qRange); save(); });
+  app.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => { qOpt.tf = b.dataset.tf; save(); });
+  app.querySelectorAll('[data-ind]').forEach(b => b.onclick = () => { qOpt.ind[b.dataset.ind] = !qOpt.ind[b.dataset.ind]; save(); });
+  const draw = () => drawChart(cv, data, {range: qRange, tf: qOpt.tf, ind: qOpt.ind, idx: M.indices.VNINDEX && M.indices.VNINDEX.hist, hover, code});
   setR();
-  const draw = () => drawChart(cv, data, qRange, hover);
   onResize(cv, draw);
   const fcv = $('#fch'); onResize(fcv, () => drawFlow(fcv, data));
   loadHist(code).then(h => { if (!document.body.contains(cv)) return; data = (h[code] || []); if (!data.length) $('#ohlc').textContent = 'Chưa có dữ liệu lịch sử'; draw(); drawFlow(fcv, data); })
@@ -397,51 +413,93 @@ function drawFlow(cv, rows) {
   g.textAlign = 'center'; const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(PW / 90))));
   for (let i = Math.floor(every / 2); i < n; i += every) g.fillText(D[i][0].slice(8, 10) + '/' + D[i][0].slice(5, 7), X(i), H - B / 2);
 }
-function drawChart(cv, rows, range, hover) {
+function drawChart(cv, rows0, o) {
   const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (!W || !H) return;
   cv.width = W * dpr; cv.height = H * dpr;
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  if (!rows) { g.fillStyle = col('muted'); g.font = '14px "Be Vietnam Pro",sans-serif'; g.fillText('Đang tải biểu đồ…', 12, 24); return; }
+  if (!rows0) { g.fillStyle = col('muted'); g.font = '14px "Be Vietnam Pro",sans-serif'; g.fillText('Đang tải biểu đồ…', 12, 24); return; }
+  const L = window.VNLib, rows = L.resample(rows0, o.tf);
   if (!rows.length) return;
-  const cl = rows.map(r => r[4]);
-  const sma = n => cl.map((_, i) => i < n - 1 ? null : cl.slice(i - n + 1, i + 1).reduce((a, b) => a + b, 0) / n);
-  const s20 = sma(20), s50 = sma(50);
-  const st = Math.max(0, rows.length - range), D = rows.slice(st), n = D.length;
-  const R = 58, B = 22, T = 8, PH = (H - B - T) * .78, VT = T + PH + 8, VH = H - B - VT, PW = W - R - 4;
-  let lo = Infinity, hi = -Infinity, vmax = 0;
-  D.forEach((r, i) => { lo = Math.min(lo, r[3]); hi = Math.max(hi, r[2]); vmax = Math.max(vmax, r[5]); for (const a of [s20, s50]) { const v = a[st + i]; if (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); } } });
-  const pad = (hi - lo) * .06 || 1; lo -= pad; hi += pad;
-  const X = i => 4 + (i + .5) * PW / n, Y = v => T + (hi - v) / (hi - lo) * PH;
-  const ink = col('muted'), line = col('gridc'), up = col('up'), dn = col('dn');
-  g.font = '12px "Be Vietnam Pro",sans-serif'; g.textBaseline = 'middle';
-  const step = niceStep((hi - lo) / Math.max(3, Math.floor(PH / 60)));
-  g.strokeStyle = line; g.lineWidth = 1; g.fillStyle = ink; g.textAlign = 'left';
-  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) { const y = Math.round(Y(v)) + .5; g.beginPath(); g.moveTo(4, y); g.lineTo(4 + PW, y); g.stroke(); g.fillText(n2.format(v), W - R + 6, y); }
-  const lblEvery = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(PW / 90))));
-  g.textAlign = 'center';
-  for (let i = Math.floor(lblEvery / 2); i < n; i += lblEvery) { const d = D[i][0]; g.fillText(n > 260 ? d.slice(5, 7) + '/' + d.slice(2, 4) : d.slice(8, 10) + '/' + d.slice(5, 7), X(i), H - B / 2); }
-  const cw = Math.max(1, PW / n * .7);
-  D.forEach((r, i) => {
-    const [, o, h, l, c, v] = r, x = X(i), clr = c >= o ? up : dn;
-    g.strokeStyle = g.fillStyle = clr;
-    g.beginPath(); g.moveTo(Math.round(x) + .5, Y(h)); g.lineTo(Math.round(x) + .5, Y(l)); g.stroke();
-    const y1 = Y(Math.max(o, c)), y2 = Y(Math.min(o, c)); g.fillRect(x - cw / 2, y1, cw, Math.max(1, y2 - y1));
-    g.globalAlpha = .45; const vh = vmax ? v / vmax * VH : 0; g.fillRect(x - cw / 2, VT + VH - vh, cw, vh); g.globalAlpha = 1;
-  });
-  for (const [a, c] of [[s20, '#e39b2d'], [s50, '#3d7fd9']]) {
-    g.strokeStyle = c; g.lineWidth = 1.5; g.beginPath(); let on = false;
-    D.forEach((_, i) => { const v = a[st + i]; if (v == null) return; on ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v)); on = true; }); g.stroke();
+  const cl = rows.map(r => r[4]), s20 = L.sma(cl, 20), s50 = L.sma(cl, 50), bb = o.ind.bb ? L.bollinger(cl, 20, 2) : null;
+  const bars = o.tf === 'W' ? Math.ceil(o.range / 5) : o.tf === 'M' ? Math.ceil(o.range / 21) : o.range;
+  const st = Math.max(0, rows.length - bars), D = rows.slice(st), n = D.length;
+  const R = 58, B = 22, T = 8, gap = 12, rH = o.ind.rsi ? 72 : 0, mH = o.ind.macd ? 84 : 0;
+  const avail = H - B - T - (rH && rH + gap) - (mH && mH + gap), PH = avail * .8, VT = T + PH + 6, VH = avail - PH - 6, PW = W - R - 4;
+  const X = i => 4 + (i + .5) * PW / n;
+  const ink = col('muted'), line = col('gridc'), up = col('up'), dn = col('dn'), fg = col('inkc');
+  const cmp = o.ind.cmp && o.idx && o.idx.length;
+  let sp = null, ip = null;
+  if (cmp) {
+    const im = new Map(o.idx), base = D[0][4];
+    let last = null; ip = D.map(r => { const v = im.get(r[0]); if (v != null) last = v; return last; });
+    if (o.tf !== 'D') { let j = 0; const ix = o.idx; ip = D.map(r => { while (j < ix.length - 1 && ix[j + 1][0] <= r[0]) j++; return ix[j][0] <= r[0] ? ix[j][1] : null; }); }
+    const ib = ip.find(v => v != null);
+    sp = D.map(r => (r[4] / base - 1) * 100); ip = ip.map(v => v == null || !ib ? null : (v / ib - 1) * 100);
   }
-  g.lineWidth = 1;
-  const last = D[n - 1][4], ly = Y(last); g.fillStyle = last >= (D[n - 2] || D[n - 1])[4] ? up : dn;
-  g.fillRect(W - R + 1, ly - 9, R - 2, 18); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText(n2.format(last), W - R + 6, ly);
+  let lo = Infinity, hi = -Infinity, vmax = 0;
+  const ext = v => { if (v != null && isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } };
+  D.forEach((r, i) => {
+    vmax = Math.max(vmax, r[5]);
+    if (cmp) { ext(sp[i]); ext(ip[i]); return; }
+    ext(r[3]); ext(r[2]); ext(s20[st + i]); ext(s50[st + i]); if (bb) { ext(bb.up[st + i]); ext(bb.lo[st + i]); }
+  });
+  const pad = (hi - lo) * .06 || 1; lo -= pad; hi += pad;
+  const Y = v => T + (hi - v) / (hi - lo) * PH;
+  g.font = '12px "Be Vietnam Pro",sans-serif'; g.textBaseline = 'middle'; g.lineWidth = 1;
+  const yAxis = (a, b, top, h, fmt, ticks) => {
+    const step = niceStep((b - a) / Math.max(2, ticks)); g.strokeStyle = line; g.fillStyle = ink; g.textAlign = 'left';
+    for (let v = Math.ceil(a / step) * step; v <= b; v += step) { const y = Math.round(top + (b - v) / (b - a) * h) + .5; g.beginPath(); g.moveTo(4, y); g.lineTo(4 + PW, y); g.stroke(); g.fillText(fmt(v), W - R + 6, y); }
+  };
+  yAxis(lo, hi, T, PH, cmp ? (v => (v > 0 ? '+' : '') + n0.format(v) + '%') : (v => n2.format(v)), Math.floor(PH / 60));
+  g.textAlign = 'center'; g.fillStyle = ink;
+  const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(PW / 90))));
+  for (let i = Math.floor(every / 2); i < n; i += every) { const d = D[i][0]; g.fillText(o.tf === 'D' && n <= 260 ? d.slice(8, 10) + '/' + d.slice(5, 7) : d.slice(5, 7) + '/' + d.slice(2, 4), X(i), H - B / 2); }
+  const cw = Math.max(1, PW / n * .7);
+  D.forEach((r, i) => { g.fillStyle = r[4] >= r[1] ? up : dn; g.globalAlpha = .4; const vh = vmax ? r[5] / vmax * VH : 0; g.fillRect(X(i) - cw / 2, VT + VH - vh, cw, vh); g.globalAlpha = 1; });
+  const path = (arr, off, c, w, Yf = Y) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); let on = false; for (let i = 0; i < n; i++) { const v = arr[off + i]; if (v == null) continue; on ? g.lineTo(X(i), Yf(v)) : g.moveTo(X(i), Yf(v)); on = true; } g.stroke(); g.lineWidth = 1; };
+  if (cmp) { path(ip, 0, ink, 1.5); path(sp, 0, fg, 2); }
+  else {
+    if (bb) {
+      g.fillStyle = 'rgba(120,120,200,.10)'; g.beginPath(); let k = 0;
+      for (let i = 0; i < n; i++) { const v = bb.up[st + i]; if (v == null) continue; k++ ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v)); }
+      for (let i = n - 1; i >= 0; i--) { const v = bb.lo[st + i]; if (v != null) g.lineTo(X(i), Y(v)); }
+      g.closePath(); g.fill(); path(bb.up, st, '#8a7fd6', 1); path(bb.lo, st, '#8a7fd6', 1);
+    }
+    D.forEach((r, i) => {
+      const [, op, h, l, c] = r, x = X(i); g.strokeStyle = g.fillStyle = c >= op ? up : dn;
+      g.beginPath(); g.moveTo(Math.round(x) + .5, Y(h)); g.lineTo(Math.round(x) + .5, Y(l)); g.stroke();
+      const y1 = Y(Math.max(op, c)), y2 = Y(Math.min(op, c)); g.fillRect(x - cw / 2, y1, cw, Math.max(1, y2 - y1));
+    });
+    path(s20, st, '#e39b2d', 1.5); path(s50, st, '#3d7fd9', 1.5);
+    const last = D[n - 1][4], ly = Y(last); g.fillStyle = last >= (D[n - 2] || D[n - 1])[4] ? up : dn;
+    g.fillRect(W - R + 1, ly - 9, R - 2, 18); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText(n2.format(last), W - R + 6, ly);
+  }
+  let top = T + avail + gap;
+  const rs = o.ind.rsi ? L.rsi(cl, 14) : null, md = o.ind.macd ? L.macd(cl) : null;
+  if (rs) {
+    const Yr = v => top + (100 - v) / 100 * rH;
+    g.strokeStyle = line; g.strokeRect(4.5, top + .5, PW - 1, rH - 1); g.setLineDash([3, 3]);
+    for (const v of [30, 70]) { g.beginPath(); g.moveTo(4, Math.round(Yr(v)) + .5); g.lineTo(4 + PW, Math.round(Yr(v)) + .5); g.stroke(); }
+    g.setLineDash([]); g.fillStyle = ink; g.textAlign = 'left'; g.fillText('RSI 14', 10, top + 10); for (const v of [30, 70]) g.fillText(v, W - R + 6, Yr(v));
+    path(rs, st, '#b44fd6', 1.5, Yr); top += rH + gap;
+  }
+  if (md) {
+    let a = 0; for (let i = 0; i < n; i++) for (const arr of [md.macd, md.signal]) { const v = arr[st + i]; if (v != null) a = Math.max(a, Math.abs(v)); }
+    a = a || 1; const Ym = v => top + mH / 2 - v / a * mH / 2 * .9;
+    g.strokeStyle = line; g.strokeRect(4.5, top + .5, PW - 1, mH - 1); g.beginPath(); g.moveTo(4, Math.round(Ym(0)) + .5); g.lineTo(4 + PW, Math.round(Ym(0)) + .5); g.stroke();
+    for (let i = 0; i < n; i++) { const v = md.hist[st + i]; if (v == null) continue; g.fillStyle = v >= 0 ? up : dn; g.globalAlpha = .6; g.fillRect(X(i) - cw / 2, Math.min(Ym(v), Ym(0)), cw, Math.abs(Ym(v) - Ym(0))); g.globalAlpha = 1; }
+    path(md.macd, st, '#3d7fd9', 1.5, Ym); path(md.signal, st, '#e39b2d', 1.5, Ym);
+    g.fillStyle = ink; g.textAlign = 'left'; g.fillText('MACD 12,26,9', 10, top + 10); g.fillText(n2.format(a), W - R + 6, Ym(a)); g.fillText(n2.format(-a), W - R + 6, Ym(-a));
+  }
   cv._x = px => Math.max(0, Math.min(n - 1, Math.floor((px - 4) / PW * n)));
-  const i = hover >= 0 ? hover : n - 1, r = D[i];
-  if (hover >= 0) { g.strokeStyle = ink; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(Math.round(X(i)) + .5, T); g.lineTo(Math.round(X(i)) + .5, H - B); g.stroke(); g.setLineDash([]); }
-  const prev = D[i - 1] || rows[st - 1], chg = prev ? (r[4] / prev[4] - 1) * 100 : null;
-  const el = document.getElementById('ohlc');
-  if (el) el.textContent = `${fmtDate(r[0])}  Mở ${n2.format(r[1])}  Cao ${n2.format(r[2])}  Thấp ${n2.format(r[3])}  Đóng ${n2.format(r[4])}  ${chg == null ? '' : F.pct(chg)}  KL ${F.vol(r[5])}`;
+  const i = o.hover >= 0 && o.hover < n ? o.hover : n - 1, r = D[i];
+  if (o.hover >= 0) { g.strokeStyle = ink; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(Math.round(X(i)) + .5, T); g.lineTo(Math.round(X(i)) + .5, H - B); g.stroke(); g.setLineDash([]); }
+  const el = document.getElementById('ohlc'); if (!el) return;
+  const extra = (rs && rs[st + i] != null ? `  RSI ${n1.format(rs[st + i])}` : '') + (md && md.macd[st + i] != null ? `  MACD ${n2.format(md.macd[st + i])}` : '');
+  if (cmp) el.textContent = `${fmtDate(r[0])}  ${o.code} ${F.pct(sp[i])}  ·  VN-Index ${F.pct(ip[i])}` + extra;
+  else { const prev = D[i - 1] || rows[st - 1], chg = prev ? (r[4] / prev[4] - 1) * 100 : null;
+    el.textContent = `${fmtDate(r[0])}  Mở ${n2.format(r[1])}  Cao ${n2.format(r[2])}  Thấp ${n2.format(r[3])}  Đóng ${n2.format(r[4])}  ${chg == null ? '' : F.pct(chg)}  KL ${F.vol(r[5])}` + extra; }
 }
 function niceStep(x) { const p = 10 ** Math.floor(Math.log10(x)), f = x / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
 
