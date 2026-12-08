@@ -43,6 +43,8 @@ async function load() {
   }
   const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
   M = JSON.parse(new TextDecoder().decode(buf));
+  M.signals = M.signals || {};
+  FILTERS.find(f => f.id === 'sig').opts = Object.entries(M.signals).map(([k, l]) => [l, s => (s.sig || []).includes(k)]);
   for (const s of M.stocks) { BY[s.c] = s; s.fnetMc = s.mc > 0 && s.fnet != null ? s.fnet / (s.mc * 1e9) * 100 : null; }
   $('#asof').textContent = 'phiên ' + fmtDate(M.asOf) + ', cập nhật ' + M.generated.replace('T', ' ') + ' (giờ Việt Nam)';
 }
@@ -176,6 +178,7 @@ function viewHome() {
         <div class="srow"><span title="${esc(k)}">${esc(k)}</span><span class="t"><i class="${pc(v)}" style="background:currentColor;width:${w}%;left:${v >= 0 ? 50 : 50 - w}%"></i></span><span class="num ${pc(v)}">${F.pct(v)}</span></div>`; }).join('')}</section>
     </div>
   </div>
+  <section class="panel" style="margin-top:14px"><h2>Tín hiệu kỹ thuật phiên ${fmtDate(M.asOf)}</h2><div class="sigs">${Object.entries(M.signals).map(([k, l]) => { const n = S.filter(s => (s.sig || []).includes(k)).length; return `<button class="btn" data-sig="${esc(k)}" ${n ? '' : 'disabled'}><span>${esc(l)}</span><b>${n}</b></button>`; }).join('')}</div></section>
   <div class="grid sig">
     ${miniTable('Tăng mạnh nhất', top(liq, (a, b) => b.pct - a.pct), 'vol', F.vol, 'KL')}
     ${miniTable('Giảm mạnh nhất', top(liq, (a, b) => a.pct - b.pct), 'vol', F.vol, 'KL')}
@@ -191,6 +194,7 @@ function viewHome() {
   const cv = $('#hm'), hose = S.filter(s => s.ex === 'HOSE');
   onResize(cv, () => drawMap(cv, hose, 'pct', true));
   bindMap(cv, () => 'pct');
+  app.querySelectorAll('[data-sig]').forEach(b => b.onclick = () => { scr.f = {sig: M.signals[b.dataset.sig]}; scr.page = 0; store.set('vnviz-scr', scr); location.hash = 'bo-loc'; });
   rowLinks();
 }
 function rowLinks() { app.querySelectorAll('tbody tr[data-c]').forEach(tr => tr.onclick = e => { if (e.target.closest('a')) return; location.hash = 'ma-' + tr.dataset.c; }); }
@@ -219,6 +223,7 @@ const FILTERS = [
   {id: 's50', l: 'SMA 50', opts: [['Giá trên SMA50', s => s.sma50 > 0], ['Giá dưới SMA50', s => s.sma50 < 0]]},
   {id: 's200', l: 'SMA 200', opts: [['Giá trên SMA200', s => s.sma200 > 0], ['Giá dưới SMA200', s => s.sma200 < 0]]},
   {id: 'hi', l: 'Đỉnh/đáy 52 tuần', opts: [['Sát đỉnh, trong 5%', s => s.fromHi > -5], ['Cách đỉnh trên 30%', s => s.fromHi < -30], ['Cách đỉnh trên 50%', s => s.fromHi < -50], ['Sát đáy, trong 5%', s => s.fromLo < 5], ['Cao hơn đáy trên 50%', s => s.fromLo > 50]]},
+  {id: 'sig', l: 'Tín hiệu kỹ thuật', opts: []},
   {id: 'fn', l: 'Khối ngoại', opts: [['Mua ròng phiên', s => s.fnet > 0], ['Bán ròng phiên', s => s.fnet < 0], ['Mua ròng trên 10 tỷ', s => s.fnet > 1e10], ['Bán ròng trên 10 tỷ', s => s.fnet < -1e10], ['Mua ròng 5 phiên', s => s.f5 > 0], ['Bán ròng 5 phiên', s => s.f5 < 0], ['Mua ròng 20 phiên', s => s.f20 > 0], ['Bán ròng 20 phiên', s => s.f20 < 0], ['Room còn dưới 5%', s => s.room != null && s.room < 5]]},
   {id: 'beta', l: 'Beta', opts: [['Dưới 0,5', s => s.beta < .5], ['0,5–1', s => s.beta >= .5 && s.beta <= 1], ['Trên 1', s => s.beta > 1], ['Trên 1,5', s => s.beta > 1.5]]},
 ];
@@ -408,7 +413,7 @@ function viewQuote(code) {
   if (!peers.includes(s)) peers.push(s);
   app.innerHTML = `
   <div class="qhead"><div><h1>${esc(s.c)} <span class="muted" style="font-weight:500;font-size:.6em">${esc(s.ex)}</span></h1><div>${esc(s.nm || s.n)}</div>
-      <div class="qmeta"><span>${esc(s.sec)} › ${esc(s.ind)}</span></div></div>
+      <div class="qmeta"><span>${esc(s.sec)} › ${esc(s.ind)}</span></div>${(s.sig || []).length ? `<div class="tags">${s.sig.map(k => `<span>${esc(M.signals[k] || k)}</span>`).join('')}</div>` : ''}</div>
     <div><div class="px ${k}">${F.p(s.p)}</div><div class="chg ${k}">${s.chg > 0 ? '+' : ''}${F.n2(s.chg)} (${F.pct(s.pct)})</div></div>
     <div class="qmeta"><span>Tham chiếu <b class="ref">${F.p(s.ref)}</b></span><span>Trần <b class="ce">${F.p(s.ce)}</b></span><span>Sàn <b class="fl">${F.p(s.fl)}</b></span>
       <span>Mở cửa <b>${F.p(s.o)}</b></span><span>Cao <b>${F.p(s.h)}</b></span><span>Thấp <b>${F.p(s.l)}</b></span><span>Khối lượng <b>${F.int(s.vol)}</b></span><span>Giá trị <b>${F.vol(s.val)}</b></span><span>Phiên <b>${fmtDate(s.last)}</b></span></div></div>

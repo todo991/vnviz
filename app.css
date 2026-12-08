@@ -131,3 +131,8 @@ th.s[aria-sort=ascending]::after{content:" ▴"}
 .mh b{font-size:16px;margin-right:auto}
 .mn{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini canvas{display:block;width:100%;height:110px;margin-top:6px}
+.sigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px}
+.sigs .btn{display:flex;justify-content:space-between;gap:10px;text-align:left;align-items:center}
+.sigs .btn:disabled{opacity:.45;cursor:default}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tags span{font-size:12px;padding:2px 8px;border-radius:12px;background:var(--hover);border:1px solid var(--line)}

@@ -13,3 +13,133 @@ def foreign_summary(rows):
     return {"fnet": last.get("netVal") or 0, "fbuy": last.get("buyVal") or 0, "fsell": last.get("sellVal") or 0,
             "f5": sum(net[-5:]), "f20": sum(net[-20:]),
             "room": (last.get("currentRoom") or 0) / tot * 100 if tot else None}
+
+
+SIGNALS = {
+    "breakout20": "Vượt đỉnh 20 phiên kèm khối lượng", "breakdown20": "Thủng đáy 20 phiên kèm khối lượng",
+    "golden": "Cắt vàng (SMA50 cắt lên SMA200)", "death": "Cắt tử thần (SMA50 cắt xuống SMA200)",
+    "cross20up": "Giá cắt lên SMA20", "cross20dn": "Giá cắt xuống SMA20",
+    "squeeze": "Tích luỹ biên độ hẹp (20 phiên dưới 8%)",
+    "doubletop": "Mô hình hai đỉnh", "doublebottom": "Mô hình hai đáy",
+    "gapup": "Mở cửa nhảy giá tăng (gap up)", "gapdn": "Mở cửa nhảy giá giảm (gap down)",
+    "newhigh": "Đỉnh mới 52 tuần", "newlow": "Đáy mới 52 tuần",
+    "rsiob": "Quá mua (RSI trên 70)", "rsios": "Quá bán (RSI dưới 30)",
+}
+
+
+def _sma(xs, n):
+    out = [None] * len(xs)
+    s = 0.0
+    for i, x in enumerate(xs):
+        s += x
+        if i >= n:
+            s -= xs[i - n]
+        if i >= n - 1:
+            out[i] = s / n
+    return out
+
+
+def _rsi(xs, n=14):
+    if len(xs) <= n:
+        return None
+    g = l = 0.0
+    for i in range(1, n + 1):
+        d = xs[i] - xs[i - 1]
+        g += max(d, 0); l += max(-d, 0)
+    g /= n; l /= n
+    for i in range(n + 1, len(xs)):
+        d = xs[i] - xs[i - 1]
+        g = (g * (n - 1) + max(d, 0)) / n
+        l = (l * (n - 1) + max(-d, 0)) / n
+    if l == 0:
+        return 50.0 if g == 0 else 100.0
+    return 100 - 100 / (1 + g / l)
+
+
+def _crossed(a, b, last):
+    """a cắt lên b trong `last` phiên gần nhất."""
+    n = len(a)
+    return any(a[i] is not None and b[i] is not None and a[i - 1] is not None and b[i - 1] is not None
+               and a[i] > b[i] and a[i - 1] <= b[i - 1] for i in range(max(1, n - last), n))
+
+
+def _pivots(xs, lo, hi, k, want_max):
+    out = []
+    for i in range(max(lo, k), min(hi, len(xs) - k)):
+        w = xs[i - k:i + k + 1]
+        if xs[i] == (max(w) if want_max else min(w)) and len(set(w)) > 1:
+            out.append(i)
+    return out
+
+
+def _double(h, l, c, top):
+    n = len(c)
+    if n < 30:
+        return False
+    piv = _pivots(h if top else l, n - 60, n, 5, top)
+    if len(piv) < 2:
+        return False
+    p1, p2 = piv[-2], piv[-1]
+    if p2 - p1 < 10:
+        return False
+    src = h if top else l
+    a, b = src[p1], src[p2]
+    if abs(a - b) / max(a, b) > 0.03:
+        return False
+    if top:
+        trough = min(l[p1:p2 + 1])
+        return trough <= 0.95 * min(a, b) and c[-1] < b * 0.97
+    peak = max(h[p1:p2 + 1])
+    return peak >= 1.05 * max(a, b) and c[-1] > b * 1.03
+
+
+def detect(rows):
+    """Phát hiện tín hiệu kỹ thuật ở phiên cuối của chuỗi [date, o, h, l, c, v, ...] (giá điều chỉnh)."""
+    rows = [r for r in rows if r[4]]
+    n = len(rows)
+    if n < 2:
+        return []
+    o = [r[1] or r[4] for r in rows]; h = [r[2] or r[4] for r in rows]; l = [r[3] or r[4] for r in rows]
+    c = [r[4] for r in rows]; v = [r[5] or 0 for r in rows]
+    out = []
+    if n >= 21:
+        avg = sum(v[-21:-1]) / 20
+        volok = avg > 0 and v[-1] > 1.5 * avg
+        if c[-1] > max(h[-21:-1]) and volok:
+            out.append("breakout20")
+        if c[-1] < min(l[-21:-1]) and volok:
+            out.append("breakdown20")
+        s20 = _sma(c, 20)
+        if c[-2] <= s20[-2] and c[-1] > s20[-1]:
+            out.append("cross20up")
+        if c[-2] >= s20[-2] and c[-1] < s20[-1]:
+            out.append("cross20dn")
+    if n >= 20:
+        lo20 = min(l[-20:])
+        if lo20 > 0 and (max(h[-20:]) - lo20) / lo20 < 0.08:
+            out.append("squeeze")
+    if n >= 201:
+        s50, s200 = _sma(c, 50), _sma(c, 200)
+        if _crossed(s50, s200, 5):
+            out.append("golden")
+        if _crossed(s200, s50, 5):
+            out.append("death")
+    if _double(h, l, c, True):
+        out.append("doubletop")
+    if _double(h, l, c, False):
+        out.append("doublebottom")
+    if o[-1] > h[-2] * 1.02:
+        out.append("gapup")
+    if o[-1] < l[-2] * 0.98:
+        out.append("gapdn")
+    if n >= 60:
+        if h[-1] > max(h[-250:-1]):
+            out.append("newhigh")
+        if l[-1] < min(l[-250:-1]):
+            out.append("newlow")
+    r = _rsi(c[-120:])
+    if r is not None and r > 70:
+        out.append("rsiob")
+    if r is not None and r < 30:
+        out.append("rsios")
+    return out

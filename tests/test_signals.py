@@ -32,3 +32,74 @@ class ForeignSummary(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def bars(prices, vol=1000, last_vol=None):
+    rows = [["2026-01-01", p, p, p, p, vol] for p in prices]
+    if last_vol is not None:
+        rows[-1][5] = last_vol
+    return rows
+
+
+TREND = {"breakout20", "breakdown20", "golden", "death", "cross20up", "cross20dn", "gapup", "gapdn",
+         "doubletop", "doublebottom", "newhigh", "newlow", "rsiob", "rsios"}
+
+
+class Detect(unittest.TestCase):
+    def test_flat_series_has_no_trend_signals(self):
+        sig = set(signals.detect(bars([10.0] * 260)))
+        self.assertFalse(sig & TREND, sig)
+        self.assertIn("squeeze", sig)
+
+    def test_breakout_needs_volume(self):
+        base = [10.0] * 30
+        self.assertIn("breakout20", signals.detect(bars(base + [11.0], last_vol=3000)))
+        self.assertNotIn("breakout20", signals.detect(bars(base + [11.0], last_vol=1000)))
+        self.assertIn("breakdown20", signals.detect(bars(base + [9.0], last_vol=3000)))
+
+    def test_cross20(self):
+        sig = signals.detect(bars([10.0] * 40 + [11.0]))
+        self.assertIn("cross20up", sig)
+        self.assertIn("cross20dn", signals.detect(bars([10.0] * 40 + [9.0])))
+
+    def test_gap_up(self):
+        rows = bars([10.0] * 30)
+        rows.append(["2026-01-02", 10.5, 10.6, 10.4, 10.5, 1000])
+        self.assertIn("gapup", signals.detect(rows))
+        self.assertNotIn("gapdn", signals.detect(rows))
+
+    def test_new_high_strict(self):
+        rising = [10 + i * 0.1 for i in range(100)]
+        self.assertIn("newhigh", signals.detect(bars(rising)))
+        self.assertNotIn("newhigh", signals.detect(bars(rising + [rising[-1] - 1])))
+
+    def test_squeeze_narrow_range(self):
+        self.assertIn("squeeze", signals.detect(bars([10.0, 10.3] * 15)))
+        self.assertNotIn("squeeze", signals.detect(bars([10.0, 11.0] * 15)))
+
+    def test_golden_cross_only_recent(self):
+        series = [200 - i * (100 / 300) for i in range(300)] + [100 + i * 3 for i in range(1, 120)]
+        hits = [n for n in range(250, len(series)) if "golden" in signals.detect(bars(series[:n]))]
+        self.assertTrue(hits, "golden cross never detected")
+        self.assertLessEqual(len(hits), 5)
+        self.assertNotIn("golden", signals.detect(bars(series)))
+
+    def test_double_bottom(self):
+        down = [100 - i * (20 / 15) for i in range(16)]      # 100 → 80
+        up = [80 + i for i in range(1, 11)]                   # → 90
+        down2 = [90 - i * 0.95 for i in range(1, 11)]         # → 80.5
+        up2 = [80.5 + i * 0.55 for i in range(1, 11)]         # → 86
+        sig = signals.detect(bars(down + up + down2 + up2))
+        self.assertIn("doublebottom", sig)
+        self.assertNotIn("doubletop", sig)
+
+    def test_double_top_mirror(self):
+        up = [80 + i * (20 / 15) for i in range(16)]
+        dn = [100 - i for i in range(1, 11)]
+        up2 = [90 + i * 0.95 for i in range(1, 11)]
+        dn2 = [99.5 - i * 0.55 for i in range(1, 11)]
+        self.assertIn("doubletop", signals.detect(bars(up + dn + up2 + dn2)))
+
+    def test_short_or_empty_history(self):
+        self.assertEqual(signals.detect([]), [])
+        self.assertIsInstance(signals.detect(bars([10.0] * 5)), list)

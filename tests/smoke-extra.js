@@ -32,6 +32,15 @@ const checks = [
     await p.click('[data-tab="ov"]');
     return n >= 10 && /VIC/.test(t);
   }],
+  ['T5 tín hiệu: trang chủ liệt kê, bấm mở bộ lọc theo tín hiệu', async p => {
+    await go(p, 'tong-quan');
+    const n = await p.$$eval('.sigs button', a => a.length);
+    await p.click('.sigs button'); await p.waitForTimeout(600);
+    const v = await p.$eval('#f-sig', e => e.value).catch(() => '');
+    const cnt = await p.textContent('#cnt');
+    await p.click('#reset');
+    return n >= 5 && v.length > 0 && !/^0 /.test(cnt);
+  }],
 ];
 checks.views = ['nganh'];
 module.exports = checks;

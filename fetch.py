@@ -235,9 +235,10 @@ def main():
         stocks.append(row)
         if h:
             fnet = {r["tradingDate"]: r.get("netVal") or 0 for r in fh.get(c, [])}
-            hfiles.setdefault(c[0], {})[c] = [[r["date"], r2(r["adOpen"]), r2(r["adHigh"]), r2(r["adLow"]),
-                                               r2(r["adClose"]), int(r.get("nmVolume") or 0),
-                                               int(fnet.get(r["date"], 0))] for r in h]
+            hrows = [[r["date"], r2(r["adOpen"]), r2(r["adHigh"]), r2(r["adLow"]),
+                      r2(r["adClose"]), int(r.get("nmVolume") or 0), int(fnet.get(r["date"], 0))] for r in h]
+            hfiles.setdefault(c[0], {})[c] = hrows
+            row["sig"] = signals.detect(hrows) if fresh else []
     idx = {}
     for code, rows in ih.items():
         l = rows[-1]
@@ -246,7 +247,7 @@ def main():
                      "val": l.get("accumulatedVal"), "vol": l.get("accumulatedVol"),
                      "hist": [[r["date"], r["close"]] for r in rows]}
     market = {"asOf": as_of, "generated": dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).strftime("%Y-%m-%dT%H:%M"),
-              "source": "VNDirect finfo API", "sectors": sectors, "indices": idx, "stocks": stocks}
+              "source": "VNDirect finfo API", "signals": signals.SIGNALS, "sectors": sectors, "indices": idx, "stocks": stocks}
     with open(os.path.join(OUT, "market.json"), "w", encoding="utf-8") as f:
         json.dump(market, f, ensure_ascii=False, separators=(",", ":"))
     for k, v in hfiles.items():
