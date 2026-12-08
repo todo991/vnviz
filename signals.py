@@ -143,3 +143,20 @@ def detect(rows):
     if r is not None and r < 30:
         out.append("rsios")
     return out
+
+
+EVENT_LABELS = {"DIVIDEND": "Cổ tức tiền mặt", "STOCKDIV": "Cổ tức cổ phiếu", "KINDDIV": "Cổ phiếu thưởng",
+                "ISSUE": "Phát hành thêm", "MEETING": "Họp ĐHCĐ", "meetingRight": "Chốt quyền ĐHCĐ"}
+
+
+def normalize_event(raw):
+    """Chuẩn hoá một sự kiện quyền (API events); None nếu không hỗ trợ."""
+    t = raw.get("type")
+    if t not in EVENT_LABELS or raw.get("locale") != "VN" or not raw.get("effectiveDate"):
+        return None
+    value = raw.get("dividend") if t == "DIVIDEND" else raw.get("price") if t == "ISSUE" else raw.get("ratio")
+    e = {"c": raw.get("code"), "d": raw["effectiveDate"], "type": t, "label": EVENT_LABELS[t],
+         "note": (raw.get("note") or "").strip(), "value": value}
+    if t == "DIVIDEND":
+        e["pay"] = raw.get("expiredDate")
+    return e

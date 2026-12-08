@@ -138,3 +138,12 @@ th.s[aria-sort=ascending]::after{content:" ▴"}
 .tags span{font-size:12px;padding:2px 8px;border-radius:12px;background:var(--hover);border:1px solid var(--line)}
 .fig>canvas[hidden]{display:none}
 [hidden]{display:none!important}
+.evday{margin-top:10px}
+.evday.past{opacity:.7}
+.evrow{display:grid;grid-template-columns:5.5em 10em minmax(0,1fr) auto;gap:4px 12px;padding:6px 0;border-top:1px solid var(--line);font-size:14px;align-items:baseline}
+.evrow .code a{font-weight:700;text-decoration:none}
+.evl{font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--hover);justify-self:start}
+.ev-DIVIDEND,.ev-STOCKDIV,.ev-KINDDIV{color:var(--up)}
+.ev-ISSUE{color:var(--ce)}
+.evn{color:var(--mut)}
+@media(max-width:600px){.evrow{grid-template-columns:4.5em minmax(0,1fr) auto}.evn{grid-column:1/-1;grid-row:2}}

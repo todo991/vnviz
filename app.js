@@ -450,6 +450,39 @@ function renderGrp() {
   $('#gt').querySelectorAll('tbody tr').forEach(tr => tr.onclick = () => { scr.f = {[grp.lv]: tr.dataset.g}; scr.page = 0; store.set('vnviz-scr', scr); location.hash = 'bo-loc'; });
 }
 
+// ---------- LỊCH SỰ KIỆN ----------
+let EV = null;
+const loadEvents = () => EV ??= fetch('data/events.json').then(r => r.ok ? r.json() : []).catch(() => []);
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const WD = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+const dayName = d => WD[new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)).getDay()] + ', ' + fmtDate(d);
+function evValue(e) {
+  const s = BY[e.c];
+  if (e.type === 'DIVIDEND' && e.value) return `${n0.format(e.value)} đ/cp` + (s && s.p ? ` · ${n2.format(e.value / 10 / s.p)}%` : '');
+  if ((e.type === 'STOCKDIV' || e.type === 'KINDDIV') && e.value) return `${n1.format(e.value)}%`;
+  if (e.type === 'ISSUE' && e.value) return `giá ${n0.format(e.value)} đ`;
+  return '';
+}
+let evSt = Object.assign({t: ''}, store.get('vnviz-ev', {}));
+function viewEvents() {
+  app.innerHTML = `<div class="mapbar"><h1 style="margin:0">Lịch sự kiện quyền</h1>
+    <label for="et">Loại sự kiện<select id="et"><option value="">Tất cả</option>${Object.entries({DIVIDEND: 'Cổ tức tiền mặt', STOCKDIV: 'Cổ tức cổ phiếu', KINDDIV: 'Cổ phiếu thưởng', ISSUE: 'Phát hành thêm', MEETING: 'Họp ĐHCĐ', meetingRight: 'Chốt quyền ĐHCĐ'}).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
+    <span class="count" id="ecnt"></span></div><div id="evl"><p class="empty">Đang tải lịch…</p></div>
+    <p class="muted" style="font-size:13px">Ngày ghi là ngày giao dịch không hưởng quyền (cổ tức, thưởng, phát hành) hoặc ngày họp/chốt quyền ĐHCĐ. Tỷ suất cổ tức tính trên giá đóng cửa gần nhất.</p>`;
+  $('#et').value = evSt.t;
+  $('#et').onchange = e => { evSt.t = e.target.value; store.set('vnviz-ev', evSt); render(); };
+  const render = () => loadEvents().then(ev => {
+    const box = $('#evl'); if (!box) return;
+    const list = ev.filter(e => !evSt.t || e.type === evSt.t), today = todayStr();
+    $('#ecnt').textContent = `${n0.format(list.length)} sự kiện`;
+    const days = {}; for (const e of list) (days[e.d] ??= []).push(e);
+    box.innerHTML = Object.keys(days).length ? Object.entries(days).map(([d, a]) => `<section class="panel evday ${d < today ? 'past' : ''}"><h2>${dayName(d)}${d === today ? ' · hôm nay' : ''}</h2>${a.map(e => `
+      <div class="evrow" data-c="${esc(e.c)}"><span class="code"><a href="#ma-${esc(e.c)}">${esc(e.c)}</a></span><span class="evl ev-${esc(e.type)}">${esc(e.label)}</span><span class="evn">${esc(e.note)}</span><span class="num">${esc(evValue(e))}</span></div>`).join('')}</section>`).join('')
+      : '<p class="empty">Không có sự kiện nào trong khoảng thời gian này.</p>';
+  });
+  render();
+}
+
 // ---------- CHI TIẾT MÃ ----------
 const RANGES = [['1 tháng', 22], ['3 tháng', 66], ['6 tháng', 130], ['1 năm', 250], ['Tất cả', 9999]];
 let qRange = store.get('vnviz-range', 130);
@@ -482,6 +515,7 @@ function viewQuote(code) {
   <section class="panel" style="margin-top:14px"><h2>Khối ngoại</h2>
     <div class="qmeta" style="margin-bottom:8px"><span>Mua <b>${F.vol(s.fbuy)}</b></span><span>Bán <b>${F.vol(s.fsell)}</b></span><span>Ròng phiên <b class="${pc(s.fnet)}">${F.money(s.fnet)}</b></span><span>Ròng 5 phiên <b class="${pc(s.f5)}">${F.money(s.f5)}</b></span><span>Ròng 20 phiên <b class="${pc(s.f20)}">${F.money(s.f20)}</b></span><span>Sở hữu NN <b>${F.pc1(s.fo)}</b></span><span>Room ngoại còn lại <b>${F.pc1(s.room)}</b></span></div>
     <div class="chartwrap" style="height:180px"><canvas id="fch" aria-label="Giá trị mua bán ròng của khối ngoại 60 phiên"></canvas></div></section>
+  <div id="evp"></div>
   <div class="grid qgrid">
     <section class="panel"><h2>Chỉ số cơ bản và kỹ thuật</h2><div class="kv">${kv.map(x => `<div><span>${x[0]}</span><b class="${x[2] || ''}">${x[1]}</b></div>`).join('')}</div></section>
     <section class="panel" style="padding:14px 0 0"><h2 style="padding:0 14px">Cùng nhóm ngành: ${esc(s.ind)}</h2><div class="scroll"><table><thead><tr><th>Mã</th><th>Tên</th><th class="num">Vốn hoá (tỷ)</th><th class="num">P/E</th><th class="num">P/B</th><th class="num">ROE</th><th class="num">1 năm</th><th class="num">Giá</th><th class="num">% phiên</th></tr></thead>
@@ -489,6 +523,8 @@ function viewQuote(code) {
   </div>
   <p class="muted" style="font-size:13px">Xem thêm báo cáo tài chính trên <a href="https://dstock.vndirect.com.vn/tong-quan/${encodeURIComponent(s.c)}" target="_blank" rel="noopener">VNDirect dstock</a>.</p>`;
   rowLinks();
+  loadEvents().then(ev => { const a = ev.filter(e => e.c === code), box = $('#evp'); if (!a.length || !box) return;
+    box.innerHTML = `<section class="panel" style="margin-top:14px"><h2>Sự kiện quyền</h2>${a.map(e => `<div class="evrow"><span>${fmtDate(e.d)}</span><span class="evl ev-${esc(e.type)}">${esc(e.label)}</span><span class="evn">${esc(e.note)}</span><span class="num">${esc(evValue(e))}</span></div>`).join('')}</section>`; });
   const cv = $('#ch'); let data = null, hover = -1;
   const wrap = cv.parentElement, base = wrap.style.height;
   const setR = () => {
@@ -646,9 +682,9 @@ function bindSearch() {
 function route() {
   cleanup.forEach(f => f()); cleanup = [];
   const h = decodeURIComponent(location.hash.slice(1)) || 'tong-quan';
-  const v = h.startsWith('ma-') ? 'ma' : ['bo-loc', 'ban-do', 'nganh'].includes(h) ? h : 'tong-quan';
+  const v = h.startsWith('ma-') ? 'ma' : ['bo-loc', 'ban-do', 'nganh', 'lich'].includes(h) ? h : 'tong-quan';
   document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  if (v === 'ma') viewQuote(h.slice(3).toUpperCase()); else if (v === 'bo-loc') viewScreener(); else if (v === 'ban-do') viewMap(); else if (v === 'nganh') viewSectors(); else viewHome();
+  if (v === 'ma') viewQuote(h.slice(3).toUpperCase()); else if (v === 'bo-loc') viewScreener(); else if (v === 'ban-do') viewMap(); else if (v === 'nganh') viewSectors(); else if (v === 'lich') viewEvents(); else viewHome();
   scrollTo(0, 0);
 }
 bindSearch();

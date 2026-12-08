@@ -103,3 +103,28 @@ class Detect(unittest.TestCase):
     def test_short_or_empty_history(self):
         self.assertEqual(signals.detect([]), [])
         self.assertIsInstance(signals.detect(bars([10.0] * 5)), list)
+
+
+class Events(unittest.TestCase):
+    def test_cash_dividend(self):
+        e = signals.normalize_event({"code": "HNA", "type": "DIVIDEND", "locale": "VN", "typeDesc": "Cổ tức bằng tiền",
+                                     "note": "Trả cổ tức năm 2025 (1600 đ/cp)", "dividend": 1600.0, "ratio": 16.0,
+                                     "effectiveDate": "2027-01-04", "expiredDate": "2027-01-20"})
+        self.assertEqual(e, {"c": "HNA", "d": "2027-01-04", "type": "DIVIDEND", "label": "Cổ tức tiền mặt",
+                             "note": "Trả cổ tức năm 2025 (1600 đ/cp)", "value": 1600.0, "pay": "2027-01-20"})
+
+    def test_stock_dividend_ratio(self):
+        e = signals.normalize_event({"code": "AFX", "type": "STOCKDIV", "locale": "VN", "note": "tỷ lệ 100:30",
+                                     "ratio": 30.0, "effectiveDate": "2026-12-09"})
+        self.assertEqual((e["label"], e["value"]), ("Cổ tức cổ phiếu", 30.0))
+
+    def test_meeting_and_record_date(self):
+        m = signals.normalize_event({"code": "TNC", "type": "MEETING", "locale": "VN", "note": "ĐHĐCĐ", "effectiveDate": "2027-01-15"})
+        self.assertEqual(m["label"], "Họp ĐHCĐ")
+        r = signals.normalize_event({"code": "IDV", "type": "meetingRight", "locale": "VN", "note": "x", "effectiveDate": "2026-12-07"})
+        self.assertEqual(r["label"], "Chốt quyền ĐHCĐ")
+
+    def test_unsupported_or_english_dropped(self):
+        self.assertIsNone(signals.normalize_event({"code": "X", "type": "LISTED", "locale": "VN", "effectiveDate": "2027-01-01"}))
+        self.assertIsNone(signals.normalize_event({"code": "X", "type": "DIVIDEND", "locale": "EN", "effectiveDate": "2027-01-01"}))
+        self.assertIsNone(signals.normalize_event({"code": "X", "type": "DIVIDEND", "locale": "VN"}))

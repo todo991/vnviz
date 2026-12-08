@@ -3,6 +3,7 @@
 và xuất ra các file JSON tĩnh cho website VNViz.
 
 Chạy:  python3 fetch.py            (mặc định 1 năm lịch sử)
+       python3 fetch.py extras     (chỉ sự kiện quyền và cổ đông)
 Kết quả: data/market.json  +  data/hist/<A-Z>.json
 Chỉ dùng thư viện chuẩn của Python.
 """
@@ -185,8 +186,23 @@ def technicals(h):
     return t
 
 
+def fetch_events():
+    a, b = dt.date.today() - dt.timedelta(days=14), dt.date.today() + dt.timedelta(days=90)
+    rows = get("events", {"q": f"effectiveDate:gte:{a}~effectiveDate:lte:{b}~locale:VN", "size": 10000, "sort": "effectiveDate"})["data"]
+    ev = [e for e in (signals.normalize_event(r) for r in rows) if e]
+    ev.sort(key=lambda e: (e["d"], e["c"]))
+    with open(os.path.join(OUT, "events.json"), "w", encoding="utf-8") as f:
+        json.dump(ev, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"   {len(ev)} sự kiện")
+
+
+def extras():
+    print("Sự kiện quyền…")
+    fetch_events()
+
+
 def main():
-    days = int(sys.argv[1]) if len(sys.argv) > 1 else 400
+    days = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 400
     os.makedirs(os.path.join(OUT, "hist"), exist_ok=True)
     print("1/4 Danh sách mã và ngành…")
     lst, secmap, sectors = stocks_and_sectors()
@@ -257,4 +273,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["extras"]:
+        extras()
+    else:
+        main()
+        extras()

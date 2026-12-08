@@ -50,6 +50,17 @@ const checks = [
     await p.click('[data-mode="tree"]');
     return tip;
   }],
+  ['T7 lịch sự kiện: nhóm theo ngày, lọc loại, trang mã hiện sự kiện', async p => {
+    await go(p, 'lich'); await p.waitForTimeout(500);
+    const h = await p.textContent('h1'); const days = await p.$$eval('.evday', a => a.length);
+    await p.selectOption('#et', 'DIVIDEND'); await p.waitForTimeout(200);
+    const labels = await p.$$eval('.evrow .evl', a => [...new Set(a.map(x => x.textContent))]);
+    const code = await p.textContent('.evrow .code a');
+    await p.selectOption('#et', '');
+    await go(p, 'ma-' + code.trim()); await p.waitForTimeout(800);
+    const q = await p.textContent('main');
+    return /Lịch sự kiện/.test(h) && days >= 3 && labels.length === 1 && labels[0] === 'Cổ tức tiền mặt' && q.includes('Sự kiện quyền');
+  }],
 ];
-checks.views = ['nganh'];
+checks.views = ['nganh', 'lich'];
 module.exports = checks;
