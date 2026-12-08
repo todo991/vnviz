@@ -149,3 +149,17 @@ th.s[aria-sort=ascending]::after{content:" ▴"}
 @media(max-width:600px){.evrow{grid-template-columns:4.5em minmax(0,1fr) auto}.evn{grid-column:1/-1;grid-row:2}}
 .own{display:inline-block;width:90px;height:8px;background:var(--hover);border-radius:4px;margin-right:8px;vertical-align:middle;overflow:hidden}
 .own i{display:block;height:100%;background:var(--fl)}
+.star{background:none;border:0;cursor:pointer;font-size:18px;line-height:1;width:32px;height:32px;color:var(--mut);border-radius:6px}
+.star[aria-pressed=true]{color:var(--ref)}
+.star:hover{background:var(--hover)}
+.wbtn{font-size:14px;vertical-align:middle;margin-left:8px}
+.wbtn[aria-pressed=true] span{color:var(--ref)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wadd{display:flex;gap:6px}
+.wadd input{height:38px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:0 10px;font-size:16px;width:12em}
+.chk{display:flex;align-items:center;gap:6px;font-size:14px;min-height:38px}
+.chk input,[data-cmp]{width:18px;height:18px}
+.tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.tabs a{white-space:nowrap}
+@media(max-width:720px){.tabs{width:100%;order:3}}
+.tabs{gap:8px}

@@ -199,7 +199,16 @@ function viewHome() {
   app.querySelectorAll('[data-sig]').forEach(b => b.onclick = () => { scr.f = {sig: M.signals[b.dataset.sig]}; scr.page = 0; store.set('vnviz-scr', scr); location.hash = 'bo-loc'; });
   rowLinks();
 }
-function rowLinks() { app.querySelectorAll('tbody tr[data-c]').forEach(tr => tr.onclick = e => { if (e.target.closest('a')) return; location.hash = 'ma-' + tr.dataset.c; }); }
+function rowLinks() {
+  app.querySelectorAll('tbody tr[data-c]').forEach(tr => tr.onclick = e => { if (e.target.closest('a,button,input')) return; location.hash = 'ma-' + tr.dataset.c; });
+  app.querySelectorAll('button.star[data-w]').forEach(b => b.onclick = () => { togW(b.dataset.w); starBtn(b); });
+}
+let watch = store.get('vnviz-watch', []);
+if (!Array.isArray(watch)) watch = [];
+const isW = c => watch.includes(c);
+function togW(c) { watch = store.get('vnviz-watch', watch); if (!Array.isArray(watch)) watch = []; watch = isW(c) ? watch.filter(x => x !== c) : [...watch, c]; store.set('vnviz-watch', watch); }
+function starBtn(b) { const on = isW(b.dataset.w); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', (on ? 'Bỏ theo dõi ' : 'Theo dõi ') + b.dataset.w); b.querySelector('span').textContent = on ? '★' : '☆'; }
+const star = c => `<button class="star" data-w="${esc(c)}" aria-pressed="${isW(c)}" aria-label="${isW(c) ? 'Bỏ theo dõi' : 'Theo dõi'} ${esc(c)}"><span>${isW(c) ? '★' : '☆'}</span></button>`;
 
 // ---------- BỘ LỌC ----------
 const R = (key, opts) => ({key, opts});
@@ -329,8 +338,8 @@ function renderScr() {
   const slice = rows.slice(scr.page * SP, scr.page * SP + SP);
   $('#cnt').textContent = `${n0.format(rows.length)} / ${n0.format(M.stocks.length)} mã`;
   const isNum = k => !!C[k].f;
-  $('#tbl').innerHTML = rows.length ? `<table><thead><tr><th class="num">#</th>${cols.map(k => `<th class="s ${isNum(k) ? 'num' : ''}" data-k="${k}" ${scr.sort[0] === k ? `aria-sort="${scr.sort[1] > 0 ? 'ascending' : 'descending'}"` : ''}>${C[k].h}</th>`).join('')}</tr></thead>
-    <tbody>${slice.map((s, i) => `<tr data-c="${esc(s.c)}"><td class="num muted">${scr.page * SP + i + 1}</td>${cols.map(k => {
+  $('#tbl').innerHTML = rows.length ? `<table><thead><tr><th class="num">#</th><th><span class="sr">Theo dõi</span></th>${cols.map(k => `<th class="s ${isNum(k) ? 'num' : ''}" data-k="${k}" ${scr.sort[0] === k ? `aria-sort="${scr.sort[1] > 0 ? 'ascending' : 'descending'}"` : ''}>${C[k].h}</th>`).join('')}</tr></thead>
+    <tbody>${slice.map((s, i) => `<tr data-c="${esc(s.c)}"><td class="num muted">${scr.page * SP + i + 1}</td><td>${star(s.c)}</td>${cols.map(k => {
       const c = C[k]; if (c.r) return c.r(s); if (!c.f) return `<td>${esc(s[k])}</td>`;
       return `<td class="num ${c.k ? c.k(s) : ''}">${c.f(s[k])}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`
     : '<p class="empty">Không có mã nào khớp tất cả điều kiện. Thử bỏ bớt một bộ lọc.</p>';
@@ -465,17 +474,18 @@ function evValue(e) {
   if (e.type === 'ISSUE' && e.value) return `giá ${n0.format(e.value)} đ`;
   return '';
 }
-let evSt = Object.assign({t: ''}, store.get('vnviz-ev', {}));
+let evSt = Object.assign({t: '', w: false}, store.get('vnviz-ev', {}));
 function viewEvents() {
   app.innerHTML = `<div class="mapbar"><h1 style="margin:0">Lịch sự kiện quyền</h1>
     <label for="et">Loại sự kiện<select id="et"><option value="">Tất cả</option>${Object.entries({DIVIDEND: 'Cổ tức tiền mặt', STOCKDIV: 'Cổ tức cổ phiếu', KINDDIV: 'Cổ phiếu thưởng', ISSUE: 'Phát hành thêm', MEETING: 'Họp ĐHCĐ', meetingRight: 'Chốt quyền ĐHCĐ'}).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
-    <span class="count" id="ecnt"></span></div><div id="evl"><p class="empty">Đang tải lịch…</p></div>
+    <label class="chk" for="ew"><input type="checkbox" id="ew"> Chỉ mã đang theo dõi</label><span class="count" id="ecnt"></span></div><div id="evl"><p class="empty">Đang tải lịch…</p></div>
     <p class="muted" style="font-size:13px">Ngày ghi là ngày giao dịch không hưởng quyền (cổ tức, thưởng, phát hành) hoặc ngày họp/chốt quyền ĐHCĐ. Tỷ suất cổ tức tính trên giá đóng cửa gần nhất.</p>`;
-  $('#et').value = evSt.t;
+  $('#et').value = evSt.t; $('#ew').checked = !!evSt.w;
+  $('#ew').onchange = e => { evSt.w = e.target.checked; store.set('vnviz-ev', evSt); render(); };
   $('#et').onchange = e => { evSt.t = e.target.value; store.set('vnviz-ev', evSt); render(); };
   const render = () => loadEvents().then(ev => {
     const box = $('#evl'); if (!box) return;
-    const list = ev.filter(e => !evSt.t || e.type === evSt.t), today = todayStr();
+    const list = ev.filter(e => (!evSt.t || e.type === evSt.t) && (!evSt.w || isW(e.c))), today = todayStr();
     $('#ecnt').textContent = `${n0.format(list.length)} sự kiện`;
     const days = {}; for (const e of list) (days[e.d] ??= []).push(e);
     box.innerHTML = Object.keys(days).length ? Object.entries(days).map(([d, a]) => `<section class="panel evday ${d < today ? 'past' : ''}"><h2>${dayName(d)}${d === today ? ' · hôm nay' : ''}</h2>${a.map(e => `
@@ -483,6 +493,76 @@ function viewEvents() {
       : '<p class="empty">Không có sự kiện nào trong khoảng thời gian này.</p>';
   });
   render();
+}
+
+// ---------- THEO DÕI & SO SÁNH ----------
+const PAL = ['#3d7fd9', '#e39b2d', '#b44fd6', '#0fa958', '#e5383b', '#1ba8d6'];
+let wSt = Object.assign({sel: null, r: 130}, store.get('vnviz-wst', {}));
+function viewWatch() {
+  watch = store.get('vnviz-watch', []); if (!Array.isArray(watch)) watch = [];
+  watch = watch.filter(c => BY[c]);
+  const sel = (wSt.sel || watch.slice(0, 6)).filter(c => isW(c)).slice(0, 6);
+  app.innerHTML = `<div class="mapbar"><h1 style="margin:0">Danh mục theo dõi</h1>
+    <form id="wadd" class="wadd"><label for="wc" class="sr">Thêm mã</label><input id="wc" placeholder="Thêm mã, ví dụ HPG" autocomplete="off" spellcheck="false"><button class="btn">Thêm</button></form><span class="count" id="wmsg"></span></div>
+    ${watch.length ? `<div class="panel" style="padding:0"><div class="scroll"><table id="wt"><thead><tr><th><span class="sr">Theo dõi</span></th><th>So sánh</th><th>Mã</th><th>Tên</th><th class="num">Giá</th><th class="num">% phiên</th><th class="num">1 tháng</th><th class="num">1 năm</th><th class="num">Vốn hoá (tỷ)</th><th class="num">P/E</th><th class="num">NN ròng (tỷ)</th></tr></thead><tbody>${watch.map(c => { const s = BY[c]; return `
+      <tr data-c="${esc(c)}"><td>${star(c)}</td><td><input type="checkbox" data-cmp="${esc(c)}" aria-label="So sánh ${esc(c)}" ${sel.includes(c) ? 'checked' : ''}></td><td class="code"><a href="#ma-${esc(c)}">${esc(c)}</a></td><td class="name">${esc(s.n)}</td><td class="num ${bc(s)}">${F.p(s.p)}</td><td class="num ${pc(s.pct)}">${F.pct(s.pct)}</td><td class="num ${pc(s.perfM)}">${F.pct(s.perfM)}</td><td class="num ${pc(s.perfY)}">${F.pct(s.perfY)}</td><td class="num">${F.int(s.mc)}</td><td class="num">${F.n2(s.pe)}</td><td class="num ${pc(s.fnet)}">${F.ty(s.fnet)}</td></tr>`; }).join('')}</tbody></table></div></div>
+    <section class="panel" style="margin-top:14px"><div class="bar2" style="margin:0 0 8px"><h2 style="margin:0">So sánh hiệu suất</h2><div class="seg" role="group" aria-label="Khoảng thời gian">${RANGES.slice(0, 4).map(r => `<button class="btn" data-wr="${r[1]}">${r[0]}</button>`).join('')}</div><span class="legend" id="cmpl"></span></div>
+      <div class="chartwrap" style="height:clamp(280px,45vh,440px)"><canvas id="cmpc" aria-label="Biểu đồ so sánh hiệu suất"></canvas></div></section>
+    <section class="panel" style="margin-top:14px;padding:14px 0 0"><h2 style="padding:0 14px">So sánh chỉ số</h2><div class="scroll"><table id="cmpm"></table></div></section>`
+    : `<section class="panel empty"><h2>Chưa có mã nào</h2><p>Bấm nút Theo dõi trên trang một mã, bấm ngôi sao trong bộ lọc, hoặc gõ mã vào ô Thêm ở trên. Danh mục được lưu trên trình duyệt này.</p></section>`}`;
+  $('#wadd').onsubmit = e => { e.preventDefault(); const c = $('#wc').value.trim().toUpperCase(); if (!BY[c]) { $('#wmsg').textContent = 'Không có mã ' + c; return; } if (!isW(c)) togW(c); if (wSt.sel && wSt.sel.length < 6 && !wSt.sel.includes(c)) wSt.sel.push(c); store.set('vnviz-wst', wSt); viewWatch(); };
+  rowLinks();
+  app.querySelectorAll('#wt button.star').forEach(b => b.onclick = () => { togW(b.dataset.w); viewWatch(); });
+  if (!watch.length) return;
+  const cv = $('#cmpc');
+  app.querySelectorAll('[data-cmp]').forEach(ch => ch.onchange = () => {
+    const cur = [...app.querySelectorAll('[data-cmp]:checked')].map(x => x.dataset.cmp);
+    if (cur.length > 6) { ch.checked = false; $('#wmsg').textContent = 'So sánh tối đa 6 mã'; return; }
+    wSt.sel = cur; store.set('vnviz-wst', wSt); draw();
+  });
+  app.querySelectorAll('[data-wr]').forEach(b => b.onclick = () => { wSt.r = +b.dataset.wr; store.set('vnviz-wst', wSt); draw(); });
+  const series = {};
+  const draw = () => {
+    const cur = [...app.querySelectorAll('[data-cmp]:checked')].map(x => x.dataset.cmp);
+    app.querySelectorAll('[data-wr]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.wr === wSt.r));
+    $('#cmpl').innerHTML = cur.map((c, i) => `<span><b style="background:${PAL[i]}"></b>${esc(c)}</span>`).join('') + '<span><b style="background:var(--mut)"></b>VN-Index</span>';
+    drawCompare(cv, cur.map((c, i) => [c, series[c] || [], PAL[i]]), wSt.r);
+    const rowsM = [['Giá', s => F.p(s.p)], ['% phiên', s => F.pct(s.pct)], ['Vốn hoá (tỷ)', s => F.int(s.mc)], ['P/E', s => F.n2(s.pe)], ['P/B', s => F.n2(s.pb)], ['ROE', s => F.pc1(s.roe)], ['Tỷ suất cổ tức', s => F.pc1(s.dy)], ['Hiệu suất 1 tháng', s => F.pct(s.perfM)], ['Hiệu suất 1 năm', s => F.pct(s.perfY)], ['RSI (14)', s => F.n1(s.rsi)], ['Beta', s => F.n2(s.beta)], ['NN ròng 20 phiên', s => F.money(s.f20)], ['Sở hữu NN', s => F.pc1(s.fo)]];
+    $('#cmpm').innerHTML = cur.length ? `<thead><tr><th>Chỉ số</th>${cur.map((c, i) => `<th class="num" style="color:${PAL[i]}">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rowsM.map(r => `<tr style="cursor:default"><td>${r[0]}</td>${cur.map(c => `<td class="num">${r[1](BY[c])}</td>`).join('')}</tr>`).join('')}</tbody>` : '<tbody><tr><td class="empty">Chọn ít nhất một mã để so sánh</td></tr></tbody>';
+  };
+  onResize(cv, draw);
+  for (const c of watch) loadHist(c).then(h => { series[c] = h[c] || []; draw(); }).catch(() => {});
+}
+function drawCompare(cv, list, range) {
+  const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (!W || !H) return;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const idx = (M.indices.VNINDEX && M.indices.VNINDEX.hist) || [];
+  const dates = idx.slice(-range).map(x => x[0]);
+  if (!dates.length) return;
+  const L = window.VNLib, d0 = dates[0];
+  const toPct = rows => { const m = new Map(rows.map(r => [r[0], r[4]])); let last = null; const before = rows.filter(r => r[0] <= d0).pop(); if (before) last = before[4]; return L.normalize(dates.map(d => { const v = m.get(d); if (v != null) last = v; return last; })); };
+  const lines = list.map(([c, rows, color]) => [c, toPct(rows), color]);
+  lines.push(['VN-Index', L.normalize(idx.slice(-range).map(x => x[1])), col('muted')]);
+  let lo = 0, hi = 0; for (const [, a] of lines) for (const v of a) if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  const pad = (hi - lo) * .06 || 1; lo -= pad; hi += pad;
+  const Lm = 48, Rr = W < 520 ? 84 : 112, B = 22, T = 8, PW = W - Rr - Lm, PH = H - B - T, n = dates.length;
+  const X = i => Lm + i / Math.max(1, n - 1) * PW, Y = v => T + (hi - v) / (hi - lo) * PH;
+  const ink = col('muted'), line = col('gridc');
+  g.font = '12px "Be Vietnam Pro",sans-serif'; g.textBaseline = 'middle'; g.strokeStyle = line; g.fillStyle = ink; g.textAlign = 'left';
+  const step = niceStep((hi - lo) / Math.max(3, Math.floor(PH / 55)));
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) { const y = Math.round(Y(v)) + .5; g.beginPath(); g.moveTo(Lm, y); g.lineTo(Lm + PW, y); g.stroke(); g.textAlign = 'right'; g.fillText((v > 0 ? '+' : '') + n0.format(v) + '%', Lm - 6, y); }
+  g.textAlign = 'center'; const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(PW / 90))));
+  for (let i = Math.floor(every / 2); i < n; i += every) g.fillText(dates[i].slice(8, 10) + '/' + dates[i].slice(5, 7), X(i), H - B / 2);
+  for (const [c, a, color] of lines.slice().reverse()) {
+    g.strokeStyle = color; g.lineWidth = c === 'VN-Index' ? 1.5 : 2; g.setLineDash(c === 'VN-Index' ? [5, 4] : []); g.beginPath(); let on = false;
+    a.forEach((v, i) => { if (v == null) return; on ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v)); on = true; }); g.stroke(); g.setLineDash([]);
+  }
+  const ends = lines.map(([c, a, color]) => { const v = [...a].reverse().find(x => x != null); return v == null ? null : [c, v, color]; }).filter(Boolean).sort((a, b) => b[1] - a[1]);
+  let prevY = -1e9; g.textAlign = 'left'; g.font = '600 12px "Be Vietnam Pro",sans-serif';
+  for (const [c, v, color] of ends) { const y = Math.max(Y(v), prevY + 14); prevY = y; g.fillStyle = color; g.fillText(`${W < 520 ? '' : c + ' '}${(v > 0 ? '+' : '') + n1.format(v)}%`, Lm + PW + 6, y); }
+  g.lineWidth = 1;
 }
 
 // ---------- CHI TIẾT MÃ ----------
@@ -503,7 +583,7 @@ function viewQuote(code) {
   const peers = M.stocks.filter(p => p.ind === s.ind && p.mc > 0).sort((a, b) => b.mc - a.mc).slice(0, 12);
   if (!peers.includes(s)) peers.push(s);
   app.innerHTML = `
-  <div class="qhead"><div><h1>${esc(s.c)} <span class="muted" style="font-weight:500;font-size:.6em">${esc(s.ex)}</span></h1><div>${esc(s.nm || s.n)}</div>
+  <div class="qhead"><div><h1>${esc(s.c)} <span class="muted" style="font-weight:500;font-size:.6em">${esc(s.ex)}</span> <button class="btn wbtn" id="star" data-w="${esc(s.c)}"><span></span> Theo dõi</button></h1><div>${esc(s.nm || s.n)}</div>
       <div class="qmeta"><span>${esc(s.sec)} › ${esc(s.ind)}</span></div>${(s.sig || []).length ? `<div class="tags">${s.sig.map(k => `<span>${esc(M.signals[k] || k)}</span>`).join('')}</div>` : ''}</div>
     <div><div class="px ${k}">${F.p(s.p)}</div><div class="chg ${k}">${s.chg > 0 ? '+' : ''}${F.n2(s.chg)} (${F.pct(s.pct)})</div></div>
     <div class="qmeta"><span>Tham chiếu <b class="ref">${F.p(s.ref)}</b></span><span>Trần <b class="ce">${F.p(s.ce)}</b></span><span>Sàn <b class="fl">${F.p(s.fl)}</b></span>
@@ -526,6 +606,7 @@ function viewQuote(code) {
   </div>
   <p class="muted" style="font-size:13px">Xem thêm báo cáo tài chính trên <a href="https://dstock.vndirect.com.vn/tong-quan/${encodeURIComponent(s.c)}" target="_blank" rel="noopener">VNDirect dstock</a>.</p>`;
   rowLinks();
+  { const b = $('#star'); starBtn(b); b.onclick = () => { togW(code); starBtn(b); }; }
   loadEvents().then(ev => { const a = ev.filter(e => e.c === code), box = $('#evp'); if (!a.length || !box) return;
     box.innerHTML = `<section class="panel" style="margin-top:14px"><h2>Sự kiện quyền</h2>${a.map(e => `<div class="evrow"><span>${fmtDate(e.d)}</span><span class="evl ev-${esc(e.type)}">${esc(e.label)}</span><span class="evn">${esc(e.note)}</span><span class="num">${esc(evValue(e))}</span></div>`).join('')}</section>`; });
   loadHolders(code).then(hh => { const a = hh[code] || [], box = $('#hold'); if (!a.length || !box) return;
@@ -689,9 +770,9 @@ function bindSearch() {
 function route() {
   cleanup.forEach(f => f()); cleanup = [];
   const h = decodeURIComponent(location.hash.slice(1)) || 'tong-quan';
-  const v = h.startsWith('ma-') ? 'ma' : ['bo-loc', 'ban-do', 'nganh', 'lich'].includes(h) ? h : 'tong-quan';
+  const v = h.startsWith('ma-') ? 'ma' : ['bo-loc', 'ban-do', 'nganh', 'lich', 'theo-doi'].includes(h) ? h : 'tong-quan';
   document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  if (v === 'ma') viewQuote(h.slice(3).toUpperCase()); else if (v === 'bo-loc') viewScreener(); else if (v === 'ban-do') viewMap(); else if (v === 'nganh') viewSectors(); else if (v === 'lich') viewEvents(); else viewHome();
+  if (v === 'ma') viewQuote(h.slice(3).toUpperCase()); else if (v === 'bo-loc') viewScreener(); else if (v === 'ban-do') viewMap(); else if (v === 'nganh') viewSectors(); else if (v === 'lich') viewEvents(); else if (v === 'theo-doi') viewWatch(); else viewHome();
   scrollTo(0, 0);
 }
 bindSearch();

@@ -87,5 +87,9 @@
     const pos = (a.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
     return a[lo] + (a[hi] - a[lo]) * (pos - lo);
   }
-  return {sma, ema, rsi, macd, bollinger, resample, median, sectorStats, quantile};
+  function normalize(xs) {
+    const b = xs.findIndex(v => v != null && v !== 0);
+    return xs.map((v, i) => b < 0 || i < b || v == null ? null : (v / xs[b] - 1) * 100);
+  }
+  return {sma, ema, rsi, macd, bollinger, resample, median, sectorStats, quantile, normalize};
 });

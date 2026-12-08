@@ -73,3 +73,9 @@ test('quantile: nội suy tuyến tính, bỏ null', () => {
   assert.equal(L.quantile([0, 10, null], 0.25), 2.5);
   assert.equal(L.quantile([], 0.5), null);
 });
+
+test('normalize: % thay đổi so với giá trị đầu tiên khác 0, giữ null', () => {
+  assert.deepEqual(L.normalize([10, 11, null, 9]), [0, 10.000000000000009, null, -9.999999999999998]);
+  assert.deepEqual(L.normalize([null, 0, 4, 5]), [null, null, 0, 25]);
+  assert.deepEqual(L.normalize([]), []);
+});

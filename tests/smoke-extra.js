@@ -66,6 +66,21 @@ const checks = [
     const t = await p.textContent('#hold').catch(() => '');
     return t.includes('Cổ đông lớn và ban lãnh đạo') && t.includes('Trương Gia Bình');
   }],
+  ['T9 theo dõi: gắn sao trang mã và bộ lọc, so sánh, lọc lịch theo danh mục', async p => {
+    await p.evaluate(() => localStorage.removeItem('vnviz-watch'));
+    await go(p, 'ma-FPT'); await p.click('#star'); await p.waitForTimeout(150);
+    const pressed = await p.$eval('#star', b => b.getAttribute('aria-pressed'));
+    await go(p, 'bo-loc'); await p.click('#tbl tbody tr[data-c="VIC"] .star'); await p.waitForTimeout(150);
+    await go(p, 'theo-doi'); await p.waitForTimeout(1200);
+    const rows = await p.$$eval('#wt tbody tr', a => a.map(r => r.dataset.c).sort().join());
+    const lg = await p.textContent('#cmpl'); const cvOk = await p.$eval('#cmpc', c => c.width > 0);
+    const mt = await p.textContent('#cmpm');
+    await go(p, 'lich'); await p.check('#ew'); await p.waitForTimeout(300);
+    const evCodes = await p.$$eval('.evrow', a => [...new Set(a.map(r => r.dataset.c))]);
+    await p.uncheck('#ew');
+    await p.evaluate(() => localStorage.removeItem('vnviz-watch'));
+    return pressed === 'true' && rows === 'FPT,VIC' && /FPT/.test(lg) && /VIC/.test(lg) && cvOk && /P\/E/.test(mt) && evCodes.every(c => c === 'FPT' || c === 'VIC');
+  }],
 ];
-checks.views = ['nganh', 'lich'];
+checks.views = ['nganh', 'lich', 'theo-doi'];
 module.exports = checks;
