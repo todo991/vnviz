@@ -26,6 +26,7 @@ fetch_full.py                 tải lịch sử dài nhất (giá từ 2013, kh�
 signals.py                    tín hiệu kỹ thuật, khối ngoại, chuẩn hoá sự kiện và cổ đông
 history.py                    định dạng lưu lịch sử theo cột, số nguyên
 build_single.py               đóng gói toàn bộ thành một file HTML để chia sẻ
+zalo_bot/                     bot Zalo chuyển tin từ kênh Telegram (xem zalo_bot/README.md)
 tests/                        kiểm thử Python, Node và trình duyệt
 docs/du-lieu-csv.md           mô tả các cột trong file CSV
 .github/workflows/update.yml  tự cập nhật hằng ngày
