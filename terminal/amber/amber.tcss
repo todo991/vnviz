@@ -1,0 +1,79 @@
+/* black screen, amber text */
+$amber: #ffb000;
+$amber-dim: #8a6000;
+$amber-dark: #3a2800;
+
+Screen {
+    background: #000000;
+    color: $amber;
+    layout: vertical;
+}
+
+#topbar {
+    height: 3;
+    background: #000000;
+}
+
+#brand {
+    width: auto;
+    height: 3;
+    content-align: center middle;
+    background: $amber;
+    color: #000000;
+    text-style: bold;
+    padding: 0 1;
+}
+
+#cmd {
+    width: 1fr;
+    background: #000000;
+    color: $amber;
+    border: tall $amber;
+    text-style: bold;
+}
+#cmd:focus { border: tall #ffd060; }
+#cmd > .input--placeholder { color: $amber-dim; }
+#cmd > .input--cursor { background: $amber; color: #000000; }
+
+#clock {
+    width: auto;
+    height: 3;
+    content-align: center middle;
+    color: $amber-dim;
+    padding: 0 1;
+}
+
+#panels {
+    height: 1fr;
+    grid-size: 2 2;
+    grid-columns: 2fr 3fr;
+    grid-rows: 3fr 2fr;
+    grid-gutter: 0 0;
+}
+
+#markets, #chart, #news, #backtest {
+    background: #000000;
+    border: round $amber-dim;
+    border-title-color: #000000;
+    border-title-background: $amber;
+    border-title-style: bold;
+    border-subtitle-color: $amber-dim;
+    height: 100%;
+}
+#markets:focus, #chart:focus, #news:focus, #backtest:focus { border: round $amber; }
+
+#backtest { padding: 0 1; overflow-y: auto; }
+
+DataTable { background: #000000; color: $amber; scrollbar-size-vertical: 1; }
+DataTable > .datatable--header { background: #000000; color: $amber; text-style: bold underline; }
+DataTable > .datatable--cursor { background: $amber-dark; color: #ffd060; }
+DataTable > .datatable--hover { background: #1a1200; }
+DataTable:focus > .datatable--cursor { background: $amber; color: #000000; }
+
+LoadingIndicator { background: #000000 50%; color: $amber; }
+
+#status {
+    height: 1;
+    background: $amber-dark;
+    color: $amber;
+}

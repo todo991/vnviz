@@ -113,3 +113,7 @@ Giới hạn của nguồn này:
 - API có thể đổi hoặc chặn truy cập bất kỳ lúc nào. Nếu workflow báo lỗi ở bước tải dữ liệu, hãy kiểm tra lại API trước.
 
 Thông tin chỉ để tham khảo, không phải khuyến nghị đầu tư.
+
+## AMBER terminal
+
+Thư mục `terminal/` là một ứng dụng riêng: terminal thị trường toàn cầu điều khiển bằng bàn phím (Textual + OpenBB + vectorbt). Xem [terminal/README.md](terminal/README.md).
