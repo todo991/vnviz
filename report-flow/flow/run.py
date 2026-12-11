@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import db  # noqa: E402
 import src_fin  # noqa: E402
 import src_macro  # noqa: E402
+import src_vnd_fin  # noqa: E402
 import src_vndirect as vnd  # noqa: E402
 
 
@@ -77,8 +78,34 @@ def fin_universe(con, n_top):
     return list(dict.fromkeys(banks + top))
 
 
+def write_catalog(con, out_dir):
+    cat = con.execute(
+        "SELECT source, statement, item_key, item_name, MIN(level), COUNT(DISTINCT ticker), MAX(period) "
+        "FROM fact_fin_raw GROUP BY source, statement, item_key ORDER BY source, statement, MIN(rowid)").fetchall()
+    with open(os.path.join(out_dir, "fin_items_catalog.txt"), "w", encoding="utf-8") as f:
+        f.write("source\tstatement\titem_key\titem_name\tlevel\tso_ma\tky_moi_nhat\n")
+        for r in cat:
+            f.write("\t".join("" if x is None else str(x) for x in r) + "\n")
+        f.write("\nSố dòng theo mã và báo cáo:\n")
+        for r in con.execute("SELECT ticker, statement, COUNT(*), MIN(period), MAX(period) FROM fact_fin_raw "
+                             "GROUP BY ticker, statement ORDER BY ticker, statement"):
+            f.write("\t".join(str(x) for x in r) + "\n")
+
+
+def run_vnd_fin(con, run_id, out_dir, n_top):
+    os.makedirs(out_dir, exist_ok=True)
+    step(con, run_id, "D.vnd_fin_probe", lambda: src_vnd_fin.probe(os.path.join(out_dir, "vnd_fin_probe.txt")))
+    syms = fin_universe(con, n_top)
+    step(con, run_id, f"D.vnd_fin_raw({len(syms)} mã)",
+         lambda: db.upsert(con, "fact_fin_raw", src_vnd_fin.load(syms), src_vnd_fin.SOURCE))
+    write_catalog(con, out_dir)
+
+
 def run_vnstock(con, run_id, out_dir, n_top):
-    """BCTC theo quý từ vnstock, chỉ chạy khi thư viện đã được cài (trên workflow)."""
+    """BCTC theo quý từ vnstock 6: cần khoá FHSC_API_KEY (tài khoản chứng khoán Finhay). Không có khoá thì bỏ qua."""
+    if not os.environ.get("FHSC_API_KEY"):
+        print("[bỏ qua] D.vnstock: chưa có FHSC_API_KEY")
+        return
     try:
         import src_vnstock as vs
         ver = vs.version()
@@ -91,17 +118,7 @@ def run_vnstock(con, run_id, out_dir, n_top):
     syms = fin_universe(con, n_top)
     step(con, run_id, f"D.vnstock_raw({len(syms)} mã)",
          lambda: db.upsert(con, "fact_fin_raw", vs.fetch(syms), f"vnstock {ver}"))
-    cat = con.execute(
-        "SELECT statement, item_key, item_name, MIN(level), COUNT(DISTINCT ticker), MAX(period) "
-        "FROM fact_fin_raw GROUP BY statement, item_key, item_name ORDER BY statement, MIN(rowid)").fetchall()
-    with open(os.path.join(out_dir, "fin_items_catalog.txt"), "w", encoding="utf-8") as f:
-        f.write("statement\titem_key\titem_name\tlevel\tso_ma\tky_moi_nhat\n")
-        for r in cat:
-            f.write("\t".join("" if x is None else str(x) for x in r) + "\n")
-        f.write("\nSố dòng theo mã và báo cáo:\n")
-        for r in con.execute("SELECT ticker, statement, COUNT(*), MIN(period), MAX(period) FROM fact_fin_raw "
-                             "GROUP BY ticker, statement ORDER BY ticker, statement"):
-            f.write("\t".join(str(x) for x in r) + "\n")
+    write_catalog(con, out_dir)
 
 
 def run_macro(con, run_id, days):
@@ -132,6 +149,7 @@ def main():
         run_macro(con, run_id, a.days)
     if a.job in ("all", "fin"):
         run_ratios_latest(con, run_id)
+        run_vnd_fin(con, run_id, a.out_dir, a.fin_top)
         run_vnstock(con, run_id, a.out_dir, a.fin_top)
         run_fin(con, run_id)
     bad = con.execute("SELECT COUNT(*) FROM etl_run WHERE run_id=? AND status='error'", (run_id,)).fetchone()[0]

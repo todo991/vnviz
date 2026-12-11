@@ -21,6 +21,9 @@ concurrency:
   group: report-flow
   cancel-in-progress: true
 
+env:
+  FHSC_API_KEY: ${{ secrets.FHSC_API_KEY }}
+
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -30,14 +33,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Cài vnstock (lấy BCTC)
-        # vnstock không còn trên PyPI; tác giả phát hành qua kho riêng vnstocks.com. Lỗi cài thì luồng vẫn chạy, chỉ thiếu BCTC.
+      - name: Cài vnstock (chỉ khi có khoá FHSC)
+        # vnstock 6 (kho riêng vnstocks.com, không có trên PyPI) chỉ đọc BCTC qua nguồn FHSC, cần khoá FHSC_API_KEY.
+        # Các bản 5 đọc KBS không cần khoá đã bị tác giả rút. Chưa có khoá thì bỏ qua bước này.
+        if: env.FHSC_API_KEY != ''
         continue-on-error: true
         run: |
-          python -m pip install -U pip
-          python -m pip index versions vnstock --extra-index-url https://vnstocks.com/api/packages || true
-          # Bản 6 bắt buộc khoá tài khoản (FHSC_API_KEY) cho BCTC; bản 5 đọc nguồn KBS không cần khoá.
-          python -m pip install -U --extra-index-url https://vnstocks.com/api/packages "vnstock<6"
+          python -m pip install -U --extra-index-url https://vnstocks.com/api/packages vnstock
           python -c "import vnstock; print('vnstock', getattr(vnstock, '__version__', '?'))"
       - name: Kiểm thử không cần mạng
         run: python -m unittest discover -s report-flow/tests -v
