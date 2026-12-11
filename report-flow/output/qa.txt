@@ -2,7 +2,7 @@ Phiên mới nhất (giá): 2026-12-11
 Số mã có giá phiên mới nhất: 1516
 Số mã có khối ngoại phiên mới nhất: 1516
 Mã thiếu ngành: 1 / 1516
-Số ngân hàng: 28 NVB,BAB,ABB,PCB,SGB,PGB,OCB,NAB,KLB,VBB,CTG,BVB,TCB,VPB,LPB,VCB,MSB,BID,VIB,SSB,MBB,HDB,ACB,STB,SHB,VAB,TPB,EIB
+Số ngân hàng: 28 BAB,NVB,ABB,PCB,SGB,PGB,MSB,ACB,BID,SHB,TCB,VAB,VCB,SSB,BVB,LPB,KLB,TPB,VBB,HDB,EIB,NAB,STB,VPB,MBB,CTG,OCB,VIB
 Ngành cấp 2: ?; Bảo hiểm; Bất động sản; Công nghệ; Du lịch & Giải trí; Dầu khí; Dịch vụ bán lẻ; Dịch vụ tiện ích; Dịch vụ tài chính; Hàng hóa và dịch vụ công nghiệp; Hóa chất; Ngân hàng; Phương tiện truyền thông; Thực phẩm & Đồ uống; Tài nguyên; Viễn thông; Xây dựng & Vật liệu; Y tế; Ôtô & linh kiện phụ tùng; Đồ dùng cá nhân và đồ gia dụng
 
 Dòng tiền thị trường 5 phiên gần nhất (tỷ đ): ngày | GT khớp | NN ròng | A/D | KL tăng/giảm
@@ -162,7 +162,6 @@ Chỉ số tự tính, kỳ mới nhất:
   MBB 2026-09-30 credit_yoy 0.386
   MBB 2026-09-30 deposit_yoy 0.2614
   MBB 2026-09-30 eps 3232.4412
-  MBB 2026-09-30 fcf 57757619000000.0
   MBB 2026-09-30 ldr 1.3024
   MBB 2026-09-30 net_income_yoy 0.4431
   MBB 2026-09-30 nim 0.0415
@@ -176,7 +175,6 @@ Chỉ số tự tính, kỳ mới nhất:
   TCB 2026-09-30 credit_yoy 0.1327
   TCB 2026-09-30 deposit_yoy 0.1114
   TCB 2026-09-30 eps 2694.3904
-  TCB 2026-09-30 fcf 29596185000000.0
   TCB 2026-09-30 ldr 1.3131
   TCB 2026-09-30 net_income_yoy 0.2373
   TCB 2026-09-30 nim 0.0367
@@ -190,7 +188,6 @@ Chỉ số tự tính, kỳ mới nhất:
   VCB 2026-09-30 credit_yoy 0.1142
   VCB 2026-09-30 deposit_yoy 0.1053
   VCB 2026-09-30 eps 4990.0148
-  VCB 2026-09-30 fcf 89359316000000.0
   VCB 2026-09-30 ldr 1.0193
   VCB 2026-09-30 net_income_yoy 0.0014
   VCB 2026-09-30 nim 0.0293
@@ -230,26 +227,26 @@ Vĩ mô (bản mới nhất mỗi chuỗi): chuỗi | kỳ | giá trị | ngày 
   VN_USDVND_MKT 2026-12-09 26091.9 2026-12-10
 
 Các bước chạy:
-  D.ratios_computed ok 6888 
-  D.vnd_fin_raw(53 mã) ok 115013 
   D.fin_items_vndirect ok 8391 
+  D.ratios_computed ok 6583 
+  D.vnd_fin_raw(53 mã) ok 115013 
   D.vnd_fin_probe ok 485 
   D.ratios_latest ok 21033 
   C.currency_api ok 16 
   C.vn_manual ok 14 
-  C.fred.CPIAUCSL ok 13 
+  C.fred.DCOILBRENTEU ok 276 
   C.fred.PCOPPUSDM ok 12 
   C.fred.PALLFNFINDEXM ok 12 
-  C.fred.DTWEXBGS ok 269 
-  C.fred.DCOILWTICO ok 272 
-  C.fred.DCOILBRENTEU ok 276 
-  C.fred.DFF ok 399 
+  C.fred.CPIAUCSL ok 13 
   C.fred.DFEDTARU ok 399 
   C.fred.DGS1 ok 272 
   C.fred.DGS2 ok 272 
   C.fred.DGS5 ok 272 
   C.fred.DGS10 ok 272 
+  C.fred.DTWEXBGS ok 269 
+  C.fred.DCOILWTICO ok 272 
   B.foreign ok 50076 
-  A.prices ok 50076 
+  C.fred.DFF ok 399 
   A.indices ok 165 
+  A.prices ok 50076 
   A.securities ok 1516 
