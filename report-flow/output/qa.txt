@@ -2,7 +2,7 @@ Phiên mới nhất (giá): 2026-12-11
 Số mã có giá phiên mới nhất: 1516
 Số mã có khối ngoại phiên mới nhất: 1516
 Mã thiếu ngành: 1 / 1516
-Số ngân hàng: 28 BAB,NVB,ABB,PCB,SGB,PGB,MSB,ACB,BID,SHB,TCB,VAB,VCB,SSB,BVB,LPB,KLB,TPB,VBB,HDB,EIB,NAB,STB,VPB,MBB,CTG,OCB,VIB
+Số ngân hàng: 28 NVB,BAB,ABB,PCB,SGB,PGB,OCB,NAB,KLB,VBB,CTG,BVB,TCB,VPB,LPB,VCB,MSB,BID,VIB,SSB,MBB,HDB,ACB,STB,SHB,VAB,TPB,EIB
 Ngành cấp 2: ?; Bảo hiểm; Bất động sản; Công nghệ; Du lịch & Giải trí; Dầu khí; Dịch vụ bán lẻ; Dịch vụ tiện ích; Dịch vụ tài chính; Hàng hóa và dịch vụ công nghiệp; Hóa chất; Ngân hàng; Phương tiện truyền thông; Thực phẩm & Đồ uống; Tài nguyên; Viễn thông; Xây dựng & Vật liệu; Y tế; Ôtô & linh kiện phụ tùng; Đồ dùng cá nhân và đồ gia dụng
 
 Dòng tiền thị trường 5 phiên gần nhất (tỷ đ): ngày | GT khớp | NN ròng | A/D | KL tăng/giảm
@@ -62,6 +62,144 @@ Chỉ số nguồn của VCB, FPT, HPG (kiểm đơn vị):
   VCB roe_ttm 0.176126851575018 2026-09-30
   VCB shares_out 8355675094.0 2026-12-31
 
+BCTC chuẩn hoá: số mã, kỳ đầu, kỳ cuối: 50 2022-03-31 2026-09-30
+Chỉ tiêu chuẩn VCB, TCB, FPT, HPG kỳ mới nhất (tỷ đ):
+  FPT 2026-09-30 capex -692.3
+  FPT 2026-09-30 cash 28,827.0
+  FPT 2026-09-30 cff -1,805.7
+  FPT 2026-09-30 cfi -1,771.4
+  FPT 2026-09-30 cfo 2,097.6
+  FPT 2026-09-30 ebit 3,276.3
+  FPT 2026-09-30 ebitda 3,724.5
+  FPT 2026-09-30 gross_profit 4,264.3
+  FPT 2026-09-30 net_income 2,723.1
+  FPT 2026-09-30 revenue 13,754.2
+  FPT 2026-09-30 shares_out 1.9
+  FPT 2026-09-30 total_assets 75,329.5
+  FPT 2026-09-30 total_debt 16,596.4
+  FPT 2026-09-30 total_equity 42,873.6
+  HPG 2026-09-30 capex -2,083.6
+  HPG 2026-09-30 cash 46,126.7
+  HPG 2026-09-30 cff 7,755.3
+  HPG 2026-09-30 cfi -18,975.7
+  HPG 2026-09-30 cfo 8,294.6
+  HPG 2026-09-30 ebit 10,882.8
+  HPG 2026-09-30 ebitda 13,945.9
+  HPG 2026-09-30 gross_profit 11,922.5
+  HPG 2026-09-30 net_income 8,217.3
+  HPG 2026-09-30 revenue 62,214.2
+  HPG 2026-09-30 shares_out 8.4
+  HPG 2026-09-30 total_assets 283,449.8
+  HPG 2026-09-30 total_debt 105,736.8
+  HPG 2026-09-30 total_equity 148,795.4
+  TCB 2026-09-30 capex -211.8
+  TCB 2026-09-30 cff 5.5
+  TCB 2026-09-30 cfi -468.8
+  TCB 2026-09-30 cfo 7,494.9
+  TCB 2026-09-30 deposits 661,390.2
+  TCB 2026-09-30 earning_assets 1,253,751.5
+  TCB 2026-09-30 llr 11,833.8
+  TCB 2026-09-30 loans 868,480.1
+  TCB 2026-09-30 net_income 7,942.9
+  TCB 2026-09-30 nii 11,700.0
+  TCB 2026-09-30 opex 5,295.2
+  TCB 2026-09-30 provision 917.1
+  TCB 2026-09-30 shares_out 10.6
+  TCB 2026-09-30 toi 16,587.7
+  TCB 2026-09-30 total_assets 1,318,165.1
+  TCB 2026-09-30 total_equity 187,087.0
+  TCB 2026-09-30 valuable_papers 237,047.1
+  VCB 2026-09-30 capex -748.5
+  VCB 2026-09-30 cff -3,760.1
+  VCB 2026-09-30 cfi -729.1
+  VCB 2026-09-30 cfo -49,547.9
+  VCB 2026-09-30 deposits 1,781,703.0
+  VCB 2026-09-30 earning_assets 2,655,201.3
+  VCB 2026-09-30 llr 31,168.1
+  VCB 2026-09-30 loans 1,816,093.3
+  VCB 2026-09-30 net_income 9,033.3
+  VCB 2026-09-30 nii 20,386.0
+  VCB 2026-09-30 opex 8,029.3
+  VCB 2026-09-30 provision 6,184.1
+  VCB 2026-09-30 shares_out 8.4
+  VCB 2026-09-30 toi 25,431.1
+  VCB 2026-09-30 total_assets 2,682,408.9
+  VCB 2026-09-30 total_equity 253,668.7
+  VCB 2026-09-30 valuable_papers 47,392.0
+Chỉ số tự tính, kỳ mới nhất:
+  FPT 2026-09-30 bvps 22735.8337
+  FPT 2026-09-30 de 0.3871
+  FPT 2026-09-30 eps 5455.5086
+  FPT 2026-09-30 ev_ebitda 5.138
+  FPT 2026-09-30 fcf 2059337859460.0
+  FPT 2026-09-30 gross_margin 0.3292
+  FPT 2026-09-30 net_debt -12230553238395.0
+  FPT 2026-09-30 net_income_yoy 0.1184
+  FPT 2026-09-30 pb 2.1068
+  FPT 2026-09-30 pe 8.7801
+  FPT 2026-09-30 revenue_yoy -0.2005
+  FPT 2026-09-30 roa 0.1302
+  FPT 2026-09-30 roe 0.2616
+  FPT 2026-09-30 roic 0.3418
+  FPT 2026-09-30 total_assets_yoy -0.0895
+  HPG 2026-09-30 bvps 17623.5986
+  HPG 2026-09-30 de 0.7106
+  HPG 2026-09-30 eps 3250.8067
+  HPG 2026-09-30 ev_ebitda 4.655
+  HPG 2026-09-30 fcf 13007901418760.0
+  HPG 2026-09-30 gross_margin 0.1717
+  HPG 2026-09-30 net_debt 59610029374708.0
+  HPG 2026-09-30 net_income_yoy 1.0604
+  HPG 2026-09-30 pb 1.1377
+  HPG 2026-09-30 pe 6.1677
+  HPG 2026-09-30 revenue_yoy 0.7088
+  HPG 2026-09-30 roa 0.1036
+  HPG 2026-09-30 roe 0.2002
+  HPG 2026-09-30 roic 0.144
+  HPG 2026-09-30 total_assets_yoy 0.1514
+  MBB 2026-09-30 bvps 15594.4645
+  MBB 2026-09-30 cir 0.2768
+  MBB 2026-09-30 credit_yoy 0.386
+  MBB 2026-09-30 deposit_yoy 0.2614
+  MBB 2026-09-30 eps 3232.4412
+  MBB 2026-09-30 fcf 57757619000000.0
+  MBB 2026-09-30 ldr 1.3024
+  MBB 2026-09-30 net_income_yoy 0.4431
+  MBB 2026-09-30 nim 0.0415
+  MBB 2026-09-30 pb 1.1671
+  MBB 2026-09-30 pe 5.6304
+  MBB 2026-09-30 roa 0.0206
+  MBB 2026-09-30 roe 0.2288
+  MBB 2026-09-30 total_assets_yoy 0.3833
+  TCB 2026-09-30 bvps 17600.9703
+  TCB 2026-09-30 cir 0.3101
+  TCB 2026-09-30 credit_yoy 0.1327
+  TCB 2026-09-30 deposit_yoy 0.1114
+  TCB 2026-09-30 eps 2694.3904
+  TCB 2026-09-30 fcf 29596185000000.0
+  TCB 2026-09-30 ldr 1.3131
+  TCB 2026-09-30 net_income_yoy 0.2373
+  TCB 2026-09-30 nim 0.0367
+  TCB 2026-09-30 pb 1.1931
+  TCB 2026-09-30 pe 7.794
+  TCB 2026-09-30 roa 0.0234
+  TCB 2026-09-30 roe 0.1631
+  TCB 2026-09-30 total_assets_yoy 0.167
+  VCB 2026-09-30 bvps 30358.8521
+  VCB 2026-09-30 cir 0.3348
+  VCB 2026-09-30 credit_yoy 0.1142
+  VCB 2026-09-30 deposit_yoy 0.1053
+  VCB 2026-09-30 eps 4990.0148
+  VCB 2026-09-30 fcf 89359316000000.0
+  VCB 2026-09-30 ldr 1.0193
+  VCB 2026-09-30 net_income_yoy 0.0014
+  VCB 2026-09-30 nim 0.0293
+  VCB 2026-09-30 pb 1.5893
+  VCB 2026-09-30 pe 9.6693
+  VCB 2026-09-30 roa 0.0165
+  VCB 2026-09-30 roe 0.1751
+  VCB 2026-09-30 total_assets_yoy 0.1279
+
 Vĩ mô (bản mới nhất mỗi chuỗi): chuỗi | kỳ | giá trị | ngày công bố
   GL_BRENT 2026-12-08 101.36 2026-12-11
   GL_COMMOD_IDX 2026-10-31 224.9099476289 2026-12-11
@@ -92,24 +230,26 @@ Vĩ mô (bản mới nhất mỗi chuỗi): chuỗi | kỳ | giá trị | ngày 
   VN_USDVND_MKT 2026-12-09 26091.9 2026-12-10
 
 Các bước chạy:
+  D.ratios_computed ok 6888 
   D.vnd_fin_raw(53 mã) ok 115013 
+  D.fin_items_vndirect ok 8391 
   D.vnd_fin_probe ok 485 
   D.ratios_latest ok 21033 
   C.currency_api ok 16 
   C.vn_manual ok 14 
   C.fred.CPIAUCSL ok 13 
-  C.fred.DCOILBRENTEU ok 276 
   C.fred.PCOPPUSDM ok 12 
   C.fred.PALLFNFINDEXM ok 12 
+  C.fred.DTWEXBGS ok 269 
+  C.fred.DCOILWTICO ok 272 
+  C.fred.DCOILBRENTEU ok 276 
+  C.fred.DFF ok 399 
+  C.fred.DFEDTARU ok 399 
   C.fred.DGS1 ok 272 
   C.fred.DGS2 ok 272 
   C.fred.DGS5 ok 272 
   C.fred.DGS10 ok 272 
-  C.fred.DTWEXBGS ok 269 
-  C.fred.DCOILWTICO ok 272 
   B.foreign ok 50076 
-  C.fred.DFF ok 399 
-  C.fred.DFEDTARU ok 399 
   A.prices ok 50076 
   A.indices ok 165 
   A.securities ok 1516 
