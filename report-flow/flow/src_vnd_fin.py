@@ -28,10 +28,41 @@ def statements(codes, since="2022-01-01", report_type="QUARTER"):
         page += 1
 
 
+NOTES = "TT199/2014/TT-BTC,TT334/2016/TT-BTC,TT49/2014/TT-NHNN,TT200/2014/TT-BTC"
+_MODEL_Q = None   # cách truy vấn financial_models chạy được
+
+
+def _model_queries(mt, code):
+    return [f"codeList:{code}~modelType:{mt}~note:{NOTES}~languageCode:vi",
+            f"codeList:{code}~modelType:{mt}~languageCode:vi",
+            f"modelType:{mt}~note:{NOTES}~languageCode:vi",
+            f"modelType:{mt}~languageCode:vi",
+            f"modelType:{mt}"]
+
+
 def models(model_type, code):
-    d = _get("financial_models", {"q": f"codeList:{code}~modelType:{model_type}~languageCode:vi",
-                                  "size": 2000, "sort": "displayOrder:asc"})
-    return d.get("data", [])
+    global _MODEL_Q
+    mt = int(float(model_type))
+    qs = _model_queries(mt, code)
+    if _MODEL_Q is not None:
+        qs = [qs[_MODEL_Q]] + qs
+    for i, q in enumerate(qs):
+        try:
+            d = _get("financial_models", {"q": q, "size": 3000, "sort": "displayOrder:asc"})
+        except Exception:  # noqa: BLE001
+            continue
+        if d.get("data"):
+            if _MODEL_Q is None:
+                _MODEL_Q = i
+            return d["data"]
+    return []
+
+
+def _ikey(v):
+    try:
+        return str(int(float(v)))
+    except (TypeError, ValueError):
+        return str(v)
 
 
 def period_of(fiscal_date, report_type):
@@ -49,17 +80,17 @@ def load(codes, since="2022-01-01", batch=10, pause=0.3, log=print):
             log(f"  [bỏ qua] {part[0]}…: {e}")
             continue
         for r in data:
-            mt = r.get("modelType")
-            key = (mt, r["code"])
+            mt = int(float(r["modelType"])) if r.get("modelType") is not None else None
             if mt is not None and mt not in names:
                 try:
-                    names[mt] = {m.get("itemCode"): (m.get("itemName"), m.get("displayLevel")) for m in models(mt, r["code"])}
+                    names[mt] = {_ikey(m.get("itemCode")): (m.get("itemName") or m.get("itemNameVi") or m.get("name"),
+                                                             m.get("displayLevel")) for m in models(mt, r["code"])}
                 except Exception as e:  # noqa: BLE001
                     names[mt] = {}
                     log(f"  không lấy được tên chỉ tiêu mô hình {mt}: {e}")
-            nm, lvl = names.get(mt, {}).get(r.get("itemCode"), (None, None))
+            nm, lvl = names.get(mt, {}).get(_ikey(r.get("itemCode")), (None, None))
             rows.append({"ticker": r["code"], "statement": str(mt), "period": period_of(r["fiscalDate"], r.get("reportType", "QUARTER")),
-                         "item_key": str(r.get("itemCode")), "item_name": nm, "level": lvl, "value": r.get("numericValue")})
+                         "item_key": _ikey(r.get("itemCode")), "item_name": nm, "level": lvl, "value": r.get("numericValue")})
         log(f"  BCTC VNDirect: {min(i + batch, len(codes))}/{len(codes)} mã, {len(rows):,} dòng")
         time.sleep(pause)
     return rows
@@ -79,6 +110,7 @@ def probe(out_path, codes=("VCB", "FPT")):
                 lines.append(json.dumps(r, ensure_ascii=False))
             for mt in mts:
                 ms = models(mt, code)
+                lines.append(f"   (cách truy vấn tên chỉ tiêu: {_MODEL_Q})")
                 lines.append(f"-- mô hình {mt}: {len(ms)} chỉ tiêu; khoá {sorted(ms[0].keys()) if ms else '-'}")
                 for m in ms[:6]:
                     lines.append("   " + json.dumps(m, ensure_ascii=False))
