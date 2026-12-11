@@ -4,8 +4,8 @@ Hiện có:
   - Chỉ số nguồn tính sẵn (P/E, P/B, ROE/ROA TTM, EPS, vốn hoá…): src_vndirect.ratios_latest (đã kiểm chứng).
   - Nạp BCTC từ file CSV chuẩn hoá (inputs/fin_items.csv hoặc file xuất từ nguồn khác),
     rồi tự tính chỉ số theo công thức cố định bên dưới.
-Chưa có: nguồn BCTC đầy đủ tự động. Ứng viên: vnstock thế hệ 5 (nguồn KBS, cài từ chỉ mục gói vnstocks.com,
-khách 20 lượt/phút) — cần người dùng đồng ý trước khi cài.
+  - BCTC quý từ VNDirect finfo (src_vnd_fin.py), chuẩn hoá ở fin_map.py.
+  - vnstock 6 (nguồn FHSC) chỉ chạy khi có khoá FHSC_API_KEY.
 
 Mã chỉ tiêu chuẩn hoá (cột item):
   Chung : total_assets, total_equity, total_debt (vay ngắn+dài hạn), cash (tiền + tương đương + đầu tư NH),
@@ -70,7 +70,7 @@ def compute(cur, prev=None, prev_year=None, annualize=1, price=None, is_bank=Fal
         invested = None if g("total_equity") is None else g("total_equity") + (nd or 0)
         r["roic"] = _div(flow("ebit") * (1 - 0.2), invested)  # thuế suất giả định 20%
     r["gross_margin"] = _div(g("gross_profit"), g("revenue"))
-    if g("cfo") is not None:
+    if g("cfo") is not None and not is_bank:   # FCF không có nghĩa với ngân hàng
         r["fcf"] = g("cfo") + (g("capex") or 0)
     r["eps"] = _div(flow("net_income"), g("shares_out"))
     r["bvps"] = _div(g("total_equity"), g("shares_out"))
