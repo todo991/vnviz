@@ -1,0 +1,46 @@
+# Luồng thu thập dữ liệu cho report chứng khoán (bản thử).
+# Chạy khi đẩy code lên nhánh report-flow, hoặc chạy tay ở tab Actions.
+# Không xuất bản gì: kết quả (CSDL SQLite, report HTML) chỉ lưu thành artifact riêng tư của repo, giữ 14 ngày.
+name: Report flow (thử)
+
+on:
+  push:
+    branches: [report-flow]
+    paths: ["report-flow/**", ".github/workflows/report-flow.yml"]
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Số ngày lịch sử dữ liệu thị trường"
+        default: "45"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: report-flow
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kiểm thử không cần mạng
+        run: python -m unittest discover -s report-flow/tests -v
+      - name: Thu thập dữ liệu
+        run: python report-flow/flow/run.py all --days "${{ github.event.inputs.days || '45' }}" --db report-flow/data/market.db
+      - name: Dựng report
+        run: python report-flow/flow/report.py --db report-flow/data/market.db --out report-flow/report
+      - name: Lưu kết quả (artifact riêng tư)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-flow-output
+          path: |
+            report-flow/data/market.db
+            report-flow/report/
+          retention-days: 14

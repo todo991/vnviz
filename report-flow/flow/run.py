@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Chạy luồng thu thập: python3 flow/run.py [all|market|macro|fin] [--days 60] [--db data/market.db]
+
+Mỗi bước chạy độc lập: nguồn nào lỗi thì ghi vào etl_run và đi tiếp, không làm hỏng cả lượt.
+"""
+import argparse
+import datetime as dt
+import os
+import sys
+import traceback
+import uuid
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import db  # noqa: E402
+import src_fin  # noqa: E402
+import src_macro  # noqa: E402
+import src_vndirect as vnd  # noqa: E402
+
+
+def step(con, run_id, job, fn):
+    started = db.now()
+    try:
+        n = fn()
+        db.log_run(con, run_id, job, started, n, "ok")
+        print(f"[ok]   {job}: {n:,} dòng", flush=True)
+        return n
+    except Exception as e:  # noqa: BLE001
+        db.log_run(con, run_id, job, started, 0, "error", f"{type(e).__name__}: {e}")
+        print(f"[lỗi] {job}: {e}", flush=True)
+        traceback.print_exc(limit=2)
+        return 0
+
+
+def run_market(con, run_id, days):
+    end = dt.date.today()
+    start = end - dt.timedelta(days=days)
+    S = vnd.SOURCE
+    step(con, run_id, "A.securities", lambda: db.upsert(con, "dim_security", vnd.securities(), S))
+
+    def chunks():  # tải theo tháng để mỗi truy vấn gọn
+        a = start
+        while a <= end:
+            b = min(end, (a.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1))
+            yield a, b
+            a = b + dt.timedelta(days=1)
+
+    step(con, run_id, "A.prices", lambda: sum(db.upsert(con, "fact_price_daily", vnd.prices(a, b), S) for a, b in chunks()))
+    step(con, run_id, "A.indices", lambda: db.upsert(con, "fact_index_daily", vnd.indices(start), S))
+    step(con, run_id, "B.foreign", lambda: sum(db.upsert(con, "fact_foreign_daily", vnd.foreign(a, b), S) for a, b in chunks()))
+
+
+def run_fin(con, run_id):
+    codes = [r[0] for r in con.execute("SELECT ticker FROM dim_security WHERE listed=1 ORDER BY ticker")]
+    if codes:
+        step(con, run_id, "D.ratios_latest", lambda: db.upsert(con, "fact_fin_ratio", vnd.ratios_latest(codes), vnd.SOURCE))
+    items = src_fin.load_csv()
+    if items:
+        step(con, run_id, "D.fin_items_manual", lambda: db.upsert(con, "fact_fin_item", items))
+    all_items = [dict(r) for r in con.execute("SELECT * FROM fact_fin_item")]
+    if all_items:
+        banks = {r[0] for r in con.execute("SELECT ticker FROM dim_security WHERE is_bank=1")}
+        last = {r[0]: r[1] * 1000 for r in con.execute(
+            "SELECT ticker, close FROM fact_price_daily p WHERE trade_date=(SELECT MAX(trade_date) FROM fact_price_daily)")}
+        step(con, run_id, "D.ratios_computed",
+             lambda: db.upsert(con, "fact_fin_ratio", src_fin.ratios_from_items(all_items, last, banks), "computed"))
+
+
+def run_macro(con, run_id, days):
+    db.upsert(con, "dim_macro_series", src_macro.catalog())
+    start = (dt.date.today() - dt.timedelta(days=max(days, 400))).isoformat()
+    for s in src_macro.catalog():
+        if s["source"] == "FRED":
+            step(con, run_id, f"C.fred.{s['source_code']}",
+                 lambda s=s: db.upsert(con, "fact_macro_obs",
+                                       src_macro.fred(s["series_id"], s["source_code"], s["frequency"], start), "FRED"))
+    step(con, run_id, "C.currency_api", lambda: db.upsert(con, "fact_macro_obs", src_macro.currency_api(10), "currency-api"))
+    step(con, run_id, "C.vn_manual", lambda: db.upsert(con, "fact_macro_obs", src_macro.manual()))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("job", nargs="?", default="all", choices=["all", "market", "macro", "fin"])
+    ap.add_argument("--days", type=int, default=60, help="số ngày lịch sử cho dữ liệu thị trường")
+    ap.add_argument("--db", default=None)
+    a = ap.parse_args()
+    con = db.connect(a.db)
+    run_id = dt.datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:4]
+    if a.job in ("all", "market"):
+        run_market(con, run_id, a.days)
+    if a.job in ("all", "macro"):
+        run_macro(con, run_id, a.days)
+    if a.job in ("all", "fin"):
+        run_fin(con, run_id)
+    bad = con.execute("SELECT COUNT(*) FROM etl_run WHERE run_id=? AND status='error'", (run_id,)).fetchone()[0]
+    print(f"Xong lượt {run_id}. Số bước lỗi: {bad}")
+
+
+if __name__ == "__main__":
+    main()
