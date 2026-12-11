@@ -1,0 +1,21 @@
+# Số vĩ mô Việt Nam nhập tay. Mỗi kỳ một dòng; nếu cơ quan sửa số, thêm dòng mới với release_date mới.
+# period_label: YYYY-MM-DD (ngày), YYYY-MM (tháng), YYYYQn (quý). value: số thuần, % viết 3.14 (không có dấu %).
+series_id,period_label,value,release_date,source_note
+VN_USDVND_CENTRAL,2026-12-04,25700,2026-12-07,NHNN qua Tạp chí Thị trường Tài chính Tiền tệ 7/12/2026
+VN_IB_ON,2026-12-04,4.50,2026-12-07,VIRA qua TC Thị trường Tài chính Tiền tệ 7/12/2026
+VN_IB_1W,2026-12-04,4.90,2026-12-07,VIRA qua TC Thị trường Tài chính Tiền tệ 7/12/2026
+VN_IB_1M,2026-12-04,7.00,2026-12-07,VIRA qua TC Thị trường Tài chính Tiền tệ 7/12/2026
+VN_GB_1Y,2026-12-04,3.54,2026-12-07,VIRA qua TC Thị trường Tài chính Tiền tệ 7/12/2026
+VN_GB_2Y,2026-12-04,3.64,2026-12-07,VIRA qua TC Thị trường Tài chính Tiền tệ 7/12/2026
+VN_GB_5Y,2026-12-04,4.22,2026-12-07,VIRA qua TC Thị trường Tài chính Tiền tệ 7/12/2026
+VN_GB_10Y,2026-12-04,4.40,2026-12-07,VIRA qua TC Thị trường Tài chính Tiền tệ 7/12/2026
+VN_CPI_MOM,2026-11,-1.41,2026-12-03,Cục Thống kê qua TC Thị trường Tài chính Tiền tệ 3/12/2026
+VN_CPI_YOY,2026-11,3.14,2026-12-03,Cục Thống kê qua TC Thị trường Tài chính Tiền tệ 3/12/2026
+VN_CPI_YTD_AVG,2026-11,4.44,2026-12-03,Cục Thống kê qua TC Thị trường Tài chính Tiền tệ 3/12/2026
+VN_CORE_CPI_YOY,2026-11,3.68,2026-12-03,Cục Thống kê qua TC Thị trường Tài chính Tiền tệ 3/12/2026
+VN_PMI_MFG,2026-10,52.3,2026-12-01,S&P Global (giá trị tháng trước nêu trong bài 1/12/2026)
+VN_PMI_MFG,2026-11,52.1,2026-12-01,S&P Global qua TC Thị trường Tài chính Tiền tệ 1/12/2026
+VN_CREDIT_YTD,,,,(chưa nhập) NHNN
+VN_M2_YTD,,,,(chưa nhập) NHNN
+VN_GDP_YOY,,,,(chưa nhập) Cục Thống kê
+VN_IIP_YOY,,,,(chưa nhập) Cục Thống kê

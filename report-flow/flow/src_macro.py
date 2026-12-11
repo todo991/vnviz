@@ -4,7 +4,7 @@
 - Vàng và tỷ giá USD/VND tham khảo quốc tế: gói npm @fawazahmed0/currency-api qua CDN jsDelivr
   (số đóng cửa ngày hôm trước; không phải tỷ giá NHNN).
 - Việt Nam (tỷ giá trung tâm, liên ngân hàng, TPCP, CPI, PMI, tín dụng, M2, GDP, IIP): chưa có API miễn phí ổn định,
-  nạp từ file data/manual/vn_macro.csv; mỗi dòng ghi rõ kỳ dữ liệu, ngày công bố và nguồn.
+  nạp từ file inputs/vn_macro.csv; mỗi dòng ghi rõ kỳ dữ liệu, ngày công bố và nguồn.
 
 Quy ước: period_date là ngày cuối kỳ (tháng -> ngày cuối tháng), release_date là ngày công bố/ngày lấy số.
 Số tháng chỉ có một dòng mỗi kỳ, không bị trải ra thành dữ liệu ngày.
@@ -19,7 +19,7 @@ import os
 from net import get_text
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MANUAL = os.path.join(HERE, "..", "data", "manual", "vn_macro.csv")
+MANUAL = os.path.join(HERE, "..", "inputs", "vn_macro.csv")
 
 # series_id, tên, nước, đơn vị, tần suất, loại giá trị, nguồn, mã ở nguồn
 SERIES = [

@@ -2,7 +2,7 @@
 
 Hiện có:
   - Chỉ số nguồn tính sẵn (P/E, P/B, ROE/ROA TTM, EPS, vốn hoá…): src_vndirect.ratios_latest (đã kiểm chứng).
-  - Nạp BCTC từ file CSV chuẩn hoá (data/manual/fin_items.csv hoặc file xuất từ nguồn khác),
+  - Nạp BCTC từ file CSV chuẩn hoá (inputs/fin_items.csv hoặc file xuất từ nguồn khác),
     rồi tự tính chỉ số theo công thức cố định bên dưới.
 Chưa có: nguồn BCTC đầy đủ tự động. Ứng viên: vnstock thế hệ 5 (nguồn KBS, cài từ chỉ mục gói vnstocks.com,
 khách 20 lượt/phút) — cần người dùng đồng ý trước khi cài.
@@ -19,7 +19,7 @@ import csv
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FIN_CSV = os.path.join(HERE, "..", "data", "manual", "fin_items.csv")
+FIN_CSV = os.path.join(HERE, "..", "inputs", "fin_items.csv")
 
 
 def load_csv(path=FIN_CSV):

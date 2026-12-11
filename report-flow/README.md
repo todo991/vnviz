@@ -9,5 +9,5 @@ python3 report-flow/flow/report.py              # tạo report-flow/report/repor
 python3 -m unittest discover -s report-flow/tests
 ```
 
-Số vĩ mô Việt Nam nhập ở `data/manual/vn_macro.csv` (mỗi dòng ghi kỳ, ngày công bố, nguồn).
+Số vĩ mô Việt Nam nhập ở `inputs/vn_macro.csv` (mỗi dòng ghi kỳ, ngày công bố, nguồn).
 Workflow `.github/workflows/report-flow.yml` chạy khi đẩy lên nhánh này hoặc chạy tay; kết quả là artifact riêng tư, không xuất bản.
