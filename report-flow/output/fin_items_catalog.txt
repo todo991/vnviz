@@ -1,967 +1,967 @@
 source	statement	item_key	item_name	level	so_ma	ky_moi_nhat
-VNDirect finfo	1.0	14100.0			22	2026-Q3
-VNDirect finfo	1.0	11120.0			22	2026-Q3
-VNDirect finfo	1.0	11100.0			22	2026-Q3
-VNDirect finfo	1.0	11000.0			22	2026-Q3
-VNDirect finfo	1.0	12420.0			22	2026-Q3
-VNDirect finfo	1.0	12500.0			22	2026-Q3
-VNDirect finfo	1.0	12520.0			22	2026-Q3
-VNDirect finfo	1.0	12600.0			22	2026-Q3
-VNDirect finfo	1.0	13140.0			22	2026-Q3
-VNDirect finfo	1.0	11520.0			22	2026-Q3
-VNDirect finfo	1.0	11540.0			22	2026-Q3
-VNDirect finfo	1.0	11310.0			22	2026-Q3
-VNDirect finfo	1.0	11300.0			22	2026-Q3
-VNDirect finfo	1.0	13312.0			22	2026-Q3
-VNDirect finfo	1.0	13311.0			22	2026-Q3
-VNDirect finfo	1.0	11330.0			22	2026-Q3
-VNDirect finfo	1.0	11400.0			22	2026-Q3
-VNDirect finfo	1.0	11410.0			22	2026-Q3
-VNDirect finfo	1.0	13320.0			22	2026-Q3
-VNDirect finfo	1.0	412541.0			22	2026-Q3
-VNDirect finfo	1.0	12700.0			22	2026-Q3
-VNDirect finfo	1.0	13110.0			22	2026-Q3
-VNDirect finfo	1.0	13130.0			22	2026-Q3
-VNDirect finfo	1.0	12190.0			22	2026-Q3
-VNDirect finfo	1.0	12210.0			22	2026-Q3
-VNDirect finfo	1.0	12240.0			22	2026-Q3
-VNDirect finfo	1.0	12300.0			22	2026-Q3
-VNDirect finfo	1.0	12440.0			22	2026-Q3
-VNDirect finfo	1.0	12111.0			22	2026-Q3
-VNDirect finfo	1.0	11570.0			22	2026-Q3
-VNDirect finfo	1.0	14190.0			22	2026-Q3
-VNDirect finfo	1.0	700036.0			22	2026-Q3
-VNDirect finfo	1.0	15000.0			22	2026-Q3
-VNDirect finfo	1.0	13210.0			22	2026-Q3
-VNDirect finfo	1.0	14148.0			22	2026-Q3
-VNDirect finfo	1.0	11448.0			22	2026-Q3
-VNDirect finfo	1.0	13346.0			22	2026-Q3
-VNDirect finfo	1.0	11345.0			22	2026-Q3
-VNDirect finfo	1.0	12680.0			22	2026-Q3
-VNDirect finfo	1.0	14230.0			22	2026-Q3
-VNDirect finfo	1.0	613520.0			22	2026-Q3
-VNDirect finfo	1.0	14130.0			22	2026-Q3
-VNDirect finfo	1.0	14150.0			22	2026-Q3
-VNDirect finfo	1.0	14300.0			22	2026-Q3
-VNDirect finfo	1.0	12690.0			22	2026-Q3
-VNDirect finfo	1.0	14400.0			22	2026-Q3
-VNDirect finfo	1.0	11441.0			22	2026-Q3
-VNDirect finfo	1.0	12630.0			22	2026-Q3
-VNDirect finfo	1.0	11446.0			22	2026-Q3
-VNDirect finfo	1.0	11444.0			22	2026-Q3
-VNDirect finfo	1.0	13170.0			22	2026-Q3
-VNDirect finfo	1.0	13330.0			22	2026-Q3
-VNDirect finfo	1.0	11456.0			22	2026-Q3
-VNDirect finfo	1.0	11454.0			22	2026-Q3
-VNDirect finfo	1.0	11452.0			22	2026-Q3
-VNDirect finfo	1.0	12400.0			22	2026-Q3
-VNDirect finfo	1.0	12580.0			22	2026-Q3
-VNDirect finfo	1.0	11449.0			22	2026-Q3
-VNDirect finfo	1.0	12250.0			22	2026-Q3
-VNDirect finfo	1.0	14110.0			22	2026-Q3
-VNDirect finfo	1.0	14120.0			22	2026-Q3
-VNDirect finfo	1.0	14170.0			22	2026-Q3
-VNDirect finfo	1.0	412320.0			22	2026-Q3
-VNDirect finfo	1.0	13300.0			22	2026-Q3
-VNDirect finfo	1.0	13310.0			22	2026-Q3
-VNDirect finfo	1.0	11457.0			22	2026-Q3
-VNDirect finfo	1.0	14145.0			22	2026-Q3
-VNDirect finfo	1.0	11210.0			22	2026-Q3
-VNDirect finfo	1.0	12510.0			22	2026-Q3
-VNDirect finfo	1.0	12610.0			22	2026-Q3
-VNDirect finfo	1.0	12620.0			22	2026-Q3
-VNDirect finfo	1.0	13120.0			22	2026-Q3
-VNDirect finfo	1.0	14330.0			22	2026-Q3
-VNDirect finfo	1.0	14240.0			22	2026-Q3
-VNDirect finfo	1.0	12130.0			22	2026-Q3
-VNDirect finfo	1.0	12220.0			22	2026-Q3
-VNDirect finfo	1.0	12120.0			22	2026-Q3
-VNDirect finfo	1.0	12230.0			22	2026-Q3
-VNDirect finfo	1.0	12460.0			22	2026-Q3
-VNDirect finfo	1.0	12260.0			22	2026-Q3
-VNDirect finfo	1.0	12290.0			22	2026-Q3
-VNDirect finfo	1.0	14201.0			22	2026-Q3
-VNDirect finfo	1.0	11320.0			22	2026-Q3
-VNDirect finfo	1.0	13150.0			22	2026-Q3
-VNDirect finfo	1.0	13100.0			22	2026-Q3
-VNDirect finfo	1.0	11451.0			22	2026-Q3
-VNDirect finfo	1.0	11450.0			22	2026-Q3
-VNDirect finfo	1.0	14210.0			22	2026-Q3
-VNDirect finfo	1.0	13220.0			22	2026-Q3
-VNDirect finfo	1.0	13199.0			22	2026-Q3
-VNDirect finfo	1.0	11440.0			22	2026-Q3
-VNDirect finfo	1.0	12595.0			22	2026-Q3
-VNDirect finfo	1.0	14200.0			22	2026-Q3
-VNDirect finfo	1.0	11510.0			22	2026-Q3
-VNDirect finfo	1.0	11447.0			22	2026-Q3
-VNDirect finfo	1.0	13343.0			22	2026-Q3
-VNDirect finfo	1.0	13313.0			22	2026-Q3
-VNDirect finfo	1.0	11445.0			22	2026-Q3
-VNDirect finfo	1.0	11443.0			22	2026-Q3
-VNDirect finfo	1.0	11442.0			22	2026-Q3
-VNDirect finfo	1.0	11340.0			22	2026-Q3
-VNDirect finfo	1.0	11350.0			22	2026-Q3
-VNDirect finfo	1.0	11390.0			22	2026-Q3
-VNDirect finfo	1.0	11490.0			22	2026-Q3
-VNDirect finfo	1.0	11500.0			22	2026-Q3
-VNDirect finfo	1.0	14220.0			22	2026-Q3
-VNDirect finfo	1.0	11580.0			22	2026-Q3
-VNDirect finfo	1.0	12000.0			22	2026-Q3
-VNDirect finfo	1.0	12100.0			22	2026-Q3
-VNDirect finfo	1.0	12280.0			22	2026-Q3
-VNDirect finfo	1.0	611530.0			22	2026-Q3
-VNDirect finfo	1.0	13350.0			22	2026-Q3
-VNDirect finfo	1.0	11290.0			22	2026-Q3
-VNDirect finfo	1.0	11200.0			22	2026-Q3
-VNDirect finfo	1.0	11110.0			22	2026-Q3
-VNDirect finfo	1.0	13000.0			22	2026-Q3
-VNDirect finfo	1.0	14149.0			22	2026-Q3
-VNDirect finfo	1.0	14180.0			22	2026-Q3
-VNDirect finfo	1.0	14320.0			22	2026-Q3
-VNDirect finfo	1.0	12410.0			22	2026-Q3
-VNDirect finfo	1.0	12590.0			22	2026-Q3
-VNDirect finfo	1.0	12110.0			22	2026-Q3
-VNDirect finfo	1.0	12180.0			22	2026-Q3
-VNDirect finfo	1.0	13197.0			22	2026-Q3
-VNDirect finfo	1.0	11453.0			22	2026-Q3
-VNDirect finfo	1.0	14140.0			22	2026-Q3
-VNDirect finfo	1.0	14160.0			22	2026-Q3
-VNDirect finfo	1.0	12450.0			22	2026-Q3
-VNDirect finfo	1.0	13160.0			22	2026-Q3
-VNDirect finfo	1.0	13180.0			22	2026-Q3
-VNDirect finfo	1.0	13190.0			22	2026-Q3
-VNDirect finfo	1.0	13200.0			22	2026-Q3
-VNDirect finfo	1.0	14310.0			22	2026-Q3
-VNDirect finfo	1.0	14000.0			22	2026-Q3
-VNDirect finfo	1.0	12200.0			22	2026-Q3
-VNDirect finfo	1.0	13340.0			22	2026-Q3
-VNDirect finfo	1.0	13360.0			22	2026-Q3
-VNDirect finfo	1.0	13370.0			22	2026-Q3
-VNDirect finfo	1.0	11455.0			22	2026-Q3
-VNDirect finfo	1.0	14193.0			22	2026-Q3
-VNDirect finfo	1.0	12270.0			22	2026-Q3
-VNDirect finfo	1.0	12140.0			22	2026-Q3
-VNDirect finfo	101.0	412300.0			28	2026-Q3
-VNDirect finfo	101.0	413400.0			28	2026-Q3
-VNDirect finfo	101.0	12400.0			28	2026-Q3
-VNDirect finfo	101.0	412450.0			28	2026-Q3
-VNDirect finfo	101.0	12700.0			28	2026-Q3
-VNDirect finfo	101.0	600150.0			28	2026-Q3
-VNDirect finfo	101.0	14220.0			28	2026-Q3
-VNDirect finfo	101.0	12200.0			28	2026-Q3
-VNDirect finfo	101.0	12210.0			28	2026-Q3
-VNDirect finfo	101.0	12220.0			28	2026-Q3
-VNDirect finfo	101.0	12260.0			28	2026-Q3
-VNDirect finfo	101.0	12270.0			28	2026-Q3
-VNDirect finfo	101.0	12290.0			28	2026-Q3
-VNDirect finfo	101.0	14160.0			28	2026-Q3
-VNDirect finfo	101.0	612200.0			28	2026-Q3
-VNDirect finfo	101.0	600014.0			28	2026-Q3
-VNDirect finfo	101.0	600130.0			28	2026-Q3
-VNDirect finfo	101.0	600125.0			28	2026-Q3
-VNDirect finfo	101.0	600126.0			28	2026-Q3
-VNDirect finfo	101.0	600127.0			28	2026-Q3
-VNDirect finfo	101.0	700487.0			28	2026-Q3
-VNDirect finfo	101.0	412000.0			28	2026-Q3
-VNDirect finfo	101.0	14191.0			28	2026-Q3
-VNDirect finfo	101.0	413100.0			28	2026-Q3
-VNDirect finfo	101.0	413600.0			28	2026-Q3
-VNDirect finfo	101.0	413210.0			28	2026-Q3
-VNDirect finfo	101.0	700493.0			28	2026-Q3
-VNDirect finfo	101.0	600015.0			28	2026-Q3
-VNDirect finfo	101.0	12250.0			28	2026-Q3
-VNDirect finfo	101.0	412430.0			28	2026-Q3
-VNDirect finfo	101.0	600128.0			28	2026-Q3
-VNDirect finfo	101.0	600018.0			28	2026-Q3
-VNDirect finfo	101.0	600129.0			28	2026-Q3
-VNDirect finfo	101.0	600131.0			28	2026-Q3
-VNDirect finfo	101.0	600132.0			28	2026-Q3
-VNDirect finfo	101.0	600133.0			28	2026-Q3
-VNDirect finfo	101.0	700488.0			28	2026-Q3
-VNDirect finfo	101.0	14210.0			28	2026-Q3
-VNDirect finfo	101.0	412440.0			28	2026-Q3
-VNDirect finfo	101.0	600013.0			28	2026-Q3
-VNDirect finfo	101.0	600144.0			28	2026-Q3
-VNDirect finfo	101.0	14240.0			28	2026-Q3
-VNDirect finfo	101.0	412553.0			28	2026-Q3
-VNDirect finfo	101.0	600012.0			28	2026-Q3
-VNDirect finfo	101.0	12280.0			28	2026-Q3
-VNDirect finfo	101.0	14110.0			28	2026-Q3
-VNDirect finfo	101.0	14120.0			28	2026-Q3
-VNDirect finfo	101.0	14130.0			28	2026-Q3
-VNDirect finfo	101.0	14140.0			28	2026-Q3
-VNDirect finfo	101.0	14150.0			28	2026-Q3
-VNDirect finfo	101.0	15000.0			28	2026-Q3
-VNDirect finfo	101.0	14400.0			28	2026-Q3
-VNDirect finfo	101.0	411600.0			28	2026-Q3
-VNDirect finfo	101.0	413700.0			28	2026-Q3
-VNDirect finfo	101.0	411100.0			28	2026-Q3
-VNDirect finfo	101.0	12420.0			28	2026-Q3
-VNDirect finfo	101.0	600147.0			28	2026-Q3
-VNDirect finfo	101.0	600148.0			28	2026-Q3
-VNDirect finfo	101.0	413730.0			28	2026-Q3
-VNDirect finfo	101.0	700494.0			28	2026-Q3
-VNDirect finfo	101.0	12230.0			28	2026-Q3
-VNDirect finfo	101.0	700492.0			28	2026-Q3
-VNDirect finfo	101.0	412510.0			28	2026-Q3
-VNDirect finfo	101.0	14200.0			28	2026-Q3
-VNDirect finfo	101.0	412330.0			28	2026-Q3
-VNDirect finfo	101.0	413300.0			28	2026-Q3
-VNDirect finfo	101.0	600145.0			28	2026-Q3
-VNDirect finfo	101.0	413740.0			28	2026-Q3
-VNDirect finfo	101.0	413754.0			28	2026-Q3
-VNDirect finfo	101.0	700489.0			28	2026-Q3
-VNDirect finfo	101.0	413720.0			28	2026-Q3
-VNDirect finfo	101.0	411400.0			28	2026-Q3
-VNDirect finfo	101.0	411500.0			28	2026-Q3
-VNDirect finfo	101.0	660000.0			28	2026-Q3
-VNDirect finfo	101.0	412310.0			28	2026-Q3
-VNDirect finfo	101.0	412320.0			28	2026-Q3
-VNDirect finfo	101.0	14100.0			28	2026-Q3
-VNDirect finfo	101.0	13000.0			28	2026-Q3
-VNDirect finfo	101.0	14230.0			28	2026-Q3
-VNDirect finfo	101.0	412520.0			28	2026-Q3
-VNDirect finfo	101.0	12240.0			28	2026-Q3
-VNDirect finfo	101.0	411510.0			28	2026-Q3
-VNDirect finfo	101.0	412200.0			28	2026-Q3
-VNDirect finfo	101.0	413500.0			28	2026-Q3
-VNDirect finfo	101.0	412420.0			28	2026-Q3
-VNDirect finfo	101.0	412500.0			28	2026-Q3
-VNDirect finfo	101.0	413200.0			28	2026-Q3
-VNDirect finfo	101.0	12410.0			28	2026-Q3
-VNDirect finfo	101.0	412400.0			28	2026-Q3
-VNDirect finfo	101.0	412410.0			28	2026-Q3
-VNDirect finfo	101.0	600146.0			28	2026-Q3
-VNDirect finfo	101.0	413220.0			28	2026-Q3
-VNDirect finfo	101.0	412530.0			28	2026-Q3
-VNDirect finfo	101.0	14000.0			28	2026-Q3
-VNDirect finfo	101.0	412100.0			28	2026-Q3
-VNDirect finfo	101.0	411200.0			28	2026-Q3
-VNDirect finfo	101.0	14145.0			28	2026-Q3
-VNDirect finfo	101.0	411520.0			28	2026-Q3
-VNDirect finfo	101.0	700490.0			28	2026-Q3
-VNDirect finfo	101.0	700491.0			28	2026-Q3
-VNDirect finfo	102.0	422100.0			28	2026-Q3
-VNDirect finfo	102.0	421602.0			28	2026-Q3
-VNDirect finfo	102.0	22070.0			28	2026-Q3
-VNDirect finfo	102.0	22200.0			28	2026-Q3
-VNDirect finfo	102.0	22051.0			28	2026-Q3
-VNDirect finfo	102.0	23800.0			28	2026-Q3
-VNDirect finfo	102.0	423400.0			28	2026-Q3
-VNDirect finfo	102.0	423300.0			28	2026-Q3
-VNDirect finfo	102.0	421100.0			28	2026-Q3
-VNDirect finfo	102.0	23001.0			28	2026-Q3
-VNDirect finfo	102.0	23500.0			28	2026-Q3
-VNDirect finfo	102.0	88888.0			28	2026-Q3
-VNDirect finfo	102.0	421601.0			28	2026-Q3
-VNDirect finfo	102.0	23003.0			28	2026-Q3
-VNDirect finfo	102.0	22052.0			28	2026-Q3
-VNDirect finfo	102.0	421701.0			28	2026-Q3
-VNDirect finfo	102.0	421700.0			28	2026-Q3
-VNDirect finfo	102.0	421200.0			28	2026-Q3
-VNDirect finfo	102.0	421900.0			28	2026-Q3
-VNDirect finfo	102.0	422900.0			28	2026-Q3
-VNDirect finfo	102.0	421600.0			28	2026-Q3
-VNDirect finfo	102.0	422200.0			28	2026-Q3
-VNDirect finfo	102.0	23000.0			28	2026-Q3
-VNDirect finfo	102.0	423200.0			28	2026-Q3
-VNDirect finfo	102.0	423500.0			28	2026-Q3
-VNDirect finfo	103.0	32204.0			28	2026-Q3
-VNDirect finfo	103.0	433100.0			28	2026-Q3
-VNDirect finfo	103.0	433200.0			28	2026-Q3
-VNDirect finfo	103.0	433300.0			28	2026-Q3
-VNDirect finfo	103.0	400003.0			28	2026-Q3
-VNDirect finfo	103.0	32201.0			28	2026-Q3
-VNDirect finfo	103.0	32202.0			28	2026-Q3
-VNDirect finfo	103.0	32203.0			28	2026-Q3
-VNDirect finfo	103.0	431350.0			28	2026-Q3
-VNDirect finfo	103.0	431340.0			28	2026-Q3
-VNDirect finfo	103.0	431375.0			28	2026-Q3
-VNDirect finfo	103.0	21900.0			28	2026-Q3
-VNDirect finfo	103.0	431360.0			28	2026-Q3
-VNDirect finfo	103.0	32200.0			28	2026-Q3
-VNDirect finfo	103.0	32500.0			28	2026-Q3
-VNDirect finfo	103.0	421300.0			28	2026-Q3
-VNDirect finfo	103.0	432110.0			28	2026-Q3
-VNDirect finfo	103.0	431280.0			28	2026-Q3
-VNDirect finfo	103.0	32000.0			28	2026-Q3
-VNDirect finfo	103.0	431420.0			28	2026-Q3
-VNDirect finfo	103.0	33100.0			28	2026-Q3
-VNDirect finfo	103.0	431130.0			28	2026-Q3
-VNDirect finfo	103.0	431510.0			28	2026-Q3
-VNDirect finfo	103.0	431520.0			28	2026-Q3
-VNDirect finfo	103.0	35000.0			28	2026-Q3
-VNDirect finfo	103.0	431460.0			28	2026-Q3
-VNDirect finfo	103.0	431430.0			28	2026-Q3
-VNDirect finfo	103.0	431150.0			28	2026-Q3
-VNDirect finfo	103.0	431160.0			28	2026-Q3
-VNDirect finfo	103.0	33600.0			28	2026-Q3
-VNDirect finfo	103.0	431180.0			28	2026-Q3
-VNDirect finfo	103.0	431440.0			28	2026-Q3
-VNDirect finfo	103.0	32700.0			28	2026-Q3
-VNDirect finfo	103.0	431490.0			28	2026-Q3
-VNDirect finfo	103.0	431480.0			28	2026-Q3
-VNDirect finfo	103.0	431470.0			28	2026-Q3
-VNDirect finfo	103.0	431500.0			28	2026-Q3
-VNDirect finfo	103.0	32600.0			28	2026-Q3
-VNDirect finfo	103.0	32100.0			28	2026-Q3
-VNDirect finfo	103.0	36100.0			28	2026-Q3
-VNDirect finfo	103.0	33000.0			28	2026-Q3
-VNDirect finfo	103.0	431320.0			28	2026-Q3
-VNDirect finfo	103.0	431400.0			28	2026-Q3
-VNDirect finfo	103.0	431300.0			28	2026-Q3
-VNDirect finfo	103.0	33200.0			28	2026-Q3
-VNDirect finfo	103.0	34000.0			28	2026-Q3
-VNDirect finfo	103.0	36000.0			28	2026-Q3
-VNDirect finfo	103.0	37000.0			28	2026-Q3
-VNDirect finfo	103.0	431240.0			28	2026-Q3
-VNDirect finfo	103.0	431450.0			28	2026-Q3
-VNDirect finfo	103.0	431310.0			28	2026-Q3
-VNDirect finfo	103.0	431275.0			28	2026-Q3
-VNDirect finfo	103.0	431370.0			28	2026-Q3
-VNDirect finfo	103.0	22230.0			1	2025-Q4
-VNDirect finfo	103.0	431090.0			1	2025-Q4
-VNDirect finfo	103.0	23810.0			1	2025-Q4
-VNDirect finfo	103.0	431040.0			1	2025-Q4
-VNDirect finfo	103.0	431030.0			1	2025-Q4
-VNDirect finfo	103.0	431050.0			1	2025-Q4
-VNDirect finfo	103.0	431080.0			1	2025-Q4
-VNDirect finfo	103.0	431060.0			1	2025-Q4
-VNDirect finfo	103.0	431070.0			1	2025-Q4
-VNDirect finfo	103.0	431100.0			1	2025-Q4
-VNDirect finfo	2.0	21000.0			22	2026-Q3
-VNDirect finfo	2.0	22200.0			22	2026-Q3
-VNDirect finfo	2.0	21001.0			22	2026-Q3
-VNDirect finfo	2.0	23500.0			22	2026-Q3
-VNDirect finfo	2.0	22070.0			22	2026-Q3
-VNDirect finfo	2.0	22110.0			22	2026-Q3
-VNDirect finfo	2.0	22510.0			22	2026-Q3
-VNDirect finfo	2.0	21500.0			22	2026-Q3
-VNDirect finfo	2.0	22100.0			22	2026-Q3
-VNDirect finfo	2.0	23003.0			22	2026-Q3
-VNDirect finfo	2.0	23200.0			22	2026-Q3
-VNDirect finfo	2.0	22900.0			22	2026-Q3
-VNDirect finfo	2.0	21900.0			22	2026-Q3
-VNDirect finfo	2.0	22052.0			22	2026-Q3
-VNDirect finfo	2.0	22051.0			22	2026-Q3
-VNDirect finfo	2.0	23800.0			22	2026-Q3
-VNDirect finfo	2.0	23100.0			22	2026-Q3
-VNDirect finfo	2.0	22500.0			22	2026-Q3
-VNDirect finfo	2.0	700087.0			22	2026-Q3
-VNDirect finfo	2.0	23001.0			22	2026-Q3
-VNDirect finfo	2.0	23000.0			22	2026-Q3
-VNDirect finfo	2.0	23300.0			22	2026-Q3
-VNDirect finfo	2.0	24000.0			22	2026-Q3
-VNDirect finfo	2.0	21090.0			22	2026-Q3
-VNDirect finfo	2.0	23900.0			22	2026-Q3
-VNDirect finfo	2.0	23110.0			22	2026-Q3
-VNDirect finfo	3.0	33710.0			22	2026-Q3
-VNDirect finfo	3.0	31150.0			22	2026-Q3
-VNDirect finfo	3.0	31102.0			22	2026-Q3
-VNDirect finfo	3.0	31190.0			22	2026-Q3
-VNDirect finfo	3.0	37000.0			22	2026-Q3
-VNDirect finfo	3.0	31111.0			22	2026-Q3
-VNDirect finfo	3.0	33300.0			22	2026-Q3
-VNDirect finfo	3.0	32400.0			22	2026-Q3
-VNDirect finfo	3.0	32500.0			22	2026-Q3
-VNDirect finfo	3.0	31200.0			22	2026-Q3
-VNDirect finfo	3.0	32200.0			22	2026-Q3
-VNDirect finfo	3.0	31130.0			22	2026-Q3
-VNDirect finfo	3.0	31140.0			22	2026-Q3
-VNDirect finfo	3.0	34000.0			22	2026-Q3
-VNDirect finfo	3.0	32700.0			22	2026-Q3
-VNDirect finfo	3.0	33100.0			22	2026-Q3
-VNDirect finfo	3.0	31120.0			22	2026-Q3
-VNDirect finfo	3.0	22509.0			22	2026-Q3
-VNDirect finfo	3.0	31101.0			22	2026-Q3
-VNDirect finfo	3.0	22230.0			22	2026-Q3
-VNDirect finfo	3.0	32300.0			22	2026-Q3
-VNDirect finfo	3.0	23810.0			22	2026-Q3
-VNDirect finfo	3.0	36000.0			22	2026-Q3
-VNDirect finfo	3.0	33400.0			22	2026-Q3
-VNDirect finfo	3.0	33500.0			22	2026-Q3
-VNDirect finfo	3.0	32600.0			22	2026-Q3
-VNDirect finfo	3.0	33000.0			22	2026-Q3
-VNDirect finfo	3.0	33200.0			22	2026-Q3
-VNDirect finfo	3.0	31110.0			22	2026-Q3
-VNDirect finfo	3.0	36100.0			22	2026-Q3
-VNDirect finfo	3.0	431400.0			22	2026-Q3
-VNDirect finfo	3.0	31100.0			22	2026-Q3
-VNDirect finfo	3.0	22515.0			22	2026-Q3
-VNDirect finfo	3.0	32000.0			22	2026-Q3
-VNDirect finfo	3.0	33600.0			22	2026-Q3
-VNDirect finfo	3.0	31170.0			22	2026-Q3
-VNDirect finfo	3.0	31180.0			22	2026-Q3
-VNDirect finfo	3.0	32100.0			22	2026-Q3
-VNDirect finfo	3.0	431100.0			22	2026-Q3
-VNDirect finfo	3.0	31160.0			22	2026-Q3
-VNDirect finfo	3.0	35000.0			22	2026-Q3
-VNDirect finfo	89.0	12460.0			3	2026-Q3
-VNDirect finfo	89.0	14169.0			3	2026-Q3
-VNDirect finfo	89.0	12260.0			3	2026-Q3
-VNDirect finfo	89.0	12270.0			3	2026-Q3
-VNDirect finfo	89.0	12290.0			3	2026-Q3
-VNDirect finfo	89.0	12300.0			3	2026-Q3
-VNDirect finfo	89.0	611560.0			3	2026-Q3
-VNDirect finfo	89.0	14110.0			3	2026-Q3
-VNDirect finfo	89.0	700013.0			3	2026-Q3
-VNDirect finfo	89.0	11550.0			3	2026-Q3
-VNDirect finfo	89.0	14140.0			3	2026-Q3
-VNDirect finfo	89.0	14160.0			3	2026-Q3
-VNDirect finfo	89.0	11520.0			3	2026-Q3
-VNDirect finfo	89.0	12111.0			3	2026-Q3
-VNDirect finfo	89.0	700036.0			3	2026-Q3
-VNDirect finfo	89.0	600000.0			3	2026-Q3
-VNDirect finfo	89.0	14200.0			3	2026-Q3
-VNDirect finfo	89.0	11510.0			3	2026-Q3
-VNDirect finfo	89.0	11340.0			3	2026-Q3
-VNDirect finfo	89.0	700014.0			3	2026-Q3
-VNDirect finfo	89.0	11400.0			3	2026-Q3
-VNDirect finfo	89.0	11500.0			3	2026-Q3
-VNDirect finfo	89.0	13370.0			3	2026-Q3
-VNDirect finfo	89.0	700005.0			3	2026-Q3
-VNDirect finfo	89.0	11310.0			3	2026-Q3
-VNDirect finfo	89.0	11290.0			3	2026-Q3
-VNDirect finfo	89.0	11210.0			3	2026-Q3
-VNDirect finfo	89.0	12410.0			3	2026-Q3
-VNDirect finfo	89.0	12520.0			3	2026-Q3
-VNDirect finfo	89.0	13110.0			3	2026-Q3
-VNDirect finfo	89.0	13130.0			3	2026-Q3
-VNDirect finfo	89.0	13140.0			3	2026-Q3
-VNDirect finfo	89.0	13196.0			3	2026-Q3
-VNDirect finfo	89.0	700028.0			3	2026-Q3
-VNDirect finfo	89.0	14400.0			3	2026-Q3
-VNDirect finfo	89.0	13199.0			3	2026-Q3
-VNDirect finfo	89.0	11410.0			3	2026-Q3
-VNDirect finfo	89.0	11490.0			3	2026-Q3
-VNDirect finfo	89.0	11000.0			3	2026-Q3
-VNDirect finfo	89.0	12400.0			3	2026-Q3
-VNDirect finfo	89.0	12420.0			3	2026-Q3
-VNDirect finfo	89.0	13100.0			3	2026-Q3
-VNDirect finfo	89.0	11540.0			3	2026-Q3
-VNDirect finfo	89.0	700029.0			3	2026-Q3
-VNDirect finfo	89.0	12180.0			3	2026-Q3
-VNDirect finfo	89.0	12200.0			3	2026-Q3
-VNDirect finfo	89.0	610087.0			3	2026-Q3
-VNDirect finfo	89.0	613600.0			3	2026-Q3
-VNDirect finfo	89.0	12120.0			3	2026-Q3
-VNDirect finfo	89.0	12240.0			3	2026-Q3
-VNDirect finfo	89.0	12280.0			3	2026-Q3
-VNDirect finfo	89.0	700032.0			3	2026-Q3
-VNDirect finfo	89.0	14120.0			3	2026-Q3
-VNDirect finfo	89.0	14130.0			3	2026-Q3
-VNDirect finfo	89.0	14150.0			3	2026-Q3
-VNDirect finfo	89.0	700009.0			3	2026-Q3
-VNDirect finfo	89.0	11345.0			3	2026-Q3
-VNDirect finfo	89.0	700007.0			3	2026-Q3
-VNDirect finfo	89.0	700006.0			3	2026-Q3
-VNDirect finfo	89.0	700022.0			3	2026-Q3
-VNDirect finfo	89.0	700021.0			3	2026-Q3
-VNDirect finfo	89.0	700019.0			3	2026-Q3
-VNDirect finfo	89.0	13346.0			3	2026-Q3
-VNDirect finfo	89.0	13343.0			3	2026-Q3
-VNDirect finfo	89.0	700018.0			3	2026-Q3
-VNDirect finfo	89.0	11390.0			3	2026-Q3
-VNDirect finfo	89.0	13180.0			3	2026-Q3
-VNDirect finfo	89.0	13190.0			3	2026-Q3
-VNDirect finfo	89.0	13200.0			3	2026-Q3
-VNDirect finfo	89.0	700001.0			3	2026-Q3
-VNDirect finfo	89.0	13350.0			3	2026-Q3
-VNDirect finfo	89.0	610001.0			3	2026-Q3
-VNDirect finfo	89.0	12600.0			3	2026-Q3
-VNDirect finfo	89.0	700038.0			3	2026-Q3
-VNDirect finfo	89.0	12220.0			3	2026-Q3
-VNDirect finfo	89.0	610000.0			3	2026-Q3
-VNDirect finfo	89.0	700012.0			3	2026-Q3
-VNDirect finfo	89.0	700010.0			3	2026-Q3
-VNDirect finfo	89.0	14170.0			3	2026-Q3
-VNDirect finfo	89.0	700008.0			3	2026-Q3
-VNDirect finfo	89.0	612100.0			3	2026-Q3
-VNDirect finfo	89.0	14180.0			3	2026-Q3
-VNDirect finfo	89.0	12450.0			3	2026-Q3
-VNDirect finfo	89.0	12440.0			3	2026-Q3
-VNDirect finfo	89.0	12140.0			3	2026-Q3
-VNDirect finfo	89.0	14190.0			3	2026-Q3
-VNDirect finfo	89.0	13197.0			3	2026-Q3
-VNDirect finfo	89.0	11300.0			3	2026-Q3
-VNDirect finfo	89.0	14193.0			3	2026-Q3
-VNDirect finfo	89.0	12590.0			3	2026-Q3
-VNDirect finfo	89.0	13000.0			3	2026-Q3
-VNDirect finfo	89.0	13120.0			3	2026-Q3
-VNDirect finfo	89.0	700030.0			3	2026-Q3
-VNDirect finfo	89.0	14230.0			3	2026-Q3
-VNDirect finfo	89.0	14220.0			3	2026-Q3
-VNDirect finfo	89.0	700027.0			3	2026-Q3
-VNDirect finfo	89.0	613100.0			3	2026-Q3
-VNDirect finfo	89.0	700025.0			3	2026-Q3
-VNDirect finfo	89.0	12130.0			3	2026-Q3
-VNDirect finfo	89.0	613510.0			3	2026-Q3
-VNDirect finfo	89.0	700037.0			3	2026-Q3
-VNDirect finfo	89.0	12250.0			3	2026-Q3
-VNDirect finfo	89.0	700033.0			3	2026-Q3
-VNDirect finfo	89.0	613910.0			3	2026-Q3
-VNDirect finfo	89.0	14320.0			3	2026-Q3
-VNDirect finfo	89.0	13312.0			3	2026-Q3
-VNDirect finfo	89.0	13311.0			3	2026-Q3
-VNDirect finfo	89.0	14310.0			3	2026-Q3
-VNDirect finfo	89.0	700000.0			3	2026-Q3
-VNDirect finfo	89.0	13360.0			3	2026-Q3
-VNDirect finfo	89.0	14000.0			3	2026-Q3
-VNDirect finfo	89.0	11200.0			3	2026-Q3
-VNDirect finfo	89.0	14100.0			3	2026-Q3
-VNDirect finfo	89.0	11120.0			3	2026-Q3
-VNDirect finfo	89.0	11100.0			3	2026-Q3
-VNDirect finfo	89.0	12620.0			3	2026-Q3
-VNDirect finfo	89.0	12680.0			3	2026-Q3
-VNDirect finfo	89.0	12700.0			3	2026-Q3
-VNDirect finfo	89.0	12584.0			3	2026-Q3
-VNDirect finfo	89.0	13141.0			3	2026-Q3
-VNDirect finfo	89.0	14330.0			3	2026-Q3
-VNDirect finfo	89.0	14240.0			3	2026-Q3
-VNDirect finfo	89.0	12000.0			3	2026-Q3
-VNDirect finfo	89.0	12100.0			3	2026-Q3
-VNDirect finfo	89.0	610003.0			3	2026-Q3
-VNDirect finfo	89.0	11570.0			3	2026-Q3
-VNDirect finfo	89.0	611140.0			3	2026-Q3
-VNDirect finfo	89.0	12690.0			3	2026-Q3
-VNDirect finfo	89.0	15000.0			3	2026-Q3
-VNDirect finfo	89.0	700020.0			3	2026-Q3
-VNDirect finfo	89.0	13220.0			3	2026-Q3
-VNDirect finfo	89.0	12595.0			3	2026-Q3
-VNDirect finfo	89.0	14148.0			3	2026-Q3
-VNDirect finfo	89.0	13313.0			3	2026-Q3
-VNDirect finfo	89.0	11330.0			3	2026-Q3
-VNDirect finfo	89.0	700017.0			3	2026-Q3
-VNDirect finfo	89.0	11350.0			3	2026-Q3
-VNDirect finfo	89.0	611530.0			3	2026-Q3
-VNDirect finfo	89.0	13300.0			3	2026-Q3
-VNDirect finfo	89.0	700003.0			3	2026-Q3
-VNDirect finfo	89.0	13340.0			3	2026-Q3
-VNDirect finfo	89.0	612620.0			3	2026-Q3
-VNDirect finfo	89.0	14145.0			3	2026-Q3
-VNDirect finfo	89.0	11110.0			3	2026-Q3
-VNDirect finfo	89.0	12500.0			3	2026-Q3
-VNDirect finfo	89.0	12510.0			3	2026-Q3
-VNDirect finfo	89.0	12580.0			3	2026-Q3
-VNDirect finfo	89.0	12610.0			3	2026-Q3
-VNDirect finfo	89.0	700031.0			3	2026-Q3
-VNDirect finfo	89.0	14149.0			3	2026-Q3
-VNDirect finfo	89.0	11580.0			3	2026-Q3
-VNDirect finfo	89.0	700026.0			3	2026-Q3
-VNDirect finfo	89.0	12110.0			3	2026-Q3
-VNDirect finfo	89.0	12190.0			3	2026-Q3
-VNDirect finfo	89.0	12210.0			3	2026-Q3
-VNDirect finfo	89.0	12230.0			3	2026-Q3
-VNDirect finfo	89.0	700035.0			3	2026-Q3
-VNDirect finfo	89.0	700034.0			3	2026-Q3
-VNDirect finfo	89.0	700024.0			3	2026-Q3
-VNDirect finfo	89.0	14300.0			3	2026-Q3
-VNDirect finfo	89.0	700023.0			3	2026-Q3
-VNDirect finfo	89.0	11320.0			3	2026-Q3
-VNDirect finfo	89.0	13210.0			3	2026-Q3
-VNDirect finfo	89.0	12630.0			3	2026-Q3
-VNDirect finfo	89.0	13150.0			3	2026-Q3
-VNDirect finfo	89.0	13160.0			3	2026-Q3
-VNDirect finfo	89.0	13170.0			3	2026-Q3
-VNDirect finfo	89.0	412320.0			3	2026-Q3
-VNDirect finfo	89.0	13310.0			3	2026-Q3
-VNDirect finfo	89.0	13320.0			3	2026-Q3
-VNDirect finfo	89.0	700004.0			3	2026-Q3
-VNDirect finfo	89.0	13330.0			3	2026-Q3
-VNDirect finfo	89.0	700002.0			3	2026-Q3
-VNDirect finfo	90.0	21900.0			3	2026-Q3
-VNDirect finfo	90.0	22051.0			3	2026-Q3
-VNDirect finfo	90.0	700052.0			3	2026-Q3
-VNDirect finfo	90.0	700055.0			3	2026-Q3
-VNDirect finfo	90.0	23900.0			3	2026-Q3
-VNDirect finfo	90.0	22052.0			3	2026-Q3
-VNDirect finfo	90.0	23800.0			3	2026-Q3
-VNDirect finfo	90.0	21000.0			3	2026-Q3
-VNDirect finfo	90.0	21090.0			3	2026-Q3
-VNDirect finfo	90.0	700054.0			3	2026-Q3
-VNDirect finfo	90.0	23200.0			3	2026-Q3
-VNDirect finfo	90.0	22200.0			3	2026-Q3
-VNDirect finfo	90.0	700066.0			3	2026-Q3
-VNDirect finfo	90.0	700068.0			3	2026-Q3
-VNDirect finfo	90.0	22500.0			3	2026-Q3
-VNDirect finfo	90.0	700070.0			3	2026-Q3
-VNDirect finfo	90.0	700077.0			3	2026-Q3
-VNDirect finfo	90.0	700076.0			3	2026-Q3
-VNDirect finfo	90.0	700040.0			3	2026-Q3
-VNDirect finfo	90.0	700039.0			3	2026-Q3
-VNDirect finfo	90.0	700078.0			3	2026-Q3
-VNDirect finfo	90.0	700042.0			3	2026-Q3
-VNDirect finfo	90.0	700041.0			3	2026-Q3
-VNDirect finfo	90.0	700071.0			3	2026-Q3
-VNDirect finfo	90.0	22110.0			3	2026-Q3
-VNDirect finfo	90.0	700069.0			3	2026-Q3
-VNDirect finfo	90.0	700073.0			3	2026-Q3
-VNDirect finfo	90.0	700072.0			3	2026-Q3
-VNDirect finfo	90.0	700043.0			3	2026-Q3
-VNDirect finfo	90.0	631243.0			3	2026-Q3
-VNDirect finfo	90.0	700086.0			3	2026-Q3
-VNDirect finfo	90.0	700045.0			3	2026-Q3
-VNDirect finfo	90.0	700085.0			3	2026-Q3
-VNDirect finfo	90.0	700047.0			3	2026-Q3
-VNDirect finfo	90.0	700053.0			3	2026-Q3
-VNDirect finfo	90.0	700048.0			3	2026-Q3
-VNDirect finfo	90.0	700050.0			3	2026-Q3
-VNDirect finfo	90.0	700080.0			3	2026-Q3
-VNDirect finfo	90.0	700079.0			3	2026-Q3
-VNDirect finfo	90.0	700082.0			3	2026-Q3
-VNDirect finfo	90.0	23003.0			3	2026-Q3
-VNDirect finfo	90.0	621150.0			3	2026-Q3
-VNDirect finfo	90.0	700056.0			3	2026-Q3
-VNDirect finfo	90.0	700059.0			3	2026-Q3
-VNDirect finfo	90.0	621190.0			3	2026-Q3
-VNDirect finfo	90.0	700060.0			3	2026-Q3
-VNDirect finfo	90.0	610085.0			3	2026-Q3
-VNDirect finfo	90.0	621160.0			3	2026-Q3
-VNDirect finfo	90.0	19100.0			3	2026-Q3
-VNDirect finfo	90.0	700065.0			3	2026-Q3
-VNDirect finfo	90.0	700064.0			3	2026-Q3
-VNDirect finfo	90.0	610083.0			3	2026-Q3
-VNDirect finfo	90.0	700058.0			3	2026-Q3
-VNDirect finfo	90.0	700061.0			3	2026-Q3
-VNDirect finfo	90.0	700497.0			3	2026-Q3
-VNDirect finfo	90.0	21500.0			3	2026-Q3
-VNDirect finfo	90.0	700062.0			3	2026-Q3
-VNDirect finfo	90.0	700074.0			3	2026-Q3
-VNDirect finfo	90.0	700046.0			3	2026-Q3
-VNDirect finfo	90.0	700049.0			3	2026-Q3
-VNDirect finfo	90.0	700051.0			3	2026-Q3
-VNDirect finfo	90.0	700081.0			3	2026-Q3
-VNDirect finfo	90.0	700084.0			3	2026-Q3
-VNDirect finfo	90.0	23001.0			3	2026-Q3
-VNDirect finfo	90.0	23000.0			3	2026-Q3
-VNDirect finfo	90.0	700057.0			3	2026-Q3
-VNDirect finfo	90.0	610084.0			3	2026-Q3
-VNDirect finfo	90.0	610082.0			3	2026-Q3
-VNDirect finfo	90.0	412522.0			3	2026-Q3
-VNDirect finfo	90.0	700044.0			3	2026-Q3
-VNDirect finfo	90.0	610086.0			3	2026-Q3
-VNDirect finfo	90.0	700083.0			3	2026-Q3
-VNDirect finfo	90.0	700087.0			3	2026-Q3
-VNDirect finfo	90.0	23300.0			3	2026-Q3
-VNDirect finfo	90.0	23500.0			3	2026-Q3
-VNDirect finfo	90.0	22509.0			3	2026-Q3
-VNDirect finfo	90.0	700063.0			3	2026-Q3
-VNDirect finfo	90.0	700075.0			3	2026-Q3
-VNDirect finfo	90.0	22070.0			3	2026-Q3
-VNDirect finfo	90.0	21001.0			3	2026-Q3
-VNDirect finfo	90.0	622100.0			3	2026-Q3
-VNDirect finfo	90.0	621110.0			3	2026-Q3
-VNDirect finfo	90.0	22900.0			3	2026-Q3
-VNDirect finfo	90.0	23100.0			3	2026-Q3
-VNDirect finfo	90.0	23110.0			3	2026-Q3
-VNDirect finfo	91.0	700189.0			3	2026-Q3
-VNDirect finfo	91.0	700188.0			3	2026-Q3
-VNDirect finfo	91.0	700094.0			3	2026-Q3
-VNDirect finfo	91.0	700093.0			3	2026-Q3
-VNDirect finfo	91.0	32200.0			3	2026-Q3
-VNDirect finfo	91.0	700092.0			3	2026-Q3
-VNDirect finfo	91.0	700124.0			3	2026-Q3
-VNDirect finfo	91.0	31160.0			3	2026-Q3
-VNDirect finfo	91.0	700090.0			3	2026-Q3
-VNDirect finfo	91.0	700123.0			3	2026-Q3
-VNDirect finfo	91.0	31170.0			3	2026-Q3
-VNDirect finfo	91.0	700126.0			3	2026-Q3
-VNDirect finfo	91.0	31180.0			3	2026-Q3
-VNDirect finfo	91.0	700125.0			3	2026-Q3
-VNDirect finfo	91.0	31190.0			3	2026-Q3
-VNDirect finfo	91.0	700498.0			3	2026-Q3
-VNDirect finfo	91.0	31200.0			3	2026-Q3
-VNDirect finfo	91.0	32000.0			3	2026-Q3
-VNDirect finfo	91.0	700089.0			3	2026-Q3
-VNDirect finfo	91.0	700088.0			3	2026-Q3
-VNDirect finfo	91.0	700130.0			3	2026-Q3
-VNDirect finfo	91.0	700172.0			3	2026-Q3
-VNDirect finfo	91.0	700171.0			3	2026-Q3
-VNDirect finfo	91.0	700166.0			3	2026-Q3
-VNDirect finfo	91.0	700169.0			3	2026-Q3
-VNDirect finfo	91.0	700182.0			3	2026-Q3
-VNDirect finfo	91.0	700173.0			3	2026-Q3
-VNDirect finfo	91.0	700145.0			3	2026-Q3
-VNDirect finfo	91.0	700143.0			3	2026-Q3
-VNDirect finfo	91.0	700148.0			3	2026-Q3
-VNDirect finfo	91.0	22509.0			3	2026-Q3
-VNDirect finfo	91.0	31100.0			3	2026-Q3
-VNDirect finfo	91.0	700155.0			3	2026-Q3
-VNDirect finfo	91.0	700151.0			3	2026-Q3
-VNDirect finfo	91.0	34000.0			3	2026-Q3
-VNDirect finfo	91.0	32600.0			3	2026-Q3
-VNDirect finfo	91.0	32700.0			3	2026-Q3
-VNDirect finfo	91.0	33100.0			3	2026-Q3
-VNDirect finfo	91.0	700097.0			3	2026-Q3
-VNDirect finfo	91.0	700099.0			3	2026-Q3
-VNDirect finfo	91.0	700118.0			3	2026-Q3
-VNDirect finfo	91.0	700113.0			3	2026-Q3
-VNDirect finfo	91.0	35000.0			3	2026-Q3
-VNDirect finfo	91.0	700281.0			3	2026-Q3
-VNDirect finfo	91.0	32300.0			3	2026-Q3
-VNDirect finfo	91.0	32400.0			3	2026-Q3
-VNDirect finfo	91.0	700091.0			3	2026-Q3
-VNDirect finfo	91.0	32500.0			3	2026-Q3
-VNDirect finfo	91.0	31111.0			3	2026-Q3
-VNDirect finfo	91.0	700105.0			3	2026-Q3
-VNDirect finfo	91.0	700104.0			3	2026-Q3
-VNDirect finfo	91.0	700101.0			3	2026-Q3
-VNDirect finfo	91.0	33500.0			3	2026-Q3
-VNDirect finfo	91.0	33300.0			3	2026-Q3
-VNDirect finfo	91.0	700133.0			3	2026-Q3
-VNDirect finfo	91.0	700499.0			3	2026-Q3
-VNDirect finfo	91.0	700192.0			3	2026-Q3
-VNDirect finfo	91.0	700191.0			3	2026-Q3
-VNDirect finfo	91.0	31140.0			3	2026-Q3
-VNDirect finfo	91.0	700190.0			3	2026-Q3
-VNDirect finfo	91.0	700187.0			3	2026-Q3
-VNDirect finfo	91.0	700186.0			3	2026-Q3
-VNDirect finfo	91.0	700153.0			3	2026-Q3
-VNDirect finfo	91.0	700121.0			3	2026-Q3
-VNDirect finfo	91.0	700128.0			3	2026-Q3
-VNDirect finfo	91.0	700127.0			3	2026-Q3
-VNDirect finfo	91.0	700129.0			3	2026-Q3
-VNDirect finfo	91.0	700170.0			3	2026-Q3
-VNDirect finfo	91.0	700162.0			3	2026-Q3
-VNDirect finfo	91.0	700183.0			3	2026-Q3
-VNDirect finfo	91.0	700176.0			3	2026-Q3
-VNDirect finfo	91.0	700144.0			3	2026-Q3
-VNDirect finfo	91.0	700147.0			3	2026-Q3
-VNDirect finfo	91.0	700119.0			3	2026-Q3
-VNDirect finfo	91.0	700160.0			3	2026-Q3
-VNDirect finfo	91.0	23810.0			3	2026-Q3
-VNDirect finfo	91.0	700158.0			3	2026-Q3
-VNDirect finfo	91.0	11120.0			3	2026-Q3
-VNDirect finfo	91.0	431100.0			3	2026-Q3
-VNDirect finfo	91.0	700159.0			3	2026-Q3
-VNDirect finfo	91.0	700107.0			3	2026-Q3
-VNDirect finfo	91.0	700106.0			3	2026-Q3
-VNDirect finfo	91.0	33000.0			3	2026-Q3
-VNDirect finfo	91.0	700136.0			3	2026-Q3
-VNDirect finfo	91.0	33200.0			3	2026-Q3
-VNDirect finfo	91.0	31130.0			3	2026-Q3
-VNDirect finfo	91.0	30000.0			3	2026-Q3
-VNDirect finfo	91.0	700122.0			3	2026-Q3
-VNDirect finfo	91.0	610006.0			3	2026-Q3
-VNDirect finfo	91.0	700167.0			3	2026-Q3
-VNDirect finfo	91.0	700168.0			3	2026-Q3
-VNDirect finfo	91.0	700163.0			3	2026-Q3
-VNDirect finfo	91.0	700165.0			3	2026-Q3
-VNDirect finfo	91.0	700164.0			3	2026-Q3
-VNDirect finfo	91.0	700181.0			3	2026-Q3
-VNDirect finfo	91.0	700180.0			3	2026-Q3
-VNDirect finfo	91.0	700146.0			3	2026-Q3
-VNDirect finfo	91.0	31110.0			3	2026-Q3
-VNDirect finfo	91.0	22515.0			3	2026-Q3
-VNDirect finfo	91.0	700161.0			3	2026-Q3
-VNDirect finfo	91.0	22230.0			3	2026-Q3
-VNDirect finfo	91.0	700152.0			3	2026-Q3
-VNDirect finfo	91.0	700154.0			3	2026-Q3
-VNDirect finfo	91.0	33400.0			3	2026-Q3
-VNDirect finfo	91.0	33600.0			3	2026-Q3
-VNDirect finfo	91.0	700103.0			3	2026-Q3
-VNDirect finfo	91.0	700134.0			3	2026-Q3
-VNDirect finfo	91.0	700117.0			3	2026-Q3
-VNDirect finfo	91.0	700112.0			3	2026-Q3
-VNDirect finfo	91.0	400770.0			3	2026-Q3
-VNDirect finfo	91.0	36000.0			3	2026-Q3
-VNDirect finfo	91.0	700399.0			3	2026-Q3
-VNDirect finfo	91.0	36100.0			3	2026-Q3
-VNDirect finfo	91.0	700110.0			3	2026-Q3
-VNDirect finfo	91.0	31150.0			3	2026-Q3
-VNDirect finfo	91.0	700185.0			3	2026-Q3
-VNDirect finfo	91.0	700184.0			3	2026-Q3
-VNDirect finfo	91.0	700096.0			3	2026-Q3
-VNDirect finfo	91.0	700095.0			3	2026-Q3
-VNDirect finfo	91.0	700177.0			3	2026-Q3
-VNDirect finfo	91.0	700178.0			3	2026-Q3
-VNDirect finfo	91.0	700179.0			3	2026-Q3
-VNDirect finfo	91.0	700174.0			3	2026-Q3
-VNDirect finfo	91.0	700175.0			3	2026-Q3
-VNDirect finfo	91.0	700150.0			3	2026-Q3
-VNDirect finfo	91.0	700120.0			3	2026-Q3
-VNDirect finfo	91.0	700149.0			3	2026-Q3
-VNDirect finfo	91.0	31120.0			3	2026-Q3
-VNDirect finfo	91.0	60000.0			3	2026-Q3
-VNDirect finfo	91.0	700156.0			3	2026-Q3
-VNDirect finfo	91.0	700157.0			3	2026-Q3
-VNDirect finfo	91.0	431400.0			3	2026-Q3
-VNDirect finfo	91.0	700102.0			3	2026-Q3
-VNDirect finfo	91.0	700135.0			3	2026-Q3
-VNDirect finfo	91.0	700137.0			3	2026-Q3
-VNDirect finfo	91.0	700098.0			3	2026-Q3
-VNDirect finfo	91.0	700131.0			3	2026-Q3
-VNDirect finfo	91.0	700100.0			3	2026-Q3
-VNDirect finfo	91.0	700132.0			3	2026-Q3
-VNDirect finfo	91.0	700138.0			3	2026-Q3
-VNDirect finfo	91.0	431280.0			3	2026-Q3
-VNDirect finfo	91.0	700116.0			3	2026-Q3
-VNDirect finfo	91.0	700115.0			3	2026-Q3
-VNDirect finfo	91.0	700111.0			3	2026-Q3
-VNDirect finfo	91.0	700114.0			3	2026-Q3
-VNDirect finfo	91.0	37000.0			3	2026-Q3
-VNDirect finfo	91.0	700109.0			3	2026-Q3
-VNDirect finfo	91.0	700108.0			3	2026-Q3
-VNDirect finfo	91.0	631253.0			3	2026-Q3
-VNDirect finfo	91.0	400760.0			3	2026-Q3
+VNDirect finfo	1	14100		2	22	2026-Q3
+VNDirect finfo	1	11120		3	22	2026-Q3
+VNDirect finfo	1	11100		2	22	2026-Q3
+VNDirect finfo	1	11000		1	22	2026-Q3
+VNDirect finfo	1	12420		3	22	2026-Q3
+VNDirect finfo	1	12500		2	22	2026-Q3
+VNDirect finfo	1	12520		3	22	2026-Q3
+VNDirect finfo	1	12600		2	22	2026-Q3
+VNDirect finfo	1	13140		3	22	2026-Q3
+VNDirect finfo	1	11520		3	22	2026-Q3
+VNDirect finfo	1	11540		3	22	2026-Q3
+VNDirect finfo	1	11310		3	22	2026-Q3
+VNDirect finfo	1	11300		2	22	2026-Q3
+VNDirect finfo	1	13312		3	22	2026-Q3
+VNDirect finfo	1	13311		3	22	2026-Q3
+VNDirect finfo	1	11330		3	22	2026-Q3
+VNDirect finfo	1	11400		2	22	2026-Q3
+VNDirect finfo	1	11410		3	22	2026-Q3
+VNDirect finfo	1	13320		3	22	2026-Q3
+VNDirect finfo	1	412541		2	22	2026-Q3
+VNDirect finfo	1	12700		0	22	2026-Q3
+VNDirect finfo	1	13110		3	22	2026-Q3
+VNDirect finfo	1	13130		3	22	2026-Q3
+VNDirect finfo	1	12190		3	22	2026-Q3
+VNDirect finfo	1	12210		3	22	2026-Q3
+VNDirect finfo	1	12240		3	22	2026-Q3
+VNDirect finfo	1	12300		3	22	2026-Q3
+VNDirect finfo	1	12440		2	22	2026-Q3
+VNDirect finfo	1	12111		3	22	2026-Q3
+VNDirect finfo	1	11570		3	22	2026-Q3
+VNDirect finfo	1	14190		3	22	2026-Q3
+VNDirect finfo	1	700036		3	22	2026-Q3
+VNDirect finfo	1	15000		1	22	2026-Q3
+VNDirect finfo	1	13210		3	22	2026-Q3
+VNDirect finfo	1	14148		4	22	2026-Q3
+VNDirect finfo	1	11448		4	22	2026-Q3
+VNDirect finfo	1	13346		3	22	2026-Q3
+VNDirect finfo	1	11345		3	22	2026-Q3
+VNDirect finfo	1	12680		3	22	2026-Q3
+VNDirect finfo	1	14230		4	22	2026-Q3
+VNDirect finfo	1	613520		3	22	2026-Q3
+VNDirect finfo	1	14130		3	22	2026-Q3
+VNDirect finfo	1	14150		3	22	2026-Q3
+VNDirect finfo	1	14300		2	22	2026-Q3
+VNDirect finfo	1	12690		3	22	2026-Q3
+VNDirect finfo	1	14400		0	22	2026-Q3
+VNDirect finfo	1	11441		3	22	2026-Q3
+VNDirect finfo	1	12630		3	22	2026-Q3
+VNDirect finfo	1	11446		2	22	2026-Q3
+VNDirect finfo	1	11444		3	22	2026-Q3
+VNDirect finfo	1	13170		3	22	2026-Q3
+VNDirect finfo	1	13330		3	22	2026-Q3
+VNDirect finfo	1	11456		3	22	2026-Q3
+VNDirect finfo	1	11454		3	22	2026-Q3
+VNDirect finfo	1	11452		3	22	2026-Q3
+VNDirect finfo	1	12400		2	22	2026-Q3
+VNDirect finfo	1	12580		3	22	2026-Q3
+VNDirect finfo	1	11449		4	22	2026-Q3
+VNDirect finfo	1	12250		4	22	2026-Q3
+VNDirect finfo	1	14110		3	22	2026-Q3
+VNDirect finfo	1	14120		3	22	2026-Q3
+VNDirect finfo	1	14170		3	22	2026-Q3
+VNDirect finfo	1	412320		3	22	2026-Q3
+VNDirect finfo	1	13300		2	22	2026-Q3
+VNDirect finfo	1	13310		3	22	2026-Q3
+VNDirect finfo	1	11457		3	22	2026-Q3
+VNDirect finfo	1	14145		4	22	2026-Q3
+VNDirect finfo	1	11210		3	22	2026-Q3
+VNDirect finfo	1	12510		3	22	2026-Q3
+VNDirect finfo	1	12610		3	22	2026-Q3
+VNDirect finfo	1	12620		3	22	2026-Q3
+VNDirect finfo	1	13120		3	22	2026-Q3
+VNDirect finfo	1	14330		3	22	2026-Q3
+VNDirect finfo	1	14240		3	22	2026-Q3
+VNDirect finfo	1	12130		3	22	2026-Q3
+VNDirect finfo	1	12220		4	22	2026-Q3
+VNDirect finfo	1	12120		3	22	2026-Q3
+VNDirect finfo	1	12230		4	22	2026-Q3
+VNDirect finfo	1	12460		3	22	2026-Q3
+VNDirect finfo	1	12260		4	22	2026-Q3
+VNDirect finfo	1	12290		4	22	2026-Q3
+VNDirect finfo	1	14201		3	22	2026-Q3
+VNDirect finfo	1	11320		3	22	2026-Q3
+VNDirect finfo	1	13150		3	22	2026-Q3
+VNDirect finfo	1	13100		2	22	2026-Q3
+VNDirect finfo	1	11451		5	22	2026-Q3
+VNDirect finfo	1	11450		5	22	2026-Q3
+VNDirect finfo	1	14210		3	22	2026-Q3
+VNDirect finfo	1	13220		3	22	2026-Q3
+VNDirect finfo	1	13199		3	22	2026-Q3
+VNDirect finfo	1	11440		3	22	2026-Q3
+VNDirect finfo	1	12595		3	22	2026-Q3
+VNDirect finfo	1	14200		3	22	2026-Q3
+VNDirect finfo	1	11510		3	22	2026-Q3
+VNDirect finfo	1	11447		3	22	2026-Q3
+VNDirect finfo	1	13343		3	22	2026-Q3
+VNDirect finfo	1	13313		3	22	2026-Q3
+VNDirect finfo	1	11445		3	22	2026-Q3
+VNDirect finfo	1	11443		3	22	2026-Q3
+VNDirect finfo	1	11442		2	22	2026-Q3
+VNDirect finfo	1	11340		3	22	2026-Q3
+VNDirect finfo	1	11350		3	22	2026-Q3
+VNDirect finfo	1	11390		3	22	2026-Q3
+VNDirect finfo	1	11490		3	22	2026-Q3
+VNDirect finfo	1	11500		2	22	2026-Q3
+VNDirect finfo	1	14220		4	22	2026-Q3
+VNDirect finfo	1	11580		3	22	2026-Q3
+VNDirect finfo	1	12000		1	22	2026-Q3
+VNDirect finfo	1	12100		2	22	2026-Q3
+VNDirect finfo	1	12280		4	22	2026-Q3
+VNDirect finfo	1	611530		3	22	2026-Q3
+VNDirect finfo	1	13350		3	22	2026-Q3
+VNDirect finfo	1	11290		3	22	2026-Q3
+VNDirect finfo	1	11200		2	22	2026-Q3
+VNDirect finfo	1	11110		3	22	2026-Q3
+VNDirect finfo	1	13000		1	22	2026-Q3
+VNDirect finfo	1	14149		3	22	2026-Q3
+VNDirect finfo	1	14180		3	22	2026-Q3
+VNDirect finfo	1	14320		3	22	2026-Q3
+VNDirect finfo	1	12410		3	22	2026-Q3
+VNDirect finfo	1	12590		3	22	2026-Q3
+VNDirect finfo	1	12110		3	22	2026-Q3
+VNDirect finfo	1	12180		3	22	2026-Q3
+VNDirect finfo	1	13197		3	22	2026-Q3
+VNDirect finfo	1	11453		3	22	2026-Q3
+VNDirect finfo	1	14140		3	22	2026-Q3
+VNDirect finfo	1	14160		3	22	2026-Q3
+VNDirect finfo	1	12450		3	22	2026-Q3
+VNDirect finfo	1	13160		3	22	2026-Q3
+VNDirect finfo	1	13180		3	22	2026-Q3
+VNDirect finfo	1	13190		3	22	2026-Q3
+VNDirect finfo	1	13200		3	22	2026-Q3
+VNDirect finfo	1	14310		3	22	2026-Q3
+VNDirect finfo	1	14000		1	22	2026-Q3
+VNDirect finfo	1	12200		2	22	2026-Q3
+VNDirect finfo	1	13340		3	22	2026-Q3
+VNDirect finfo	1	13360		3	22	2026-Q3
+VNDirect finfo	1	13370		3	22	2026-Q3
+VNDirect finfo	1	11455		3	22	2026-Q3
+VNDirect finfo	1	14193		3	22	2026-Q3
+VNDirect finfo	1	12270		3	22	2026-Q3
+VNDirect finfo	1	12140		3	22	2026-Q3
+VNDirect finfo	101	411600		1	28	2026-Q3
+VNDirect finfo	101	14191		1	28	2026-Q3
+VNDirect finfo	101	413100		1	28	2026-Q3
+VNDirect finfo	101	413300		1	28	2026-Q3
+VNDirect finfo	101	413500		1	28	2026-Q3
+VNDirect finfo	101	413600		1	28	2026-Q3
+VNDirect finfo	101	413700		1	28	2026-Q3
+VNDirect finfo	101	14100		1	28	2026-Q3
+VNDirect finfo	101	411400		1	28	2026-Q3
+VNDirect finfo	101	411500		1	28	2026-Q3
+VNDirect finfo	101	411100		1	28	2026-Q3
+VNDirect finfo	101	412410		2	28	2026-Q3
+VNDirect finfo	101	600145		2	28	2026-Q3
+VNDirect finfo	101	600146		2	28	2026-Q3
+VNDirect finfo	101	600147		2	28	2026-Q3
+VNDirect finfo	101	600148		2	28	2026-Q3
+VNDirect finfo	101	600150		1	28	2026-Q3
+VNDirect finfo	101	660000		1	28	2026-Q3
+VNDirect finfo	101	413210		2	28	2026-Q3
+VNDirect finfo	101	413220		2	28	2026-Q3
+VNDirect finfo	101	413720		2	28	2026-Q3
+VNDirect finfo	101	413754		2	28	2026-Q3
+VNDirect finfo	101	12290		3	28	2026-Q3
+VNDirect finfo	101	14110		2	28	2026-Q3
+VNDirect finfo	101	14120		2	28	2026-Q3
+VNDirect finfo	101	14140		2	28	2026-Q3
+VNDirect finfo	101	14160		1	28	2026-Q3
+VNDirect finfo	101	600125		1	28	2026-Q3
+VNDirect finfo	101	700492		2	28	2026-Q3
+VNDirect finfo	101	412510		2	28	2026-Q3
+VNDirect finfo	101	412500		1	28	2026-Q3
+VNDirect finfo	101	411520		2	28	2026-Q3
+VNDirect finfo	101	413740		2	28	2026-Q3
+VNDirect finfo	101	412553		2	28	2026-Q3
+VNDirect finfo	101	12230		3	28	2026-Q3
+VNDirect finfo	101	12280		3	28	2026-Q3
+VNDirect finfo	101	14150		1	28	2026-Q3
+VNDirect finfo	101	412430		3	28	2026-Q3
+VNDirect finfo	101	612200		3	28	2026-Q3
+VNDirect finfo	101	600131		1	28	2026-Q3
+VNDirect finfo	101	600132		1	28	2026-Q3
+VNDirect finfo	101	600133		1	28	2026-Q3
+VNDirect finfo	101	600126		1	28	2026-Q3
+VNDirect finfo	101	600127		1	28	2026-Q3
+VNDirect finfo	101	700491		2	28	2026-Q3
+VNDirect finfo	101	412100		2	28	2026-Q3
+VNDirect finfo	101	412320		2	28	2026-Q3
+VNDirect finfo	101	14145		2	28	2026-Q3
+VNDirect finfo	101	413400		1	28	2026-Q3
+VNDirect finfo	101	600144		1	28	2026-Q3
+VNDirect finfo	101	12210		2	28	2026-Q3
+VNDirect finfo	101	600014		1	28	2026-Q3
+VNDirect finfo	101	600129		1	28	2026-Q3
+VNDirect finfo	101	600130		1	28	2026-Q3
+VNDirect finfo	101	14400		0	28	2026-Q3
+VNDirect finfo	101	700489		2	28	2026-Q3
+VNDirect finfo	101	700487		2	28	2026-Q3
+VNDirect finfo	101	700488		2	28	2026-Q3
+VNDirect finfo	101	412200		2	28	2026-Q3
+VNDirect finfo	101	412300		1	28	2026-Q3
+VNDirect finfo	101	412330		2	28	2026-Q3
+VNDirect finfo	101	600015		0	28	2026-Q3
+VNDirect finfo	101	12240		2	28	2026-Q3
+VNDirect finfo	101	12260		3	28	2026-Q3
+VNDirect finfo	101	12270		2	28	2026-Q3
+VNDirect finfo	101	14130		2	28	2026-Q3
+VNDirect finfo	101	600128		1	28	2026-Q3
+VNDirect finfo	101	15000		1	28	2026-Q3
+VNDirect finfo	101	700490		1	28	2026-Q3
+VNDirect finfo	101	12420		2	28	2026-Q3
+VNDirect finfo	101	412400		1	28	2026-Q3
+VNDirect finfo	101	412420		2	28	2026-Q3
+VNDirect finfo	101	13000		1	28	2026-Q3
+VNDirect finfo	101	14200		1	28	2026-Q3
+VNDirect finfo	101	14230		2	28	2026-Q3
+VNDirect finfo	101	14220		2	28	2026-Q3
+VNDirect finfo	101	14210		2	28	2026-Q3
+VNDirect finfo	101	14000		1	28	2026-Q3
+VNDirect finfo	101	12400		1	28	2026-Q3
+VNDirect finfo	101	12410		2	28	2026-Q3
+VNDirect finfo	101	600012		1	28	2026-Q3
+VNDirect finfo	101	411510		2	28	2026-Q3
+VNDirect finfo	101	412310		2	28	2026-Q3
+VNDirect finfo	101	412440		2	28	2026-Q3
+VNDirect finfo	101	700493		3	28	2026-Q3
+VNDirect finfo	101	12200		1	28	2026-Q3
+VNDirect finfo	101	12250		3	28	2026-Q3
+VNDirect finfo	101	14240		1	28	2026-Q3
+VNDirect finfo	101	412530		2	28	2026-Q3
+VNDirect finfo	101	600018		0	28	2026-Q3
+VNDirect finfo	101	412450		2	28	2026-Q3
+VNDirect finfo	101	12700		0	28	2026-Q3
+VNDirect finfo	101	413730		2	28	2026-Q3
+VNDirect finfo	101	412000		1	28	2026-Q3
+VNDirect finfo	101	413200		1	28	2026-Q3
+VNDirect finfo	101	600013		1	28	2026-Q3
+VNDirect finfo	101	412520		2	28	2026-Q3
+VNDirect finfo	101	700494		2	28	2026-Q3
+VNDirect finfo	101	411200		1	28	2026-Q3
+VNDirect finfo	101	12220		3	28	2026-Q3
+VNDirect finfo	102	421602		2	28	2026-Q3
+VNDirect finfo	102	423500		1	28	2026-Q3
+VNDirect finfo	102	22070		1	28	2026-Q3
+VNDirect finfo	102	421600		1	28	2026-Q3
+VNDirect finfo	102	22200		1	28	2026-Q3
+VNDirect finfo	102	421701		1	28	2026-Q3
+VNDirect finfo	102	23001		1	28	2026-Q3
+VNDirect finfo	102	422200		2	28	2026-Q3
+VNDirect finfo	102	421200		2	28	2026-Q3
+VNDirect finfo	102	421900		1	28	2026-Q3
+VNDirect finfo	102	23500		1	28	2026-Q3
+VNDirect finfo	102	23003		1	28	2026-Q3
+VNDirect finfo	102	22051		2	28	2026-Q3
+VNDirect finfo	102	423400		1	28	2026-Q3
+VNDirect finfo	102	423200		1	28	2026-Q3
+VNDirect finfo	102	88888		1	28	2026-Q3
+VNDirect finfo	102	421601		2	28	2026-Q3
+VNDirect finfo	102	22052		2	28	2026-Q3
+VNDirect finfo	102	23000		1	28	2026-Q3
+VNDirect finfo	102	422900		1	28	2026-Q3
+VNDirect finfo	102	23800		1	28	2026-Q3
+VNDirect finfo	102	421700		1	28	2026-Q3
+VNDirect finfo	102	423300		1	28	2026-Q3
+VNDirect finfo	102	421100		2	28	2026-Q3
+VNDirect finfo	102	422100		2	28	2026-Q3
+VNDirect finfo	103	431310		1	28	2026-Q3
+VNDirect finfo	103	431350		1	28	2026-Q3
+VNDirect finfo	103	32000		0	28	2026-Q3
+VNDirect finfo	103	431150		2	28	2026-Q3
+VNDirect finfo	103	431340		1	28	2026-Q3
+VNDirect finfo	103	21900		1	28	2026-Q3
+VNDirect finfo	103	32200		1	28	2026-Q3
+VNDirect finfo	103	32500		1	28	2026-Q3
+VNDirect finfo	103	33600		1	28	2026-Q3
+VNDirect finfo	103	431180		2	28	2026-Q3
+VNDirect finfo	103	431440		2	28	2026-Q3
+VNDirect finfo	103	34000		0	28	2026-Q3
+VNDirect finfo	103	431520		1	28	2026-Q3
+VNDirect finfo	103	36000		0	28	2026-Q3
+VNDirect finfo	103	431470		2	28	2026-Q3
+VNDirect finfo	103	36100		0	28	2026-Q3
+VNDirect finfo	103	32201		1	28	2026-Q3
+VNDirect finfo	103	431280		1	28	2026-Q3
+VNDirect finfo	103	431400		2	28	2026-Q3
+VNDirect finfo	103	431160		2	28	2026-Q3
+VNDirect finfo	103	32700		1	28	2026-Q3
+VNDirect finfo	103	431130		2	28	2026-Q3
+VNDirect finfo	103	431480		2	28	2026-Q3
+VNDirect finfo	103	431300		1	28	2026-Q3
+VNDirect finfo	103	37000		0	28	2026-Q3
+VNDirect finfo	103	32202		1	28	2026-Q3
+VNDirect finfo	103	421300		1	28	2026-Q3
+VNDirect finfo	103	32100		1	28	2026-Q3
+VNDirect finfo	103	33000		0	28	2026-Q3
+VNDirect finfo	103	431420		2	28	2026-Q3
+VNDirect finfo	103	431490		2	28	2026-Q3
+VNDirect finfo	103	431240		2	28	2026-Q3
+VNDirect finfo	103	431500		2	28	2026-Q3
+VNDirect finfo	103	32203		1	28	2026-Q3
+VNDirect finfo	103	32600		1	28	2026-Q3
+VNDirect finfo	103	32204		1	28	2026-Q3
+VNDirect finfo	103	431320		1	28	2026-Q3
+VNDirect finfo	103	433200		1	28	2026-Q3
+VNDirect finfo	103	33200		1	28	2026-Q3
+VNDirect finfo	103	433300		1	28	2026-Q3
+VNDirect finfo	103	400003		1	28	2026-Q3
+VNDirect finfo	103	431375		0	28	2026-Q3
+VNDirect finfo	103	431360		1	28	2026-Q3
+VNDirect finfo	103	431510		2	28	2026-Q3
+VNDirect finfo	103	431275		0	28	2026-Q3
+VNDirect finfo	103	35000		0	28	2026-Q3
+VNDirect finfo	103	431460		2	28	2026-Q3
+VNDirect finfo	103	431430		2	28	2026-Q3
+VNDirect finfo	103	33100		1	28	2026-Q3
+VNDirect finfo	103	432110		1	28	2026-Q3
+VNDirect finfo	103	433100		1	28	2026-Q3
+VNDirect finfo	103	431370		1	28	2026-Q3
+VNDirect finfo	103	431450		2	28	2026-Q3
+VNDirect finfo	103	22230		1	1	2025-Q4
+VNDirect finfo	103	431090		1	1	2025-Q4
+VNDirect finfo	103	23810		1	1	2025-Q4
+VNDirect finfo	103	431040		1	1	2025-Q4
+VNDirect finfo	103	431030		1	1	2025-Q4
+VNDirect finfo	103	431050		1	1	2025-Q4
+VNDirect finfo	103	431080		1	1	2025-Q4
+VNDirect finfo	103	431060		1	1	2025-Q4
+VNDirect finfo	103	431070		1	1	2025-Q4
+VNDirect finfo	103	431100		1	1	2025-Q4
+VNDirect finfo	2	21000		1	22	2026-Q3
+VNDirect finfo	2	22200		1	22	2026-Q3
+VNDirect finfo	2	21001		1	22	2026-Q3
+VNDirect finfo	2	23500		1	22	2026-Q3
+VNDirect finfo	2	22070		1	22	2026-Q3
+VNDirect finfo	2	22110		1	22	2026-Q3
+VNDirect finfo	2	22510		2	22	2026-Q3
+VNDirect finfo	2	21500		1	22	2026-Q3
+VNDirect finfo	2	22100		1	22	2026-Q3
+VNDirect finfo	2	23003		1	22	2026-Q3
+VNDirect finfo	2	23200		1	22	2026-Q3
+VNDirect finfo	2	22900		1	22	2026-Q3
+VNDirect finfo	2	21900		1	22	2026-Q3
+VNDirect finfo	2	22052		2	22	2026-Q3
+VNDirect finfo	2	22051		2	22	2026-Q3
+VNDirect finfo	2	23800		1	22	2026-Q3
+VNDirect finfo	2	23100		1	22	2026-Q3
+VNDirect finfo	2	22500		1	22	2026-Q3
+VNDirect finfo	2	700087		1	22	2026-Q3
+VNDirect finfo	2	23001		1	22	2026-Q3
+VNDirect finfo	2	23000		1	22	2026-Q3
+VNDirect finfo	2	23300		1	22	2026-Q3
+VNDirect finfo	2	24000		1	22	2026-Q3
+VNDirect finfo	2	21090		1	22	2026-Q3
+VNDirect finfo	2	23900		1	22	2026-Q3
+VNDirect finfo	2	23110		1	22	2026-Q3
+VNDirect finfo	3	33710		1	22	2026-Q3
+VNDirect finfo	3	31150		1	22	2026-Q3
+VNDirect finfo	3	31102		1	22	2026-Q3
+VNDirect finfo	3	31190		1	22	2026-Q3
+VNDirect finfo	3	37000		0	22	2026-Q3
+VNDirect finfo	3	31111		1	22	2026-Q3
+VNDirect finfo	3	33300		1	22	2026-Q3
+VNDirect finfo	3	32400		1	22	2026-Q3
+VNDirect finfo	3	32500		1	22	2026-Q3
+VNDirect finfo	3	31200		1	22	2026-Q3
+VNDirect finfo	3	32200		1	22	2026-Q3
+VNDirect finfo	3	31130		1	22	2026-Q3
+VNDirect finfo	3	31140		1	22	2026-Q3
+VNDirect finfo	3	34000		0	22	2026-Q3
+VNDirect finfo	3	32700		1	22	2026-Q3
+VNDirect finfo	3	33100		1	22	2026-Q3
+VNDirect finfo	3	31120		0	22	2026-Q3
+VNDirect finfo	3	22509		1	22	2026-Q3
+VNDirect finfo	3	31101		1	22	2026-Q3
+VNDirect finfo	3	22230		1	22	2026-Q3
+VNDirect finfo	3	32300		1	22	2026-Q3
+VNDirect finfo	3	23810		1	22	2026-Q3
+VNDirect finfo	3	36000		0	22	2026-Q3
+VNDirect finfo	3	33400		1	22	2026-Q3
+VNDirect finfo	3	33500		1	22	2026-Q3
+VNDirect finfo	3	32600		1	22	2026-Q3
+VNDirect finfo	3	33000		0	22	2026-Q3
+VNDirect finfo	3	33200		1	22	2026-Q3
+VNDirect finfo	3	31110		1	22	2026-Q3
+VNDirect finfo	3	36100		0	22	2026-Q3
+VNDirect finfo	3	431400		1	22	2026-Q3
+VNDirect finfo	3	31100		1	22	2026-Q3
+VNDirect finfo	3	22515		1	22	2026-Q3
+VNDirect finfo	3	32000		0	22	2026-Q3
+VNDirect finfo	3	33600		1	22	2026-Q3
+VNDirect finfo	3	31170		1	22	2026-Q3
+VNDirect finfo	3	31180		1	22	2026-Q3
+VNDirect finfo	3	32100		1	22	2026-Q3
+VNDirect finfo	3	431100		1	22	2026-Q3
+VNDirect finfo	3	31160		1	22	2026-Q3
+VNDirect finfo	3	35000		0	22	2026-Q3
+VNDirect finfo	89	12460		3	3	2026-Q3
+VNDirect finfo	89	14169		3	3	2026-Q3
+VNDirect finfo	89	12260		4	3	2026-Q3
+VNDirect finfo	89	12270		3	3	2026-Q3
+VNDirect finfo	89	12290		4	3	2026-Q3
+VNDirect finfo	89	12300		3	3	2026-Q3
+VNDirect finfo	89	611560		3	3	2026-Q3
+VNDirect finfo	89	14110		3	3	2026-Q3
+VNDirect finfo	89	700013		3	3	2026-Q3
+VNDirect finfo	89	11550		3	3	2026-Q3
+VNDirect finfo	89	14140		4	3	2026-Q3
+VNDirect finfo	89	14160		3	3	2026-Q3
+VNDirect finfo	89	11520		4	3	2026-Q3
+VNDirect finfo	89	12111		4	3	2026-Q3
+VNDirect finfo	89	700036		3	3	2026-Q3
+VNDirect finfo	89	600000		3	3	2026-Q3
+VNDirect finfo	89	14200		3	3	2026-Q3
+VNDirect finfo	89	11510		3	3	2026-Q3
+VNDirect finfo	89	11340		4	3	2026-Q3
+VNDirect finfo	89	700014		3	3	2026-Q3
+VNDirect finfo	89	11400		3	3	2026-Q3
+VNDirect finfo	89	11500		2	3	2026-Q3
+VNDirect finfo	89	13370		3	3	2026-Q3
+VNDirect finfo	89	700005		5	3	2026-Q3
+VNDirect finfo	89	11310		4	3	2026-Q3
+VNDirect finfo	89	11290		4	3	2026-Q3
+VNDirect finfo	89	11210		4	3	2026-Q3
+VNDirect finfo	89	12410		3	3	2026-Q3
+VNDirect finfo	89	12520		4	3	2026-Q3
+VNDirect finfo	89	13110		3	3	2026-Q3
+VNDirect finfo	89	13130		3	3	2026-Q3
+VNDirect finfo	89	13140		3	3	2026-Q3
+VNDirect finfo	89	13196		3	3	2026-Q3
+VNDirect finfo	89	700028		3	3	2026-Q3
+VNDirect finfo	89	14400		0	3	2026-Q3
+VNDirect finfo	89	13199		3	3	2026-Q3
+VNDirect finfo	89	11410		4	3	2026-Q3
+VNDirect finfo	89	11490		4	3	2026-Q3
+VNDirect finfo	89	11000		1	3	2026-Q3
+VNDirect finfo	89	12400		2	3	2026-Q3
+VNDirect finfo	89	12420		3	3	2026-Q3
+VNDirect finfo	89	13100		2	3	2026-Q3
+VNDirect finfo	89	11540		3	3	2026-Q3
+VNDirect finfo	89	700029		3	3	2026-Q3
+VNDirect finfo	89	12180		4	3	2026-Q3
+VNDirect finfo	89	12200		2	3	2026-Q3
+VNDirect finfo	89	610087		3	3	2026-Q3
+VNDirect finfo	89	613600		3	3	2026-Q3
+VNDirect finfo	89	12120		4	3	2026-Q3
+VNDirect finfo	89	12240		3	3	2026-Q3
+VNDirect finfo	89	12280		4	3	2026-Q3
+VNDirect finfo	89	700032		3	3	2026-Q3
+VNDirect finfo	89	14120		4	3	2026-Q3
+VNDirect finfo	89	14130		4	3	2026-Q3
+VNDirect finfo	89	14150		3	3	2026-Q3
+VNDirect finfo	89	700009		4	3	2026-Q3
+VNDirect finfo	89	11345		4	3	2026-Q3
+VNDirect finfo	89	700007		7	3	2026-Q3
+VNDirect finfo	89	700006		6	3	2026-Q3
+VNDirect finfo	89	700022		2	3	2026-Q3
+VNDirect finfo	89	700021		3	3	2026-Q3
+VNDirect finfo	89	700019		4	3	2026-Q3
+VNDirect finfo	89	13346		3	3	2026-Q3
+VNDirect finfo	89	13343		3	3	2026-Q3
+VNDirect finfo	89	700018		4	3	2026-Q3
+VNDirect finfo	89	11390		4	3	2026-Q3
+VNDirect finfo	89	13180		3	3	2026-Q3
+VNDirect finfo	89	13190		3	3	2026-Q3
+VNDirect finfo	89	13200		3	3	2026-Q3
+VNDirect finfo	89	700001		4	3	2026-Q3
+VNDirect finfo	89	13350		3	3	2026-Q3
+VNDirect finfo	89	610001		5	3	2026-Q3
+VNDirect finfo	89	12600		2	3	2026-Q3
+VNDirect finfo	89	700038		2	3	2026-Q3
+VNDirect finfo	89	12220		4	3	2026-Q3
+VNDirect finfo	89	610000		4	3	2026-Q3
+VNDirect finfo	89	700012		4	3	2026-Q3
+VNDirect finfo	89	700010		4	3	2026-Q3
+VNDirect finfo	89	14170		3	3	2026-Q3
+VNDirect finfo	89	700008		6	3	2026-Q3
+VNDirect finfo	89	612100		4	3	2026-Q3
+VNDirect finfo	89	14180		3	3	2026-Q3
+VNDirect finfo	89	12450		3	3	2026-Q3
+VNDirect finfo	89	12440		2	3	2026-Q3
+VNDirect finfo	89	12140		4	3	2026-Q3
+VNDirect finfo	89	14190		3	3	2026-Q3
+VNDirect finfo	89	13197		3	3	2026-Q3
+VNDirect finfo	89	11300		3	3	2026-Q3
+VNDirect finfo	89	14193		3	3	2026-Q3
+VNDirect finfo	89	12590		4	3	2026-Q3
+VNDirect finfo	89	13000		1	3	2026-Q3
+VNDirect finfo	89	13120		3	3	2026-Q3
+VNDirect finfo	89	700030		4	3	2026-Q3
+VNDirect finfo	89	14230		5	3	2026-Q3
+VNDirect finfo	89	14220		5	3	2026-Q3
+VNDirect finfo	89	700027		3	3	2026-Q3
+VNDirect finfo	89	613100		3	3	2026-Q3
+VNDirect finfo	89	700025		3	3	2026-Q3
+VNDirect finfo	89	12130		4	3	2026-Q3
+VNDirect finfo	89	613510		3	3	2026-Q3
+VNDirect finfo	89	700037		0	3	2026-Q3
+VNDirect finfo	89	12250		4	3	2026-Q3
+VNDirect finfo	89	700033			3	2026-Q3
+VNDirect finfo	89	613910		3	3	2026-Q3
+VNDirect finfo	89	14320		3	3	2026-Q3
+VNDirect finfo	89	13312		3	3	2026-Q3
+VNDirect finfo	89	13311		3	3	2026-Q3
+VNDirect finfo	89	14310		3	3	2026-Q3
+VNDirect finfo	89	700000		2	3	2026-Q3
+VNDirect finfo	89	13360		3	3	2026-Q3
+VNDirect finfo	89	14000		1	3	2026-Q3
+VNDirect finfo	89	11200		3	3	2026-Q3
+VNDirect finfo	89	14100		2	3	2026-Q3
+VNDirect finfo	89	11120		4	3	2026-Q3
+VNDirect finfo	89	11100		3	3	2026-Q3
+VNDirect finfo	89	12620		3	3	2026-Q3
+VNDirect finfo	89	12680		3	3	2026-Q3
+VNDirect finfo	89	12700		0	3	2026-Q3
+VNDirect finfo	89	12584		4	3	2026-Q3
+VNDirect finfo	89	13141		3	3	2026-Q3
+VNDirect finfo	89	14330		3	3	2026-Q3
+VNDirect finfo	89	14240		3	3	2026-Q3
+VNDirect finfo	89	12000		1	3	2026-Q3
+VNDirect finfo	89	12100		3	3	2026-Q3
+VNDirect finfo	89	610003		3	3	2026-Q3
+VNDirect finfo	89	11570		3	3	2026-Q3
+VNDirect finfo	89	611140		5	3	2026-Q3
+VNDirect finfo	89	12690		3	3	2026-Q3
+VNDirect finfo	89	15000		1	3	2026-Q3
+VNDirect finfo	89	700020		4	3	2026-Q3
+VNDirect finfo	89	13220		3	3	2026-Q3
+VNDirect finfo	89	12595		5	3	2026-Q3
+VNDirect finfo	89	14148		4	3	2026-Q3
+VNDirect finfo	89	13313		3	3	2026-Q3
+VNDirect finfo	89	11330		4	3	2026-Q3
+VNDirect finfo	89	700017		2	3	2026-Q3
+VNDirect finfo	89	11350		4	3	2026-Q3
+VNDirect finfo	89	611530		4	3	2026-Q3
+VNDirect finfo	89	13300		2	3	2026-Q3
+VNDirect finfo	89	700003		4	3	2026-Q3
+VNDirect finfo	89	13340		3	3	2026-Q3
+VNDirect finfo	89	612620		3	3	2026-Q3
+VNDirect finfo	89	14145		4	3	2026-Q3
+VNDirect finfo	89	11110		4	3	2026-Q3
+VNDirect finfo	89	12500		3	3	2026-Q3
+VNDirect finfo	89	12510		4	3	2026-Q3
+VNDirect finfo	89	12580		4	3	2026-Q3
+VNDirect finfo	89	12610		3	3	2026-Q3
+VNDirect finfo	89	700031		3	3	2026-Q3
+VNDirect finfo	89	14149		4	3	2026-Q3
+VNDirect finfo	89	11580		3	3	2026-Q3
+VNDirect finfo	89	700026		3	3	2026-Q3
+VNDirect finfo	89	12110		4	3	2026-Q3
+VNDirect finfo	89	12190		4	3	2026-Q3
+VNDirect finfo	89	12210		3	3	2026-Q3
+VNDirect finfo	89	12230		4	3	2026-Q3
+VNDirect finfo	89	700035		4	3	2026-Q3
+VNDirect finfo	89	700034		4	3	2026-Q3
+VNDirect finfo	89	700024		4	3	2026-Q3
+VNDirect finfo	89	14300		2	3	2026-Q3
+VNDirect finfo	89	700023		4	3	2026-Q3
+VNDirect finfo	89	11320		4	3	2026-Q3
+VNDirect finfo	89	13210		3	3	2026-Q3
+VNDirect finfo	89	12630		3	3	2026-Q3
+VNDirect finfo	89	13150		3	3	2026-Q3
+VNDirect finfo	89	13160		3	3	2026-Q3
+VNDirect finfo	89	13170		3	3	2026-Q3
+VNDirect finfo	89	412320		4	3	2026-Q3
+VNDirect finfo	89	13310		3	3	2026-Q3
+VNDirect finfo	89	13320		3	3	2026-Q3
+VNDirect finfo	89	700004		5	3	2026-Q3
+VNDirect finfo	89	13330		3	3	2026-Q3
+VNDirect finfo	89	700002		4	3	2026-Q3
+VNDirect finfo	90	21900		1	3	2026-Q3
+VNDirect finfo	90	22051		2	3	2026-Q3
+VNDirect finfo	90	700052		2	3	2026-Q3
+VNDirect finfo	90	700055		2	3	2026-Q3
+VNDirect finfo	90	23900		1	3	2026-Q3
+VNDirect finfo	90	22052		2	3	2026-Q3
+VNDirect finfo	90	23800		1	3	2026-Q3
+VNDirect finfo	90	21000		1	3	2026-Q3
+VNDirect finfo	90	21090		1	3	2026-Q3
+VNDirect finfo	90	700054		2	3	2026-Q3
+VNDirect finfo	90	23200		1	3	2026-Q3
+VNDirect finfo	90	22200		1	3	2026-Q3
+VNDirect finfo	90	700066		2	3	2026-Q3
+VNDirect finfo	90	700068		2	3	2026-Q3
+VNDirect finfo	90	22500		1	3	2026-Q3
+VNDirect finfo	90	700070		2	3	2026-Q3
+VNDirect finfo	90	700077		1	3	2026-Q3
+VNDirect finfo	90	700076		1	3	2026-Q3
+VNDirect finfo	90	700040		3	3	2026-Q3
+VNDirect finfo	90	700039		2	3	2026-Q3
+VNDirect finfo	90	700078		1	3	2026-Q3
+VNDirect finfo	90	700042		3	3	2026-Q3
+VNDirect finfo	90	700041		3	3	2026-Q3
+VNDirect finfo	90	700071		2	3	2026-Q3
+VNDirect finfo	90	22110		1	3	2026-Q3
+VNDirect finfo	90	700069		2	3	2026-Q3
+VNDirect finfo	90	700073		2	3	2026-Q3
+VNDirect finfo	90	700072		2	3	2026-Q3
+VNDirect finfo	90	700043		2	3	2026-Q3
+VNDirect finfo	90	631243		2	3	2026-Q3
+VNDirect finfo	90	700086		1	3	2026-Q3
+VNDirect finfo	90	700045		2	3	2026-Q3
+VNDirect finfo	90	700085		2	3	2026-Q3
+VNDirect finfo	90	700047		3	3	2026-Q3
+VNDirect finfo	90	700053		2	3	2026-Q3
+VNDirect finfo	90	700048		3	3	2026-Q3
+VNDirect finfo	90	700050		2	3	2026-Q3
+VNDirect finfo	90	700080		1	3	2026-Q3
+VNDirect finfo	90	700079		1	3	2026-Q3
+VNDirect finfo	90	700082		1	3	2026-Q3
+VNDirect finfo	90	23003		1	3	2026-Q3
+VNDirect finfo	90	621150		2	3	2026-Q3
+VNDirect finfo	90	700056		2	3	2026-Q3
+VNDirect finfo	90	700059		2	3	2026-Q3
+VNDirect finfo	90	621190		2	3	2026-Q3
+VNDirect finfo	90	700060		2	3	2026-Q3
+VNDirect finfo	90	610085		2	3	2026-Q3
+VNDirect finfo	90	621160		2	3	2026-Q3
+VNDirect finfo	90	19100			3	2026-Q3
+VNDirect finfo	90	700065		2	3	2026-Q3
+VNDirect finfo	90	700064		2	3	2026-Q3
+VNDirect finfo	90	610083		2	3	2026-Q3
+VNDirect finfo	90	700058		2	3	2026-Q3
+VNDirect finfo	90	700061		2	3	2026-Q3
+VNDirect finfo	90	700497		2	3	2026-Q3
+VNDirect finfo	90	21500		1	3	2026-Q3
+VNDirect finfo	90	700062		3	3	2026-Q3
+VNDirect finfo	90	700074		2	3	2026-Q3
+VNDirect finfo	90	700046		2	3	2026-Q3
+VNDirect finfo	90	700049		3	3	2026-Q3
+VNDirect finfo	90	700051		2	3	2026-Q3
+VNDirect finfo	90	700081		1	3	2026-Q3
+VNDirect finfo	90	700084		2	3	2026-Q3
+VNDirect finfo	90	23001		1	3	2026-Q3
+VNDirect finfo	90	23000		2	3	2026-Q3
+VNDirect finfo	90	700057		2	3	2026-Q3
+VNDirect finfo	90	610084		2	3	2026-Q3
+VNDirect finfo	90	610082		2	3	2026-Q3
+VNDirect finfo	90	412522		2	3	2026-Q3
+VNDirect finfo	90	700044		2	3	2026-Q3
+VNDirect finfo	90	610086		2	3	2026-Q3
+VNDirect finfo	90	700083		1	3	2026-Q3
+VNDirect finfo	90	700087		1	3	2026-Q3
+VNDirect finfo	90	23300		1	3	2026-Q3
+VNDirect finfo	90	23500		2	3	2026-Q3
+VNDirect finfo	90	22509		2	3	2026-Q3
+VNDirect finfo	90	700063		2	3	2026-Q3
+VNDirect finfo	90	700075		1	3	2026-Q3
+VNDirect finfo	90	22070		1	3	2026-Q3
+VNDirect finfo	90	21001		1	3	2026-Q3
+VNDirect finfo	90	622100		1	3	2026-Q3
+VNDirect finfo	90	621110		2	3	2026-Q3
+VNDirect finfo	90	22900		1	3	2026-Q3
+VNDirect finfo	90	23100		1	3	2026-Q3
+VNDirect finfo	90	23110		1	3	2026-Q3
+VNDirect finfo	91	700189			3	2026-Q3
+VNDirect finfo	91	700188			3	2026-Q3
+VNDirect finfo	91	700094		1	3	2026-Q3
+VNDirect finfo	91	700093		1	3	2026-Q3
+VNDirect finfo	91	32200		1	3	2026-Q3
+VNDirect finfo	91	700092		1	3	2026-Q3
+VNDirect finfo	91	700124		1	3	2026-Q3
+VNDirect finfo	91	31160		1	3	2026-Q3
+VNDirect finfo	91	700090		1	3	2026-Q3
+VNDirect finfo	91	700123		1	3	2026-Q3
+VNDirect finfo	91	31170		1	3	2026-Q3
+VNDirect finfo	91	700126		1	3	2026-Q3
+VNDirect finfo	91	31180		1	3	2026-Q3
+VNDirect finfo	91	700125		1	3	2026-Q3
+VNDirect finfo	91	31190		1	3	2026-Q3
+VNDirect finfo	91	700498		1	3	2026-Q3
+VNDirect finfo	91	31200		1	3	2026-Q3
+VNDirect finfo	91	32000		0	3	2026-Q3
+VNDirect finfo	91	700089		1	3	2026-Q3
+VNDirect finfo	91	700088		0	3	2026-Q3
+VNDirect finfo	91	700130		1	3	2026-Q3
+VNDirect finfo	91	700172			3	2026-Q3
+VNDirect finfo	91	700171			3	2026-Q3
+VNDirect finfo	91	700166			3	2026-Q3
+VNDirect finfo	91	700169			3	2026-Q3
+VNDirect finfo	91	700182			3	2026-Q3
+VNDirect finfo	91	700173			3	2026-Q3
+VNDirect finfo	91	700145		2	3	2026-Q3
+VNDirect finfo	91	700143		2	3	2026-Q3
+VNDirect finfo	91	700148		1	3	2026-Q3
+VNDirect finfo	91	22509		1	3	2026-Q3
+VNDirect finfo	91	31100		1	3	2026-Q3
+VNDirect finfo	91	700155			3	2026-Q3
+VNDirect finfo	91	700151		1	3	2026-Q3
+VNDirect finfo	91	34000		0	3	2026-Q3
+VNDirect finfo	91	32600		1	3	2026-Q3
+VNDirect finfo	91	32700		1	3	2026-Q3
+VNDirect finfo	91	33100		1	3	2026-Q3
+VNDirect finfo	91	700097		1	3	2026-Q3
+VNDirect finfo	91	700099		1	3	2026-Q3
+VNDirect finfo	91	700118		1	3	2026-Q3
+VNDirect finfo	91	700113		1	3	2026-Q3
+VNDirect finfo	91	35000		0	3	2026-Q3
+VNDirect finfo	91	700281			3	2026-Q3
+VNDirect finfo	91	32300		1	3	2026-Q3
+VNDirect finfo	91	32400		1	3	2026-Q3
+VNDirect finfo	91	700091		1	3	2026-Q3
+VNDirect finfo	91	32500		1	3	2026-Q3
+VNDirect finfo	91	31111		1	3	2026-Q3
+VNDirect finfo	91	700105		1	3	2026-Q3
+VNDirect finfo	91	700104		1	3	2026-Q3
+VNDirect finfo	91	700101		1	3	2026-Q3
+VNDirect finfo	91	33500		1	3	2026-Q3
+VNDirect finfo	91	33300		1	3	2026-Q3
+VNDirect finfo	91	700133		1	3	2026-Q3
+VNDirect finfo	91	700499		2	3	2026-Q3
+VNDirect finfo	91	700192			3	2026-Q3
+VNDirect finfo	91	700191			3	2026-Q3
+VNDirect finfo	91	31140		1	3	2026-Q3
+VNDirect finfo	91	700190			3	2026-Q3
+VNDirect finfo	91	700187			3	2026-Q3
+VNDirect finfo	91	700186			3	2026-Q3
+VNDirect finfo	91	700153			3	2026-Q3
+VNDirect finfo	91	700121		1	3	2026-Q3
+VNDirect finfo	91	700128		1	3	2026-Q3
+VNDirect finfo	91	700127		1	3	2026-Q3
+VNDirect finfo	91	700129		1	3	2026-Q3
+VNDirect finfo	91	700170			3	2026-Q3
+VNDirect finfo	91	700162			3	2026-Q3
+VNDirect finfo	91	700183			3	2026-Q3
+VNDirect finfo	91	700176			3	2026-Q3
+VNDirect finfo	91	700144		2	3	2026-Q3
+VNDirect finfo	91	700147		2	3	2026-Q3
+VNDirect finfo	91	700119		1	3	2026-Q3
+VNDirect finfo	91	700160			3	2026-Q3
+VNDirect finfo	91	23810		0	3	2026-Q3
+VNDirect finfo	91	700158			3	2026-Q3
+VNDirect finfo	91	11120		1	3	2026-Q3
+VNDirect finfo	91	431100		1	3	2026-Q3
+VNDirect finfo	91	700159			3	2026-Q3
+VNDirect finfo	91	700107		1	3	2026-Q3
+VNDirect finfo	91	700106		1	3	2026-Q3
+VNDirect finfo	91	33000		0	3	2026-Q3
+VNDirect finfo	91	700136		1	3	2026-Q3
+VNDirect finfo	91	33200		1	3	2026-Q3
+VNDirect finfo	91	31130		1	3	2026-Q3
+VNDirect finfo	91	30000		0	3	2026-Q3
+VNDirect finfo	91	700122		1	3	2026-Q3
+VNDirect finfo	91	610006		1	3	2026-Q3
+VNDirect finfo	91	700167			3	2026-Q3
+VNDirect finfo	91	700168			3	2026-Q3
+VNDirect finfo	91	700163			3	2026-Q3
+VNDirect finfo	91	700165			3	2026-Q3
+VNDirect finfo	91	700164			3	2026-Q3
+VNDirect finfo	91	700181			3	2026-Q3
+VNDirect finfo	91	700180			3	2026-Q3
+VNDirect finfo	91	700146		2	3	2026-Q3
+VNDirect finfo	91	31110		1	3	2026-Q3
+VNDirect finfo	91	22515		1	3	2026-Q3
+VNDirect finfo	91	700161			3	2026-Q3
+VNDirect finfo	91	22230		1	3	2026-Q3
+VNDirect finfo	91	700152		2	3	2026-Q3
+VNDirect finfo	91	700154		1	3	2026-Q3
+VNDirect finfo	91	33400		1	3	2026-Q3
+VNDirect finfo	91	33600		1	3	2026-Q3
+VNDirect finfo	91	700103		0	3	2026-Q3
+VNDirect finfo	91	700134		1	3	2026-Q3
+VNDirect finfo	91	700117		1	3	2026-Q3
+VNDirect finfo	91	700112		1	3	2026-Q3
+VNDirect finfo	91	400770			3	2026-Q3
+VNDirect finfo	91	36000		0	3	2026-Q3
+VNDirect finfo	91	700399			3	2026-Q3
+VNDirect finfo	91	36100		1	3	2026-Q3
+VNDirect finfo	91	700110		1	3	2026-Q3
+VNDirect finfo	91	31150		1	3	2026-Q3
+VNDirect finfo	91	700185			3	2026-Q3
+VNDirect finfo	91	700184			3	2026-Q3
+VNDirect finfo	91	700096		1	3	2026-Q3
+VNDirect finfo	91	700095		1	3	2026-Q3
+VNDirect finfo	91	700177			3	2026-Q3
+VNDirect finfo	91	700178			3	2026-Q3
+VNDirect finfo	91	700179			3	2026-Q3
+VNDirect finfo	91	700174			3	2026-Q3
+VNDirect finfo	91	700175			3	2026-Q3
+VNDirect finfo	91	700150		1	3	2026-Q3
+VNDirect finfo	91	700120		1	3	2026-Q3
+VNDirect finfo	91	700149		2	3	2026-Q3
+VNDirect finfo	91	31120		0	3	2026-Q3
+VNDirect finfo	91	60000		1	3	2026-Q3
+VNDirect finfo	91	700156			3	2026-Q3
+VNDirect finfo	91	700157			3	2026-Q3
+VNDirect finfo	91	431400		1	3	2026-Q3
+VNDirect finfo	91	700102		1	3	2026-Q3
+VNDirect finfo	91	700135		1	3	2026-Q3
+VNDirect finfo	91	700137		2	3	2026-Q3
+VNDirect finfo	91	700098		1	3	2026-Q3
+VNDirect finfo	91	700131		1	3	2026-Q3
+VNDirect finfo	91	700100		1	3	2026-Q3
+VNDirect finfo	91	700132		1	3	2026-Q3
+VNDirect finfo	91	700138		2	3	2026-Q3
+VNDirect finfo	91	431280		2	3	2026-Q3
+VNDirect finfo	91	700116		1	3	2026-Q3
+VNDirect finfo	91	700115		0	3	2026-Q3
+VNDirect finfo	91	700111		1	3	2026-Q3
+VNDirect finfo	91	700114		1	3	2026-Q3
+VNDirect finfo	91	37000		0	3	2026-Q3
+VNDirect finfo	91	700109		1	3	2026-Q3
+VNDirect finfo	91	700108		1	3	2026-Q3
+VNDirect finfo	91	631253		2	3	2026-Q3
+VNDirect finfo	91	400760		1	3	2026-Q3
 
 Số dòng theo mã và báo cáo:
-ABB	101.0	1100	2024-Q1	2026-Q3
-ABB	102.0	275	2024-Q1	2026-Q3
-ABB	103.0	583	2024-Q1	2026-Q3
-ACB	101.0	1000	2024-Q1	2026-Q3
-ACB	102.0	257	2024-Q1	2026-Q3
-ACB	103.0	534	2024-Q1	2026-Q3
-ACV	1.0	1287	2024-Q2	2026-Q3
-ACV	2.0	253	2024-Q2	2026-Q3
-ACV	3.0	410	2024-Q2	2026-Q3
-BAB	101.0	1100	2024-Q1	2026-Q3
-BAB	102.0	275	2024-Q1	2026-Q3
-BAB	103.0	583	2024-Q1	2026-Q3
-BID	101.0	1100	2024-Q1	2026-Q3
-BID	102.0	275	2024-Q1	2026-Q3
-BID	103.0	583	2024-Q1	2026-Q3
-BSR	1.0	1365	2024-Q1	2026-Q3
-BSR	2.0	267	2024-Q1	2026-Q3
-BSR	3.0	436	2024-Q1	2026-Q3
-BVB	101.0	1185	2023-Q4	2026-Q3
-BVB	102.0	297	2023-Q4	2026-Q3
-BVB	103.0	636	2023-Q4	2026-Q3
-CTG	101.0	1018	2024-Q1	2026-Q3
-CTG	102.0	250	2024-Q1	2026-Q3
-CTG	103.0	533	2024-Q1	2026-Q3
-DMX	1.0	426	2026-Q1	2026-Q3
-DMX	2.0	156	2025-Q1	2026-Q3
-DMX	3.0	246	2025-Q1	2026-Q3
-EIB	101.0	1166	2023-Q4	2026-Q3
-EIB	102.0	292	2023-Q4	2026-Q3
-EIB	103.0	625	2023-Q4	2026-Q3
-FPT	1.0	1164	2024-Q3	2026-Q3
-FPT	2.0	228	2024-Q3	2026-Q3
-FPT	3.0	369	2024-Q3	2026-Q3
-GAS	1.0	1229	2024-Q2	2026-Q3
-GAS	2.0	247	2024-Q2	2026-Q3
-GAS	3.0	390	2024-Q2	2026-Q3
-GVR	1.0	1372	2024-Q1	2026-Q3
-GVR	2.0	263	2024-Q1	2026-Q3
-GVR	3.0	442	2024-Q1	2026-Q3
-HDB	101.0	1000	2024-Q1	2026-Q3
-HDB	102.0	250	2024-Q1	2026-Q3
-HDB	103.0	530	2024-Q1	2026-Q3
-HPG	1.0	1386	2024-Q1	2026-Q3
-HPG	2.0	269	2024-Q1	2026-Q3
-HPG	3.0	441	2024-Q1	2026-Q3
-HVN	1.0	1164	2024-Q3	2026-Q3
-HVN	2.0	228	2024-Q3	2026-Q3
-HVN	3.0	369	2024-Q3	2026-Q3
-KLB	101.0	1175	2023-Q4	2026-Q3
-KLB	102.0	293	2023-Q4	2026-Q3
-KLB	103.0	625	2023-Q4	2026-Q3
-KSF	1.0	1164	2024-Q3	2026-Q3
-KSF	2.0	228	2024-Q3	2026-Q3
-KSF	3.0	369	2024-Q3	2026-Q3
-LPB	101.0	1000	2024-Q1	2026-Q3
-LPB	102.0	250	2024-Q1	2026-Q3
-LPB	103.0	530	2024-Q1	2026-Q3
-MBB	101.0	1200	2023-Q4	2026-Q3
-MBB	102.0	300	2023-Q4	2026-Q3
-MBB	103.0	618	2023-Q4	2026-Q3
-MCH	1.0	1287	2024-Q2	2026-Q3
-MCH	2.0	253	2024-Q2	2026-Q3
-MCH	3.0	410	2024-Q2	2026-Q3
-MSB	101.0	1036	2024-Q1	2026-Q3
-MSB	102.0	260	2024-Q1	2026-Q3
-MSB	103.0	563	2024-Q1	2026-Q3
-MSN	1.0	1164	2024-Q3	2026-Q3
-MSN	2.0	228	2024-Q3	2026-Q3
-MSN	3.0	369	2024-Q3	2026-Q3
-MSR	1.0	1164	2024-Q3	2026-Q3
-MSR	2.0	228	2024-Q3	2026-Q3
-MSR	3.0	369	2024-Q3	2026-Q3
-MVN	1.0	1022	2024-Q3	2026-Q3
-MVN	2.0	190	2024-Q3	2026-Q3
-MVN	3.0	293	2024-Q4	2026-Q3
-MWG	1.0	1349	2024-Q1	2026-Q3
-MWG	2.0	266	2024-Q1	2026-Q3
-MWG	3.0	446	2024-Q1	2026-Q3
-NAB	101.0	1100	2024-Q1	2026-Q3
-NAB	102.0	275	2024-Q1	2026-Q3
-NAB	103.0	583	2024-Q1	2026-Q3
-NVB	101.0	1100	2024-Q1	2026-Q3
-NVB	102.0	275	2024-Q1	2026-Q3
-NVB	103.0	583	2024-Q1	2026-Q3
-OCB	101.0	1100	2024-Q1	2026-Q3
-OCB	102.0	275	2024-Q1	2026-Q3
-OCB	103.0	583	2024-Q1	2026-Q3
-PCB	101.0	1077	2024-Q1	2026-Q3
-PCB	102.0	259	2024-Q1	2026-Q3
-PCB	103.0	561	2024-Q1	2026-Q3
-PGB	101.0	1042	2023-Q4	2026-Q3
-PGB	102.0	256	2023-Q4	2026-Q3
-PGB	103.0	564	2023-Q4	2026-Q3
-SAB	1.0	2394	2022-Q1	2026-Q3
-SAB	2.0	478	2022-Q1	2026-Q3
-SAB	3.0	779	2022-Q1	2026-Q3
-SGB	101.0	1100	2024-Q1	2026-Q3
-SGB	102.0	275	2024-Q1	2026-Q3
-SGB	103.0	583	2024-Q1	2026-Q3
-SHB	101.0	1192	2023-Q4	2026-Q3
-SHB	102.0	298	2023-Q4	2026-Q3
-SHB	103.0	628	2023-Q4	2026-Q3
-SSB	101.0	1100	2024-Q1	2026-Q3
-SSB	102.0	275	2024-Q1	2026-Q3
-SSB	103.0	583	2024-Q1	2026-Q3
-SSI	89.0	3287	2022-Q1	2026-Q3
-SSI	90.0	1615	2022-Q1	2026-Q3
-SSI	91.0	2850	2022-Q1	2026-Q3
-STB	101.0	1100	2024-Q1	2026-Q3
-STB	102.0	275	2024-Q1	2026-Q3
-STB	103.0	583	2024-Q1	2026-Q3
-TCB	101.0	1000	2024-Q1	2026-Q3
-TCB	102.0	250	2024-Q1	2026-Q3
-TCB	103.0	530	2024-Q1	2026-Q3
-TCX	89.0	1384	2024-Q4	2026-Q3
-TCX	90.0	680	2024-Q4	2026-Q3
-TCX	91.0	1200	2024-Q4	2026-Q3
-TPB	101.0	1100	2024-Q1	2026-Q3
-TPB	102.0	275	2024-Q1	2026-Q3
-TPB	103.0	583	2024-Q1	2026-Q3
-VAB	101.0	1035	2024-Q1	2026-Q3
-VAB	102.0	260	2024-Q1	2026-Q3
-VAB	103.0	547	2024-Q1	2026-Q3
-VBB	101.0	1000	2024-Q1	2026-Q3
-VBB	102.0	250	2024-Q1	2026-Q3
-VBB	103.0	530	2024-Q1	2026-Q3
-VCB	101.0	1100	2024-Q1	2026-Q3
-VCB	102.0	275	2024-Q1	2026-Q3
-VCB	103.0	583	2024-Q1	2026-Q3
-VCK	89.0	1476	2024-Q3	2026-Q3
-VCK	90.0	765	2024-Q3	2026-Q3
-VCK	91.0	1307	2024-Q3	2026-Q3
-VGI	1.0	1363	2024-Q1	2026-Q3
-VGI	2.0	264	2024-Q1	2026-Q3
-VGI	3.0	443	2024-Q1	2026-Q3
-VHM	1.0	1420	2023-Q4	2026-Q3
-VHM	2.0	277	2024-Q1	2026-Q3
-VHM	3.0	438	2024-Q1	2026-Q3
-VIB	101.0	1100	2024-Q1	2026-Q3
-VIB	102.0	278	2023-Q4	2026-Q3
-VIB	103.0	583	2024-Q1	2026-Q3
-VIC	1.0	1397	2023-Q4	2026-Q3
-VIC	2.0	282	2023-Q4	2026-Q3
-VIC	3.0	457	2023-Q4	2026-Q3
-VJC	1.0	1089	2024-Q3	2026-Q3
-VJC	2.0	228	2024-Q3	2026-Q3
-VJC	3.0	336	2024-Q3	2026-Q3
-VNM	1.0	1287	2024-Q2	2026-Q3
-VNM	2.0	253	2024-Q2	2026-Q3
-VNM	3.0	410	2024-Q2	2026-Q3
-VPB	101.0	1100	2024-Q1	2026-Q3
-VPB	102.0	275	2024-Q1	2026-Q3
-VPB	103.0	583	2024-Q1	2026-Q3
-VPL	1.0	1161	2024-Q2	2026-Q3
-VPL	2.0	253	2024-Q2	2026-Q3
-VPL	3.0	410	2024-Q2	2026-Q3
-VRE	1.0	2394	2022-Q1	2026-Q3
-VRE	2.0	478	2022-Q1	2026-Q3
-VRE	3.0	738	2022-Q1	2026-Q3
+ABB	101	1100	2024-Q1	2026-Q3
+ABB	102	275	2024-Q1	2026-Q3
+ABB	103	583	2024-Q1	2026-Q3
+ACB	101	1000	2024-Q1	2026-Q3
+ACB	102	257	2024-Q1	2026-Q3
+ACB	103	534	2024-Q1	2026-Q3
+ACV	1	1287	2024-Q2	2026-Q3
+ACV	2	253	2024-Q2	2026-Q3
+ACV	3	410	2024-Q2	2026-Q3
+BAB	101	1100	2024-Q1	2026-Q3
+BAB	102	275	2024-Q1	2026-Q3
+BAB	103	583	2024-Q1	2026-Q3
+BID	101	1100	2024-Q1	2026-Q3
+BID	102	275	2024-Q1	2026-Q3
+BID	103	583	2024-Q1	2026-Q3
+BSR	1	1365	2024-Q1	2026-Q3
+BSR	2	267	2024-Q1	2026-Q3
+BSR	3	436	2024-Q1	2026-Q3
+BVB	101	1185	2023-Q4	2026-Q3
+BVB	102	297	2023-Q4	2026-Q3
+BVB	103	636	2023-Q4	2026-Q3
+CTG	101	1018	2024-Q1	2026-Q3
+CTG	102	250	2024-Q1	2026-Q3
+CTG	103	533	2024-Q1	2026-Q3
+DMX	1	426	2026-Q1	2026-Q3
+DMX	2	156	2025-Q1	2026-Q3
+DMX	3	246	2025-Q1	2026-Q3
+EIB	101	1166	2023-Q4	2026-Q3
+EIB	102	292	2023-Q4	2026-Q3
+EIB	103	625	2023-Q4	2026-Q3
+FPT	1	1164	2024-Q3	2026-Q3
+FPT	2	228	2024-Q3	2026-Q3
+FPT	3	369	2024-Q3	2026-Q3
+GAS	1	1229	2024-Q2	2026-Q3
+GAS	2	247	2024-Q2	2026-Q3
+GAS	3	390	2024-Q2	2026-Q3
+GVR	1	1372	2024-Q1	2026-Q3
+GVR	2	263	2024-Q1	2026-Q3
+GVR	3	442	2024-Q1	2026-Q3
+HDB	101	1000	2024-Q1	2026-Q3
+HDB	102	250	2024-Q1	2026-Q3
+HDB	103	530	2024-Q1	2026-Q3
+HPG	1	1386	2024-Q1	2026-Q3
+HPG	2	269	2024-Q1	2026-Q3
+HPG	3	441	2024-Q1	2026-Q3
+HVN	1	1164	2024-Q3	2026-Q3
+HVN	2	228	2024-Q3	2026-Q3
+HVN	3	369	2024-Q3	2026-Q3
+KLB	101	1175	2023-Q4	2026-Q3
+KLB	102	293	2023-Q4	2026-Q3
+KLB	103	625	2023-Q4	2026-Q3
+KSF	1	1164	2024-Q3	2026-Q3
+KSF	2	228	2024-Q3	2026-Q3
+KSF	3	369	2024-Q3	2026-Q3
+LPB	101	1000	2024-Q1	2026-Q3
+LPB	102	250	2024-Q1	2026-Q3
+LPB	103	530	2024-Q1	2026-Q3
+MBB	101	1200	2023-Q4	2026-Q3
+MBB	102	300	2023-Q4	2026-Q3
+MBB	103	618	2023-Q4	2026-Q3
+MCH	1	1287	2024-Q2	2026-Q3
+MCH	2	253	2024-Q2	2026-Q3
+MCH	3	410	2024-Q2	2026-Q3
+MSB	101	1036	2024-Q1	2026-Q3
+MSB	102	260	2024-Q1	2026-Q3
+MSB	103	563	2024-Q1	2026-Q3
+MSN	1	1164	2024-Q3	2026-Q3
+MSN	2	228	2024-Q3	2026-Q3
+MSN	3	369	2024-Q3	2026-Q3
+MSR	1	1164	2024-Q3	2026-Q3
+MSR	2	228	2024-Q3	2026-Q3
+MSR	3	369	2024-Q3	2026-Q3
+MVN	1	1022	2024-Q3	2026-Q3
+MVN	2	190	2024-Q3	2026-Q3
+MVN	3	293	2024-Q4	2026-Q3
+MWG	1	1349	2024-Q1	2026-Q3
+MWG	2	266	2024-Q1	2026-Q3
+MWG	3	446	2024-Q1	2026-Q3
+NAB	101	1100	2024-Q1	2026-Q3
+NAB	102	275	2024-Q1	2026-Q3
+NAB	103	583	2024-Q1	2026-Q3
+NVB	101	1100	2024-Q1	2026-Q3
+NVB	102	275	2024-Q1	2026-Q3
+NVB	103	583	2024-Q1	2026-Q3
+OCB	101	1100	2024-Q1	2026-Q3
+OCB	102	275	2024-Q1	2026-Q3
+OCB	103	583	2024-Q1	2026-Q3
+PCB	101	1100	2024-Q1	2026-Q3
+PCB	102	275	2024-Q1	2026-Q3
+PCB	103	583	2024-Q1	2026-Q3
+PGB	101	1042	2023-Q4	2026-Q3
+PGB	102	256	2023-Q4	2026-Q3
+PGB	103	564	2023-Q4	2026-Q3
+SAB	1	2394	2022-Q1	2026-Q3
+SAB	2	478	2022-Q1	2026-Q3
+SAB	3	779	2022-Q1	2026-Q3
+SGB	101	1100	2024-Q1	2026-Q3
+SGB	102	275	2024-Q1	2026-Q3
+SGB	103	583	2024-Q1	2026-Q3
+SHB	101	1181	2023-Q4	2026-Q3
+SHB	102	291	2023-Q4	2026-Q3
+SHB	103	625	2023-Q4	2026-Q3
+SSB	101	1075	2024-Q1	2026-Q3
+SSB	102	267	2024-Q1	2026-Q3
+SSB	103	576	2024-Q1	2026-Q3
+SSI	89	3287	2022-Q1	2026-Q3
+SSI	90	1615	2022-Q1	2026-Q3
+SSI	91	2850	2022-Q1	2026-Q3
+STB	101	1100	2024-Q1	2026-Q3
+STB	102	275	2024-Q1	2026-Q3
+STB	103	583	2024-Q1	2026-Q3
+TCB	101	1000	2024-Q1	2026-Q3
+TCB	102	250	2024-Q1	2026-Q3
+TCB	103	530	2024-Q1	2026-Q3
+TCX	89	1384	2024-Q4	2026-Q3
+TCX	90	680	2024-Q4	2026-Q3
+TCX	91	1200	2024-Q4	2026-Q3
+TPB	101	1100	2024-Q1	2026-Q3
+TPB	102	275	2024-Q1	2026-Q3
+TPB	103	583	2024-Q1	2026-Q3
+VAB	101	1030	2024-Q1	2026-Q3
+VAB	102	269	2024-Q1	2026-Q3
+VAB	103	543	2024-Q1	2026-Q3
+VBB	101	1000	2024-Q1	2026-Q3
+VBB	102	250	2024-Q1	2026-Q3
+VBB	103	530	2024-Q1	2026-Q3
+VCB	101	1100	2024-Q1	2026-Q3
+VCB	102	275	2024-Q1	2026-Q3
+VCB	103	583	2024-Q1	2026-Q3
+VCK	89	1476	2024-Q3	2026-Q3
+VCK	90	765	2024-Q3	2026-Q3
+VCK	91	1307	2024-Q3	2026-Q3
+VGI	1	1363	2024-Q1	2026-Q3
+VGI	2	264	2024-Q1	2026-Q3
+VGI	3	443	2024-Q1	2026-Q3
+VHM	1	1420	2023-Q4	2026-Q3
+VHM	2	277	2024-Q1	2026-Q3
+VHM	3	438	2024-Q1	2026-Q3
+VIB	101	1100	2024-Q1	2026-Q3
+VIB	102	278	2023-Q4	2026-Q3
+VIB	103	583	2024-Q1	2026-Q3
+VIC	1	1397	2023-Q4	2026-Q3
+VIC	2	282	2023-Q4	2026-Q3
+VIC	3	457	2023-Q4	2026-Q3
+VJC	1	1089	2024-Q3	2026-Q3
+VJC	2	228	2024-Q3	2026-Q3
+VJC	3	336	2024-Q3	2026-Q3
+VNM	1	1287	2024-Q2	2026-Q3
+VNM	2	253	2024-Q2	2026-Q3
+VNM	3	410	2024-Q2	2026-Q3
+VPB	101	1100	2024-Q1	2026-Q3
+VPB	102	275	2024-Q1	2026-Q3
+VPB	103	583	2024-Q1	2026-Q3
+VPL	1	1161	2024-Q2	2026-Q3
+VPL	2	253	2024-Q2	2026-Q3
+VPL	3	410	2024-Q2	2026-Q3
+VRE	1	2394	2022-Q1	2026-Q3
+VRE	2	478	2022-Q1	2026-Q3
+VRE	3	738	2022-Q1	2026-Q3

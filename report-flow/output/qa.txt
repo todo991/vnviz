@@ -2,18 +2,18 @@ Phiên mới nhất (giá): 2026-12-11
 Số mã có giá phiên mới nhất: 1516
 Số mã có khối ngoại phiên mới nhất: 1516
 Mã thiếu ngành: 1 / 1516
-Số ngân hàng: 28 BAB,NVB,ABB,PCB,SGB,PGB,MSB,ACB,BID,SHB,TCB,VAB,VCB,SSB,BVB,LPB,KLB,TPB,VBB,HDB,EIB,NAB,STB,VPB,MBB,CTG,OCB,VIB
+Số ngân hàng: 28 NVB,BAB,ABB,PCB,SGB,PGB,OCB,NAB,KLB,VBB,CTG,BVB,TCB,VPB,LPB,VCB,MSB,BID,VIB,SSB,MBB,HDB,ACB,STB,SHB,VAB,TPB,EIB
 Ngành cấp 2: ?; Bảo hiểm; Bất động sản; Công nghệ; Du lịch & Giải trí; Dầu khí; Dịch vụ bán lẻ; Dịch vụ tiện ích; Dịch vụ tài chính; Hàng hóa và dịch vụ công nghiệp; Hóa chất; Ngân hàng; Phương tiện truyền thông; Thực phẩm & Đồ uống; Tài nguyên; Viễn thông; Xây dựng & Vật liệu; Y tế; Ôtô & linh kiện phụ tùng; Đồ dùng cá nhân và đồ gia dụng
 
 Dòng tiền thị trường 5 phiên gần nhất (tỷ đ): ngày | GT khớp | NN ròng | A/D | KL tăng/giảm
-  2026-12-11 3,661 -115 247/369 0.67
+  2026-12-11 3,678 -119 250/364 0.97
   2026-12-10 7,643 -28 328/294 1.06
   2026-12-09 11,562 460 403/253 6.44
   2026-12-08 11,555 -2,170 207/447 0.18
   2026-12-07 8,625 178 320/367 0.54
 
 Chỉ số VNINDEX 5 phiên: ngày | đóng cửa | GT (tỷ) | tăng/giảm
-  2026-12-11 1667.28 8,069 95/189
+  2026-12-11 1666.79 8,096 97/187
   2026-12-10 1672.03 9,762 132/155
   2026-12-09 1671.98 14,372 201/108
   2026-12-08 1642.96 20,804 73/231
@@ -93,23 +93,23 @@ Vĩ mô (bản mới nhất mỗi chuỗi): chuỗi | kỳ | giá trị | ngày 
 
 Các bước chạy:
   D.vnd_fin_raw(53 mã) ok 115013 
-  D.vnd_fin_probe ok 20 
+  D.vnd_fin_probe ok 62 
   D.ratios_latest ok 21033 
   C.currency_api ok 16 
   C.vn_manual ok 14 
   C.fred.CPIAUCSL ok 13 
-  C.fred.PALLFNFINDEXM ok 12 
+  C.fred.DGS10 ok 272 
+  C.fred.DTWEXBGS ok 269 
+  C.fred.DCOILWTICO ok 272 
+  C.fred.DCOILBRENTEU ok 276 
   C.fred.PCOPPUSDM ok 12 
+  C.fred.PALLFNFINDEXM ok 12 
   B.foreign ok 50076 
   C.fred.DFF ok 399 
   C.fred.DFEDTARU ok 399 
   C.fred.DGS1 ok 272 
   C.fred.DGS2 ok 272 
   C.fred.DGS5 ok 272 
-  C.fred.DGS10 ok 272 
-  C.fred.DTWEXBGS ok 269 
-  C.fred.DCOILWTICO ok 272 
-  C.fred.DCOILBRENTEU ok 276 
-  A.prices ok 50076 
   A.indices ok 165 
+  A.prices ok 50076 
   A.securities ok 1516 
