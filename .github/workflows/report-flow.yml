@@ -1,6 +1,7 @@
 # Luồng thu thập dữ liệu cho report chứng khoán (bản thử).
 # Chạy khi đẩy code lên nhánh report-flow, hoặc chạy tay ở tab Actions.
-# Không xuất bản gì: kết quả (CSDL SQLite, report HTML) chỉ lưu thành artifact riêng tư của repo, giữ 14 ngày.
+# Không xuất bản gì: report HTML và file kiểm tra được ghi vào report-flow/output/ trên chính nhánh này;
+# CSDL SQLite lưu thành artifact riêng tư của repo, giữ 14 ngày.
 name: Report flow (thử)
 
 on:
@@ -14,7 +15,7 @@ on:
         default: "45"
 
 permissions:
-  contents: read
+  contents: write   # ghi report vào report-flow/output/ trên nhánh report-flow
 
 concurrency:
   group: report-flow
@@ -35,7 +36,18 @@ jobs:
         run: python report-flow/flow/run.py all --days "${{ github.event.inputs.days || '45' }}" --db report-flow/data/market.db
       - name: Dựng report
         run: python report-flow/flow/report.py --db report-flow/data/market.db --out report-flow/report
-      - name: Lưu kết quả (artifact riêng tư)
+      - name: Kiểm tra dữ liệu
+        run: python report-flow/flow/qa.py --db report-flow/data/market.db --out report-flow/output/qa.txt
+      - name: Ghi report vào nhánh report-flow
+        if: github.ref == 'refs/heads/report-flow'
+        run: |
+          cp report-flow/report/*.html report-flow/output/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add report-flow/output
+          git commit -m "Report flow: kết quả lượt chạy $(TZ=Asia/Ho_Chi_Minh date +'%d/%m/%Y %H:%M')" || echo "Không có thay đổi"
+          git push
+      - name: Lưu CSDL (artifact riêng tư)
         if: always()
         uses: actions/upload-artifact@v4
         with:
