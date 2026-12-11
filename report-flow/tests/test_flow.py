@@ -95,5 +95,32 @@ class T(unittest.TestCase):
         self.assertEqual(src_macro.month_end(2026, 2), dt.date(2026, 2, 28))
 
 
+
+class TestFinMap(unittest.TestCase):
+    def test_vnd_bank_and_corp_ttm(self):
+        import fin_map
+        import src_fin
+        raw = []
+        for i, p in enumerate(["2025-Q1", "2025-Q2", "2025-Q3", "2025-Q4", "2026-Q1"]):
+            for mt, code, v in [(101, 12700, 1000e9 + i * 10e9), (101, 14000, 100e9), (101, 412100, 600e9 + i * 10e9),
+                                (101, 412200, -10e9), (101, 413300, 700e9), (101, 411200, 20e9), (101, 412310, 100e9),
+                                (102, 421900, 7e9), (102, 421701, 9e9), (102, 22200, -3e9), (102, 23000, 4e9),
+                                (1, 12700, 50e9), (1, 14000, 20e9), (2, 21001, 10e9 + i * 1e9), (2, 23000, 1e9),
+                                (2, 23800, 1.3e9), (2, 22510, -0.2e9), (1, 13110, 5e9), (1, 11100, 2e9)]:
+                t = "BBB" if mt >= 100 else "CCC"
+                raw.append({"ticker": t, "statement": f"{mt}.0", "period": p, "item_key": f"{code}.0", "value": v})
+        items = fin_map.standardize(raw, {"BBB": 1e9})
+        get = {(r["ticker"], r["fiscal_year"], r["fiscal_q"], r["item"]): r["value"] for r in items}
+        self.assertEqual(get[("BBB", 2026, 1, "opex")], 3e9)
+        self.assertEqual(get[("CCC", 2026, 1, "ebit")], 1.5e9)
+        rat = {(r["ticker"], r["as_of"], r["ratio"]): r["value"]
+               for r in src_fin.ratios_from_items(items, {"BBB": 20000}, {"BBB"})}
+        ea_now, ea_ago = 20e9 + 640e9 + 100e9, 20e9 + 600e9 + 100e9
+        self.assertAlmostEqual(rat[("BBB", "2026-03-31", "nim")], 28e9 / ((ea_now + ea_ago) / 2))
+        self.assertAlmostEqual(rat[("BBB", "2026-03-31", "cir")], 3 / 9)
+        self.assertAlmostEqual(rat[("BBB", "2026-03-31", "credit_yoy")], 640 / 600 - 1)
+        self.assertAlmostEqual(rat[("CCC", "2026-03-31", "revenue_yoy")], 14 / 10 - 1)
+        self.assertAlmostEqual(rat[("CCC", "2026-03-31", "roe")], 4e9 / 20e9)
+
 if __name__ == "__main__":
     unittest.main()

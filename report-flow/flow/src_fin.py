@@ -96,23 +96,45 @@ def compute(cur, prev=None, prev_year=None, annualize=1, price=None, is_bank=Fal
     return {k: v for k, v in r.items() if v is not None}
 
 
+FLOW_ITEMS = ("revenue", "gross_profit", "ebit", "ebitda", "net_income", "cfo", "cfi", "cff", "capex",
+              "nii", "toi", "opex", "provision")
+
+
+def _prev_q(y, q, n=1):
+    i = y * 4 + (q - 1) - n
+    return i // 4, i % 4 + 1
+
+
 def ratios_from_items(items, prices=None, banks=()):
-    """items: các dòng fact_fin_item. Trả về dòng fact_fin_ratio (method=computed)."""
+    """items: các dòng fact_fin_item. Trả về dòng fact_fin_ratio (method=computed).
+    Số quý: dòng KQKD/LCTT lấy tổng 4 quý gần nhất (TTM) khi đủ 4 quý liên tiếp, nếu không thì nhân 4.
+    Tăng trưởng doanh thu, lợi nhuận: so quý cùng kỳ năm trước. Số dư bình quân: kỳ này và cùng kỳ năm trước."""
     by = {}
     for it in items:
         key = (it["ticker"], it["period_type"], it["fiscal_year"], it["fiscal_q"])
         by.setdefault(key, {"period_end": it.get("period_end"), "v": {}})["v"][it["item"]] = it["value"]
     out = []
     for (t, pt, y, q), rec in sorted(by.items()):
-        if pt == "Q":
-            prev_key = (t, pt, y, q - 1) if q > 1 else (t, pt, y - 1, 4)
-            ann = 4
-        else:
-            prev_key, ann = (t, pt, y - 1, 0), 1
-        prev = by.get(prev_key, {}).get("v")
+        cur = rec["v"]
         py = by.get((t, pt, y - 1, q), {}).get("v")
+        if pt == "Q":
+            quarters = [by.get((t, pt) + _prev_q(y, q, n), {}).get("v") for n in range(4)]
+            if all(quarters):
+                cur = dict(cur)
+                for k in FLOW_ITEMS:
+                    if all(qv.get(k) is not None for qv in quarters):
+                        cur[k] = sum(qv[k] for qv in quarters)
+                ann = 1
+            else:
+                ann = 4
+            prev = py   # bình quân số dư đầu và cuối 12 tháng
+        else:
+            prev, ann = by.get((t, pt, y - 1, 0), {}).get("v"), 1
         price = (prices or {}).get(t)
-        res = compute(rec["v"], prev, py, ann, price, is_bank=t in banks)
+        res = compute(cur, prev, None, ann, price, is_bank=t in banks)
+        if py:   # tăng trưởng theo quý cùng kỳ (doanh thu, LN) và số dư (tài sản, tín dụng, huy động)
+            g = compute(rec["v"], None, py, 1, None, is_bank=t in banks)
+            res.update({k: v for k, v in g.items() if k.endswith("_yoy")})
         as_of = rec["period_end"] or (f"{y}-12-31" if pt == "Y" else f"{y}-Q{q}")
         for k, v in res.items():
             out.append({"ticker": t, "as_of": as_of, "period_type": pt, "ratio": k, "value": v, "method": "computed"})

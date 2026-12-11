@@ -282,20 +282,48 @@ def build(con):
         S.append(table(["Mã", "Vốn hoá (nghìn tỷ)", "P/E", "P/B", "ROE TTM", "ROA TTM", "EPS TTM (đ)", "Sở hữu NN"],
                        rows, num_cols=(1, 2, 3, 4, 5, 6, 7)))
         S.append("<p class='muted'>ROE/ROA: bình quân 5 quý theo cách tính của nguồn. Kiểm lại đơn vị (tỷ lệ hay %) sau lượt chạy đầu.</p>")
-    comp = q(con, "SELECT * FROM fact_fin_ratio WHERE method='computed' ORDER BY ticker, as_of")
+    comp = q(con, "SELECT ticker, as_of, ratio, value FROM fact_fin_ratio WHERE method='computed'")
     if comp:
         by = {}
         for r in comp:
-            by.setdefault((r["ticker"], r["as_of"]), {})[r["ratio"]] = r["value"]
-        keys = ["nim", "cir", "ldr", "casa", "npl", "coverage", "credit_yoy", "deposit_yoy", "roe", "roa"]
-        S.append("<h3>Chỉ số ngân hàng tự tính từ BCTC</h3>")
-        S.append(table(["Mã", "Kỳ"] + [k.upper() for k in keys],
-                       [[t, a] + [pct(v.get(k) * 100, 2, sign=False) if v.get(k) is not None else "–" for k in keys]
-                        for (t, a), v in by.items()], num_cols=tuple(range(2, 2 + len(keys)))))
+            by.setdefault(r["ticker"], {}).setdefault(r["as_of"], {})[r["ratio"]] = r["value"]
+        latest = {t: (max(d), d[max(d)]) for t, d in by.items()}
+        P = lambda v, d=1: pct(v * 100, d, sign=False) if v is not None else "–"  # noqa: E731
+        G = lambda v: pct(v * 100, 1) if v is not None else "–"  # noqa: E731
+        bank_set = set(banks)
+        brows = []
+        for t, (a, v) in latest.items():
+            if t in bank_set and v.get("nim") is not None:
+                brows.append([t, a[:7], P(v.get("nim"), 2), P(v.get("cir")), P(v.get("ldr")), G(v.get("credit_yoy")),
+                              G(v.get("deposit_yoy")), G(v.get("net_income_yoy")), P(v.get("roe")), P(v.get("roa"), 2)])
+        if brows:
+            brows.sort(key=lambda r: r[0])
+            S.append("<h3>Ngân hàng: chỉ số tự tính từ BCTC quý gần nhất</h3>")
+            S.append(table(["Mã", "Kỳ", "NIM", "CIR", "Cho vay/Tiền gửi KH", "Tín dụng YoY", "Huy động YoY",
+                            "LNST quý YoY", "ROE", "ROA"], brows, num_cols=tuple(range(2, 10))))
+            S.append("<p class='muted'>NIM, ROE, ROA dùng thu nhập 4 quý gần nhất và số dư bình quân đầu và cuối 12 tháng. "
+                     "Tài sản sinh lãi gồm tiền gửi NHNN, tiền gửi và cho vay TCTD, chứng khoán kinh doanh và đầu tư, cho vay KH gộp, mua nợ. "
+                     "Cho vay/Tiền gửi KH là tỷ lệ thô từ bảng cân đối, không phải LDR theo quy định. "
+                     "CASA, nợ xấu và bao phủ nợ xấu nằm trong thuyết minh BCTC, nguồn này chưa có.</p>")
+        crows = []
+        cap = {t: v.get("market_cap") or 0 for t, v in rat.items()}
+        for t, (a, v) in sorted(latest.items(), key=lambda kv: -cap.get(kv[0], 0)):
+            if t in bank_set or v.get("revenue_yoy") is None and v.get("roe") is None:
+                continue
+            crows.append([t, a[:7], G(v.get("revenue_yoy")), G(v.get("net_income_yoy")), P(v.get("gross_margin")),
+                          P(v.get("roe")), num(v.get("de"), 2), num((v.get("net_debt") or 0) / 1e9, 0) if v.get("net_debt") is not None else "–",
+                          num((v.get("fcf") or 0) / 1e9, 0) if v.get("fcf") is not None else "–",
+                          num(v.get("ev_ebitda"), 1)])
+        if crows:
+            S.append("<h3>Doanh nghiệp vốn hoá lớn: chỉ số tự tính từ BCTC quý gần nhất</h3>")
+            S.append(table(["Mã", "Kỳ", "Doanh thu quý YoY", "LNST quý YoY", "Biên gộp TTM", "ROE", "Vay/VCSH",
+                            "Nợ vay ròng (tỷ)", "FCF TTM (tỷ)", "EV/EBITDA"], crows[:30], num_cols=tuple(range(2, 10))))
+            S.append("<p class='muted'>Nợ vay ròng = vay ngắn và dài hạn trừ tiền và đầu tư tài chính ngắn hạn. "
+                     "FCF = lưu chuyển tiền từ kinh doanh trừ mua sắm TSCĐ, 4 quý. Công ty chứng khoán và bảo hiểm dùng mẫu BCTC khác, chưa chuẩn hoá.</p>")
     else:
-        S.append("<p class='muted'>Chưa nạp BCTC chi tiết, nên NIM, CASA, CIR, NPL, LDR, bao phủ nợ xấu chưa tính được. "
+        S.append("<p class='muted'>Chưa nạp BCTC chi tiết, nên NIM, CIR, ROE tự tính chưa có. "
                  "Công thức đã có sẵn trong flow/src_fin.py.</p>")
-        notes.append("BCTC chi tiết chưa có nguồn tự động.")
+        notes.append("BCTC chi tiết chưa có.")
 
     # ===== Phụ lục =====
     runs = q(con, "SELECT job, status, rows, message, finished_at FROM etl_run WHERE run_id=(SELECT run_id FROM etl_run ORDER BY finished_at DESC LIMIT 1)")

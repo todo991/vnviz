@@ -38,6 +38,15 @@ def main():
     for r in q("SELECT ticker, ratio, value, as_of FROM fact_fin_ratio WHERE ticker IN ('VCB','FPT','HPG') AND method='source' "
                "ORDER BY ticker, ratio"):
         p(" ", r[0], r[1], r[2], r[3])
+    p("\nBCTC chuẩn hoá: số mã, kỳ đầu, kỳ cuối:", *q("SELECT COUNT(DISTINCT ticker), MIN(period_end), MAX(period_end) FROM fact_fin_item")[0])
+    p("Chỉ tiêu chuẩn VCB, TCB, FPT, HPG kỳ mới nhất (tỷ đ):")
+    for r in q("SELECT ticker, period_end, item, value/1e9 FROM fact_fin_item f WHERE ticker IN ('VCB','TCB','FPT','HPG') "
+               "AND period_end=(SELECT MAX(period_end) FROM fact_fin_item WHERE ticker=f.ticker) ORDER BY ticker, item"):
+        p(" ", r[0], r[1], r[2], f"{r[3]:,.1f}")
+    p("Chỉ số tự tính, kỳ mới nhất:")
+    for r in q("SELECT ticker, as_of, ratio, value FROM fact_fin_ratio f WHERE method='computed' AND ticker IN ('VCB','TCB','MBB','FPT','HPG') "
+               "AND as_of=(SELECT MAX(as_of) FROM fact_fin_ratio WHERE ticker=f.ticker AND method='computed') ORDER BY ticker, ratio"):
+        p(" ", r[0], r[1], r[2], round(r[3], 4))
     p("\nVĩ mô (bản mới nhất mỗi chuỗi): chuỗi | kỳ | giá trị | ngày công bố")
     for r in q("SELECT series_id, MAX(period_date), value, release_date FROM v_macro_latest GROUP BY series_id ORDER BY series_id"):
         p(" ", r[0], r[1], r[2], r[3])

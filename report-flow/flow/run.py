@@ -13,6 +13,7 @@ import uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import db  # noqa: E402
+import fin_map  # noqa: E402
 import src_fin  # noqa: E402
 import src_macro  # noqa: E402
 import src_vnd_fin  # noqa: E402
@@ -58,6 +59,12 @@ def run_ratios_latest(con, run_id):
 
 
 def run_fin(con, run_id):
+    raw = [dict(r) for r in con.execute("SELECT * FROM fact_fin_raw WHERE source=?", (src_vnd_fin.SOURCE,))]
+    if raw:
+        shares = {r[0]: r[1] for r in con.execute(
+            "SELECT ticker, value FROM fact_fin_ratio WHERE ratio='shares_out' AND method='source'")}
+        step(con, run_id, "D.fin_items_vndirect",
+             lambda: db.upsert(con, "fact_fin_item", fin_map.standardize(raw, shares), src_vnd_fin.SOURCE))
     items = src_fin.load_csv()
     if items:
         step(con, run_id, "D.fin_items_manual", lambda: db.upsert(con, "fact_fin_item", items))
