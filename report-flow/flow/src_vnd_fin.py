@@ -83,7 +83,7 @@ def load(codes, since="2022-01-01", batch=10, pause=0.3, log=print):
             mt = int(float(r["modelType"])) if r.get("modelType") is not None else None
             if mt is not None and mt not in names:
                 try:
-                    names[mt] = {_ikey(m.get("itemCode")): (m.get("itemName") or m.get("itemNameVi") or m.get("name"),
+                    names[mt] = {_ikey(m.get("itemCode")): (m.get("itemVnName") or m.get("itemEnName"),
                                                              m.get("displayLevel")) for m in models(mt, r["code"])}
                 except Exception as e:  # noqa: BLE001
                     names[mt] = {}
@@ -118,6 +118,12 @@ def probe(out_path, codes=("VCB", "FPT")):
             lines.append(f"== {code}: HTTP {e.code} {e.read()[:300]!r}")
         except Exception as e:  # noqa: BLE001
             lines.append(f"== {code}: LỖI {type(e).__name__}: {e}")
+    # Danh mục đầy đủ chỉ tiêu của các mô hình hay gặp (doanh nghiệp, ngân hàng, chứng khoán, bảo hiểm)
+    for mt in (1, 2, 3, 101, 102, 103):
+        ms = models(mt, codes[0])
+        lines.append(f"\n## Mô hình {mt}: {ms[0].get('modelVnDesc') if ms else ''} ({len(ms)} chỉ tiêu)")
+        for m in ms:
+            lines.append(f"{_ikey(m.get('itemCode'))}\t{m.get('displayLevel')}\t{m.get('itemVnName')}\t{m.get('companyForm')}\t{m.get('note')}")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     return len(lines)
