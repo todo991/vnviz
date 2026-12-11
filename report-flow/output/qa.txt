@@ -227,26 +227,26 @@ Vĩ mô (bản mới nhất mỗi chuỗi): chuỗi | kỳ | giá trị | ngày 
   VN_USDVND_MKT 2026-12-09 26091.9 2026-12-10
 
 Các bước chạy:
-  D.fin_items_vndirect ok 8391 
-  D.ratios_computed ok 6583 
+  D.fin_items_vndirect ok 8385 
+  D.ratios_computed ok 6573 
   D.vnd_fin_raw(53 mã) ok 115013 
   D.vnd_fin_probe ok 485 
   D.ratios_latest ok 21033 
   C.currency_api ok 16 
   C.vn_manual ok 14 
-  C.fred.DCOILBRENTEU ok 276 
-  C.fred.PCOPPUSDM ok 12 
   C.fred.PALLFNFINDEXM ok 12 
   C.fred.CPIAUCSL ok 13 
-  C.fred.DFEDTARU ok 399 
-  C.fred.DGS1 ok 272 
   C.fred.DGS2 ok 272 
   C.fred.DGS5 ok 272 
   C.fred.DGS10 ok 272 
   C.fred.DTWEXBGS ok 269 
   C.fred.DCOILWTICO ok 272 
+  C.fred.DCOILBRENTEU ok 276 
+  C.fred.PCOPPUSDM ok 12 
   B.foreign ok 50076 
   C.fred.DFF ok 399 
+  C.fred.DFEDTARU ok 399 
+  C.fred.DGS1 ok 272 
   A.indices ok 165 
   A.prices ok 50076 
   A.securities ok 1516 
