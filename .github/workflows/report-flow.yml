@@ -35,7 +35,9 @@ jobs:
         continue-on-error: true
         run: |
           python -m pip install -U pip
-          python -m pip install -U --extra-index-url https://vnstocks.com/api/packages vnstock
+          python -m pip index versions vnstock --extra-index-url https://vnstocks.com/api/packages || true
+          # Bản 6 bắt buộc khoá tài khoản (FHSC_API_KEY) cho BCTC; bản 5 đọc nguồn KBS không cần khoá.
+          python -m pip install -U --extra-index-url https://vnstocks.com/api/packages "vnstock<6"
           python -c "import vnstock; print('vnstock', getattr(vnstock, '__version__', '?'))"
       - name: Kiểm thử không cần mạng
         run: python -m unittest discover -s report-flow/tests -v

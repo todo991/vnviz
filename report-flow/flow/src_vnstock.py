@@ -43,7 +43,22 @@ def _strategies(fn):
             raise AttributeError(f"không có hàm {names}")
         return (f"Vnstock.stock(source={src}).finance.{fn}", call)
 
-    return [unified("fhsc"), unified("kbs"), unified(None), legacy("KBS"), legacy("VCI"), legacy("TCBS")]
+    def v5(src):
+        def call(sym, period):
+            from vnstock import Fundamental
+            eq = Fundamental().equity
+            for n in names:
+                if hasattr(eq, n):
+                    kw = {"symbol": sym, "period": period}
+                    if src:
+                        kw["source"] = src
+                    return getattr(eq, n)(**kw)
+            raise AttributeError(f"không có hàm {names}")
+        return (f"Fundamental().equity.{fn}(symbol, source={src})", call)
+
+    # Bản 6 cần khoá FHSC; bản 5 đọc KBS không cần khoá. Thử cách của bản 5 trước.
+    return [v5(None), v5("kbs"), v5("KBS"), unified("kbs"), unified("KBS"),
+            legacy("KBS"), legacy("VCI"), unified("fhsc")]
 
 
 def fetch_df(sym, stmt, period="quarter"):
