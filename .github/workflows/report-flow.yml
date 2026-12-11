@@ -24,16 +24,23 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Cài vnstock (lấy BCTC)
+        # vnstock không còn trên PyPI; tác giả phát hành qua kho riêng vnstocks.com. Lỗi cài thì luồng vẫn chạy, chỉ thiếu BCTC.
+        continue-on-error: true
+        run: |
+          python -m pip install -U pip
+          python -m pip install -U --extra-index-url https://vnstocks.com/api/packages vnstock
+          python -c "import vnstock; print('vnstock', getattr(vnstock, '__version__', '?'))"
       - name: Kiểm thử không cần mạng
         run: python -m unittest discover -s report-flow/tests -v
       - name: Thu thập dữ liệu
-        run: python report-flow/flow/run.py all --days "${{ github.event.inputs.days || '45' }}" --db report-flow/data/market.db
+        run: python report-flow/flow/run.py all --days "${{ github.event.inputs.days || '45' }}" --db report-flow/data/market.db --out-dir report-flow/output
       - name: Dựng report
         run: python report-flow/flow/report.py --db report-flow/data/market.db --out report-flow/report
       - name: Kiểm tra dữ liệu

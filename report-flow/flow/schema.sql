@@ -195,3 +195,16 @@ CREATE TABLE IF NOT EXISTS etl_run (
   status      TEXT,
   message     TEXT
 );
+
+-- BCTC dạng thô từ vnstock: giữ nguyên tên chỉ tiêu của nguồn để đối chiếu, rồi mới chuẩn hoá sang fact_fin_item.
+CREATE TABLE IF NOT EXISTS fact_fin_raw (
+  ticker      TEXT NOT NULL,
+  statement   TEXT NOT NULL,       -- BS / IS / CF / RATIO
+  period      TEXT NOT NULL,       -- '2025' hoặc '2025-Q4'
+  item_key    TEXT NOT NULL,       -- id/line_code của nguồn, hoặc tên cột
+  item_name   TEXT,
+  level       INTEGER,
+  value       REAL,
+  source TEXT, ingested_at TEXT,
+  PRIMARY KEY (ticker, statement, period, item_key)
+);

@@ -50,10 +50,13 @@ def run_market(con, run_id, days):
     step(con, run_id, "B.foreign", lambda: sum(db.upsert(con, "fact_foreign_daily", vnd.foreign(a, b), S) for a, b in chunks()))
 
 
-def run_fin(con, run_id):
+def run_ratios_latest(con, run_id):
     codes = [r[0] for r in con.execute("SELECT ticker FROM dim_security WHERE listed=1 ORDER BY ticker")]
     if codes:
         step(con, run_id, "D.ratios_latest", lambda: db.upsert(con, "fact_fin_ratio", vnd.ratios_latest(codes), vnd.SOURCE))
+
+
+def run_fin(con, run_id):
     items = src_fin.load_csv()
     if items:
         step(con, run_id, "D.fin_items_manual", lambda: db.upsert(con, "fact_fin_item", items))
@@ -64,6 +67,41 @@ def run_fin(con, run_id):
             "SELECT ticker, close FROM fact_price_daily p WHERE trade_date=(SELECT MAX(trade_date) FROM fact_price_daily)")}
         step(con, run_id, "D.ratios_computed",
              lambda: db.upsert(con, "fact_fin_ratio", src_fin.ratios_from_items(all_items, last, banks), "computed"))
+
+
+def fin_universe(con, n_top):
+    banks = [r[0] for r in con.execute("SELECT ticker FROM dim_security WHERE is_bank=1 ORDER BY ticker")]
+    top = [r[0] for r in con.execute(
+        "SELECT ticker FROM fact_fin_ratio WHERE ratio='market_cap' AND value IS NOT NULL "
+        "GROUP BY ticker ORDER BY MAX(value) DESC LIMIT ?", (n_top,))]
+    return list(dict.fromkeys(banks + top))
+
+
+def run_vnstock(con, run_id, out_dir, n_top):
+    """BCTC theo quý từ vnstock, chỉ chạy khi thư viện đã được cài (trên workflow)."""
+    try:
+        import src_vnstock as vs
+        ver = vs.version()
+    except Exception as e:  # noqa: BLE001
+        print(f"[bỏ qua] D.vnstock: chưa cài vnstock ({e})")
+        return
+    print(f"vnstock {ver}")
+    os.makedirs(out_dir, exist_ok=True)
+    step(con, run_id, "D.vnstock_probe", lambda: vs.probe(["VCB", "FPT"], os.path.join(out_dir, "vnstock_probe.txt")))
+    syms = fin_universe(con, n_top)
+    step(con, run_id, f"D.vnstock_raw({len(syms)} mã)",
+         lambda: db.upsert(con, "fact_fin_raw", vs.fetch(syms), f"vnstock {ver}"))
+    cat = con.execute(
+        "SELECT statement, item_key, item_name, MIN(level), COUNT(DISTINCT ticker), MAX(period) "
+        "FROM fact_fin_raw GROUP BY statement, item_key, item_name ORDER BY statement, MIN(rowid)").fetchall()
+    with open(os.path.join(out_dir, "fin_items_catalog.txt"), "w", encoding="utf-8") as f:
+        f.write("statement\titem_key\titem_name\tlevel\tso_ma\tky_moi_nhat\n")
+        for r in cat:
+            f.write("\t".join("" if x is None else str(x) for x in r) + "\n")
+        f.write("\nSố dòng theo mã và báo cáo:\n")
+        for r in con.execute("SELECT ticker, statement, COUNT(*), MIN(period), MAX(period) FROM fact_fin_raw "
+                             "GROUP BY ticker, statement ORDER BY ticker, statement"):
+            f.write("\t".join(str(x) for x in r) + "\n")
 
 
 def run_macro(con, run_id, days):
@@ -83,6 +121,8 @@ def main():
     ap.add_argument("job", nargs="?", default="all", choices=["all", "market", "macro", "fin"])
     ap.add_argument("--days", type=int, default=60, help="số ngày lịch sử cho dữ liệu thị trường")
     ap.add_argument("--db", default=None)
+    ap.add_argument("--out-dir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "output"))
+    ap.add_argument("--fin-top", type=int, default=40, help="số mã vốn hoá lớn nhất lấy BCTC, ngoài các ngân hàng")
     a = ap.parse_args()
     con = db.connect(a.db)
     run_id = dt.datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:4]
@@ -91,6 +131,8 @@ def main():
     if a.job in ("all", "macro"):
         run_macro(con, run_id, a.days)
     if a.job in ("all", "fin"):
+        run_ratios_latest(con, run_id)
+        run_vnstock(con, run_id, a.out_dir, a.fin_top)
         run_fin(con, run_id)
     bad = con.execute("SELECT COUNT(*) FROM etl_run WHERE run_id=? AND status='error'", (run_id,)).fetchone()[0]
     print(f"Xong lượt {run_id}. Số bước lỗi: {bad}")
