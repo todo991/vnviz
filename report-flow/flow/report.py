@@ -281,7 +281,7 @@ def build(con):
         S.append("<h3>Ngân hàng niêm yết: chỉ số nguồn tính sẵn</h3>")
         S.append(table(["Mã", "Vốn hoá (nghìn tỷ)", "P/E", "P/B", "ROE TTM", "ROA TTM", "EPS TTM (đ)", "Sở hữu NN"],
                        rows, num_cols=(1, 2, 3, 4, 5, 6, 7)))
-        S.append("<p class='muted'>ROE/ROA: bình quân 5 quý theo cách tính của nguồn. Kiểm lại đơn vị (tỷ lệ hay %) sau lượt chạy đầu.</p>")
+        S.append("<p class='muted'>ROE/ROA: bình quân 5 quý theo cách tính của nguồn.</p>")
     comp = q(con, "SELECT ticker, as_of, ratio, value FROM fact_fin_ratio WHERE method='computed'")
     if comp:
         by = {}
