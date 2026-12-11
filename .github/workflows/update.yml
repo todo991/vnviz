@@ -64,14 +64,6 @@ jobs:
           rsync -a --exclude raw data _site/
           cp dist/vnviz-dashboard.html _site/
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - name: Xuất bản GitHub Pages
-        id: deploy
-        uses: actions/deploy-pages@v4
-
       # Một bản phát hành "du-lieu-moi-nhat" luôn giữ CSV mới nhất; đầu mỗi tháng thêm một bản lưu theo tháng.
       - name: Tải CSV lên Releases
         env:
@@ -86,3 +78,11 @@ jobs:
           tag="du-lieu-$(TZ=Asia/Ho_Chi_Minh date +%Y-%m)"
           gh release view "$tag" >/dev/null 2>&1 || \
             gh release create "$tag" $files --title "Dữ liệu tháng $(TZ=Asia/Ho_Chi_Minh date +%m/%Y)" --notes "Bản lưu đầu tháng, cập nhật ngày $day."
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Xuất bản GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
