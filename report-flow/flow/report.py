@@ -156,6 +156,14 @@ def build(con):
     mk = q(con, "SELECT * FROM v_flow_market_daily ORDER BY trade_date")
     if mk:
         last = mk[-1]
+        pd = q(con, "SELECT trade_date, SUM(net_val) net, COUNT(*) n FROM fact_prop_daily GROUP BY trade_date ORDER BY trade_date")
+        if pd:
+            p5, p20 = sum(r["net"] for r in pd[-5:]), sum(r["net"] for r in pd[-20:])
+            lab = "Tự doanh mua ròng (tỷ đ)" + ("" if pd[-1]["trade_date"] == last["trade_date"]
+                                                else f", phiên có số gần nhất {vdate(pd[-1]['trade_date'])}")
+            prop_row = [lab, (ty(pd[-1]["net"]), cls(pd[-1]["net"])), (ty(p5), cls(p5)), (ty(p20), cls(p20))]
+        else:
+            prop_row = ["Tự doanh mua ròng (tỷ đ)", "chưa có số", "", ""]
         f5 = sum(r["foreign_net"] for r in mk[-5:])
         f20 = sum(r["foreign_net"] for r in mk[-20:])
         S.append(table(["Chỉ tiêu (toàn bộ cổ phiếu 3 sàn)", "Phiên " + vdate(last["trade_date"]), "5 phiên", "20 phiên"], [
@@ -164,7 +172,7 @@ def build(con):
             ["Mua ròng / GT khớp", pct(last["foreign_net_to_mkt"] * 100 if last["foreign_net_to_mkt"] is not None else None),
              pct(f5 / sum(r["mkt_value"] for r in mk[-5:]) * 100), pct(f20 / sum(r["mkt_value"] for r in mk[-20:]) * 100)],
             ["Tỷ trọng giao dịch khối ngoại", pct((last["foreign_participation"] or 0) * 100, sign=False), "", ""],
-            ["Tự doanh mua ròng (tỷ đ)", "chưa có nguồn" if not last["prop_net"] else ty(last["prop_net"]), "", ""],
+            prop_row,
             ["Số mã tăng / giảm (A/D)", f"{last['advances']}/{last['declines']} ({num(last['ad_ratio'])})", "", ""],
             ["KL mã tăng / KL mã giảm", num(last["up_down_volume_ratio"]), "", ""],
         ], num_cols=(1, 2, 3)))
@@ -181,6 +189,22 @@ def build(con):
         hd = ["Mã", "Ngành", "Giá", "%", "GT (tỷ)", "NN ròng (tỷ)", "NN ròng/GT mã"]
         S.append("<div class='two'><div><h3>Khối ngoại mua ròng nhiều nhất</h3>" + table(hd, [trow(r) for r in top[:10]], (2, 3, 4, 5, 6)) +
                  "</div><div><h3>Khối ngoại bán ròng nhiều nhất</h3>" + table(hd, [trow(r) for r in top[::-1][:10]], (2, 3, 4, 5, 6)) + "</div></div>")
+
+        if pd:
+            pdate = pd[-1]["trade_date"]
+            ptop = q(con, "SELECT p.ticker, s.sector_l2, p.net_val, x.value FROM fact_prop_daily p "
+                          "LEFT JOIN dim_security s ON s.ticker=p.ticker "
+                          "LEFT JOIN fact_price_daily x ON x.ticker=p.ticker AND x.trade_date=p.trade_date "
+                          "WHERE p.trade_date=? AND p.net_val<>0 ORDER BY p.net_val DESC", pdate)
+            def prow(r):
+                return [r["ticker"], r["sector_l2"] or "", (ty(r["net_val"], 1), cls(r["net_val"])),
+                        pct((r["net_val"] / r["value"]) * 100, 1) if r["value"] else "–"]
+            ph = ["Mã", "Ngành", "Tự doanh ròng (tỷ)", "Ròng/GT khớp mã"]
+            S.append(f"<h3>Tự doanh phiên {vdate(pdate)}</h3>")
+            S.append("<div class='two'><div><h4>Mua ròng nhiều nhất</h4>" + table(ph, [prow(r) for r in ptop[:10]], (2, 3)) +
+                     "</div><div><h4>Bán ròng nhiều nhất</h4>" + table(ph, [prow(r) for r in ptop[::-1][:10]], (2, 3)) + "</div></div>")
+            S.append("<p class='muted'>Tự doanh công ty chứng khoán theo VNDirect finfo, công bố sau giờ đóng cửa; "
+                     "nguồn đôi khi thiếu trọn một phiên.</p>")
 
         sec = q(con, "SELECT * FROM v_flow_sector_daily WHERE trade_date=? ORDER BY value DESC", last["trade_date"])
         sec5 = {r["sector_l2"]: r for r in q(con,
@@ -294,17 +318,20 @@ def build(con):
         brows = []
         for t, (a, v) in latest.items():
             if t in bank_set and v.get("nim") is not None:
-                brows.append([t, a[:7], P(v.get("nim"), 2), P(v.get("cir")), P(v.get("ldr")), G(v.get("credit_yoy")),
+                brows.append([t, a[:7], P(v.get("nim"), 2), P(v.get("cir")), P(v.get("ldr")), P(v.get("casa")),
+                              P(v.get("npl"), 2), P(v.get("coverage"), 0), G(v.get("credit_yoy")),
                               G(v.get("deposit_yoy")), G(v.get("net_income_yoy")), P(v.get("roe")), P(v.get("roa"), 2)])
         if brows:
             brows.sort(key=lambda r: r[0])
             S.append("<h3>Ngân hàng: chỉ số tự tính từ BCTC quý gần nhất</h3>")
-            S.append(table(["Mã", "Kỳ", "NIM", "CIR", "Cho vay/Tiền gửi KH", "Tín dụng YoY", "Huy động YoY",
-                            "LNST quý YoY", "ROE", "ROA"], brows, num_cols=tuple(range(2, 10))))
+            S.append(table(["Mã", "Kỳ", "NIM", "CIR", "Cho vay/Tiền gửi KH", "CASA", "Nợ xấu", "Bao phủ nợ xấu",
+                            "Tín dụng YoY", "Huy động YoY", "LNST quý YoY", "ROE", "ROA"], brows, num_cols=tuple(range(2, 13))))
             S.append("<p class='muted'>NIM, ROE, ROA dùng thu nhập 4 quý gần nhất và số dư bình quân đầu và cuối 12 tháng. "
                      "Tài sản sinh lãi gồm tiền gửi NHNN, tiền gửi và cho vay TCTD, chứng khoán kinh doanh và đầu tư, cho vay KH gộp, mua nợ. "
                      "Cho vay/Tiền gửi KH là tỷ lệ thô từ bảng cân đối, không phải LDR theo quy định. "
-                     "CASA, nợ xấu và bao phủ nợ xấu nằm trong thuyết minh BCTC, nguồn này chưa có.</p>")
+                     "CASA = tiền gửi không kỳ hạn / tiền gửi KH; nợ xấu = nợ nhóm 3-5 / dư nợ cho vay KH đã phân loại; "
+                     "bao phủ nợ xấu = dự phòng rủi ro cho vay KH / nợ nhóm 3-5. Số nhóm nợ và tiền gửi không kỳ hạn lấy từ "
+                     "thuyết minh BCTC qua Vietcap IQ; ngân hàng nào nguồn chưa có thuyết minh thì để trống.</p>")
         crows = []
         cap = {t: v.get("market_cap") or 0 for t, v in rat.items()}
         for t, (a, v) in sorted(latest.items(), key=lambda kv: -cap.get(kv[0], 0)):

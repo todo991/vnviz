@@ -122,5 +122,43 @@ class TestFinMap(unittest.TestCase):
         self.assertAlmostEqual(rat[("CCC", "2026-03-31", "revenue_yoy")], 14 / 10 - 1)
         self.assertAlmostEqual(rat[("CCC", "2026-03-31", "roe")], 4e9 / 20e9)
 
+class TestNotesAndProp(unittest.TestCase):
+    def test_bank_notes_standardize(self):
+        import src_bank_notes as bn
+        names = {"nob40": "1. Nợ đủ tiêu chuẩn", "nob41": "2. Nợ cần chú ý", "nob42": "3. Nợ dưới tiêu chuẩn",
+                 "nob43": "4. Nợ nghi ngờ", "nob44": "5. Nợ có khả năng mất vốn", "nob66": "Tiền gửi không kỳ hạn",
+                 "nob67": "Tiền gửi có kỳ hạn"}
+        codes = bn.pick_codes(names)
+        self.assertEqual(codes["loan_g1"], "nob40")
+        self.assertEqual(codes["casa"], "nob66")
+        raw = [{"ticker": "BBB", "statement": "VCI_NOTE", "period": "2026-Q3", "item_key": k, "value": v}
+               for k, v in (("nob40", 900.0), ("nob41", 20.0), ("nob42", 5.0), ("nob43", 3.0), ("nob44", 2.0), ("nob66", 300.0))]
+        raw.append({"ticker": "BBB", "statement": "VCI_NOTE", "period": "2026-Q2", "item_key": "nob66", "value": 0.0})
+        items = {(r["fiscal_q"], r["item"]): r["value"] for r in bn.standardize(raw, codes)}
+        self.assertEqual(items[(3, "npl")], 10.0)
+        self.assertEqual(items[(3, "loans_classified")], 930.0)
+        self.assertNotIn((2, "casa"), items)   # kỳ toàn số 0 bị bỏ
+        self.assertEqual(bn.period_of({"yearReport": 2026, "lengthReport": 3}), "2026-Q3")
+        self.assertEqual(bn.period_of({"yearReport": 2025, "lengthReport": 5}), "2025")
+        r = src_fin.compute({"loans": 1000.0, "loans_classified": 930.0, "npl": 10.0, "llr": 20.0, "llr_cust": 15.0,
+                             "deposits": 1200.0, "casa": 300.0}, is_bank=True)
+        self.assertAlmostEqual(r["npl"], 10 / 930)
+        self.assertAlmostEqual(r["coverage"], 1.5)
+        self.assertAlmostEqual(r["casa"], 0.25)
+
+    def test_prop_map_and_report(self):
+        m = vnd.map_prop({"code": "VCB", "date": "2026-12-10", "buyVal": 3e9, "sellVal": 1e9})
+        self.assertEqual(m["net_val"], 2e9)
+        self.assertIsNone(vnd.map_prop({"code": "VCB", "date": "2026-12-10"}))
+        tmp = tempfile.mkdtemp()
+        con = db.connect(os.path.join(tmp, "t.db"))
+        fixture(con)
+        db.upsert(con, "fact_prop_daily", [vnd.map_prop({"code": t, "date": d, "netVal": n})
+                                           for d in DATES[:-1] for t, n in (("VCB", 5e9), ("FPT", -2e9))], "test")
+        D, body, notes = report.build(con)
+        self.assertIn("Tự doanh phiên", body)
+        self.assertIn("phiên có số gần nhất", body)
+
+
 if __name__ == "__main__":
     unittest.main()

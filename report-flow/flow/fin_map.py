@@ -34,6 +34,7 @@ BANK = {
     "provision": [(102, 422900, 1)],
     "loans": [(101, 412100, 1), (101, 700491, 1)],      # cho vay KH gộp + mua nợ
     "llr": [(101, 412200, 1), (101, 700492, 1)],
+    "llr_cust": [(101, 412200, 1)],                         # chỉ dự phòng cho vay KH, dùng cho bao phủ nợ xấu
     "deposits": [(101, 413300, 1)],
     "valuable_papers": [(101, 413600, 1)],
     "earning_assets": [(101, 411200, 1), (101, 411400, 1), (101, 411510, 1), (101, 412100, 1),
@@ -83,8 +84,9 @@ def standardize(raw, shares=None, source="VNDirect finfo"):
         if bank:
             if "opex" in it:
                 it["opex"] = abs(it["opex"])
-            if "llr" in it:
-                it["llr"] = abs(it["llr"])
+            for k in ("llr", "llr_cust"):
+                if k in it:
+                    it[k] = abs(it[k])
         else:
             if "pbt" in it:
                 it["ebit"] = it["pbt"] + abs(it.get("interest_exp") or 0)
@@ -96,7 +98,7 @@ def standardize(raw, shares=None, source="VNDirect finfo"):
         for name, value in it.items():
             if name in ("equity_all", "minority", "pbt", "interest_exp", "depreciation"):
                 continue
-            st = "BS" if name in ("total_assets", "total_equity", "total_debt", "cash", "loans", "llr", "deposits",
+            st = "BS" if name in ("total_assets", "total_equity", "total_debt", "cash", "loans", "llr", "llr_cust", "deposits",
                                   "earning_assets", "valuable_papers", "shares_out") else ("CF" if name in ("cfo", "cfi", "cff", "capex") else "IS")
             out.append({"ticker": t, "period_type": "Q", "fiscal_year": y, "fiscal_q": q, "period_end": quarter_end(y, q),
                         "statement": st, "item": name, "value": value, "release_date": None, "source": source})

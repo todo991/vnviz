@@ -47,6 +47,22 @@ def main():
     for r in q("SELECT ticker, as_of, ratio, value FROM fact_fin_ratio f WHERE method='computed' AND ticker IN ('VCB','TCB','MBB','FPT','HPG') "
                "AND as_of=(SELECT MAX(as_of) FROM fact_fin_ratio WHERE ticker=f.ticker AND method='computed') ORDER BY ticker, ratio"):
         p(" ", r[0], r[1], r[2], round(r[3], 4))
+    p("\nTự doanh 5 phiên gần nhất: ngày | số mã | ròng (tỷ đ)")
+    for r in q("SELECT trade_date, COUNT(*), SUM(net_val)/1e9 FROM fact_prop_daily GROUP BY trade_date ORDER BY trade_date DESC LIMIT 5"):
+        p(" ", r[0], r[1], f"{(r[2] or 0):,.1f}")
+    miss = [r[0] for r in q("SELECT DISTINCT trade_date FROM fact_price_daily WHERE trade_date NOT IN "
+                            "(SELECT trade_date FROM fact_prop_daily) ORDER BY 1")]
+    p("Phiên có giá mà thiếu tự doanh:", ", ".join(miss) or "không")
+    p("\nThuyết minh ngân hàng, quý mới nhất có số: mã | kỳ | CASA | nợ xấu | bao phủ")
+    have = {r[0]: r for r in q("SELECT ticker, MAX(as_of) FROM fact_fin_ratio WHERE method='computed' AND ratio='npl' GROUP BY ticker")}
+    for t in [r[0] for r in q("SELECT ticker FROM dim_security WHERE is_bank=1 AND listed=1 ORDER BY ticker")]:
+        if t not in have:
+            p(" ", t, "chưa có nợ xấu")
+            continue
+        v = {r[0]: r[1] for r in q("SELECT ratio, value FROM fact_fin_ratio WHERE ticker=? AND as_of=? AND method='computed'",
+                                   t, have[t][1])}
+        f = lambda k, m=100: "–" if v.get(k) is None else f"{v[k] * m:.2f}"  # noqa: E731
+        p(" ", t, have[t][1], f("casa"), f("npl"), f("coverage"))
     p("\nVĩ mô (bản mới nhất mỗi chuỗi): chuỗi | kỳ | giá trị | ngày công bố")
     for r in q("SELECT series_id, MAX(period_date), value, release_date FROM v_macro_latest GROUP BY series_id ORDER BY series_id"):
         p(" ", r[0], r[1], r[2], r[3])

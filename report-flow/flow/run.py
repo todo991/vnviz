@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import db  # noqa: E402
 import fin_map  # noqa: E402
 import src_fin  # noqa: E402
+import src_bank_notes  # noqa: E402
 import src_macro  # noqa: E402
 import src_vnd_fin  # noqa: E402
 import src_vndirect as vnd  # noqa: E402
@@ -34,7 +35,7 @@ def step(con, run_id, job, fn):
         return 0
 
 
-def run_market(con, run_id, days):
+def run_market(con, run_id, days, out_dir=None):
     end = dt.date.today()
     start = end - dt.timedelta(days=days)
     S = vnd.SOURCE
@@ -50,6 +51,10 @@ def run_market(con, run_id, days):
     step(con, run_id, "A.prices", lambda: sum(db.upsert(con, "fact_price_daily", vnd.prices(a, b), S) for a, b in chunks()))
     step(con, run_id, "A.indices", lambda: db.upsert(con, "fact_index_daily", vnd.indices(start), S))
     step(con, run_id, "B.foreign", lambda: sum(db.upsert(con, "fact_foreign_daily", vnd.foreign(a, b), S) for a, b in chunks()))
+    step(con, run_id, "B.prop", lambda: sum(db.upsert(con, "fact_prop_daily", vnd.proprietary(a, b), S) for a, b in chunks()))
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+        step(con, run_id, "B.prop_probe", lambda: vnd.probe_prop(os.path.join(out_dir, "prop_probe.txt")))
 
 
 def run_ratios_latest(con, run_id):
@@ -128,6 +133,26 @@ def run_vnstock(con, run_id, out_dir, n_top):
     write_catalog(con, out_dir)
 
 
+def run_bank_notes(con, run_id, out_dir):
+    """CASA và nợ theo nhóm từ thuyết minh BCTC ngân hàng (Vietcap IQ)."""
+    os.makedirs(out_dir, exist_ok=True)
+    step(con, run_id, "D.bank_notes_probe", lambda: src_bank_notes.probe(os.path.join(out_dir, "bank_notes_probe.txt")))
+    banks = [r[0] for r in con.execute("SELECT ticker FROM dim_security WHERE is_bank=1 AND listed=1 ORDER BY ticker")]
+    if not banks:
+        return
+    got = {}
+
+    def fetch():
+        raw, names = src_bank_notes.load(banks)
+        got["raw"], got["codes"] = raw, src_bank_notes.pick_codes(names)
+        print(f"  mã thuyết minh dùng: {got['codes']}")
+        return db.upsert(con, "fact_fin_raw", raw, src_bank_notes.SOURCE)
+    step(con, run_id, f"D.bank_notes_raw({len(banks)} mã)", fetch)
+    if got.get("raw"):
+        step(con, run_id, "D.bank_notes_items",
+             lambda: db.upsert(con, "fact_fin_item", src_bank_notes.standardize(got["raw"], got["codes"]), src_bank_notes.SOURCE))
+
+
 def run_macro(con, run_id, days):
     db.upsert(con, "dim_macro_series", src_macro.catalog())
     start = (dt.date.today() - dt.timedelta(days=max(days, 400))).isoformat()
@@ -151,13 +176,14 @@ def main():
     con = db.connect(a.db)
     run_id = dt.datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:4]
     if a.job in ("all", "market"):
-        run_market(con, run_id, a.days)
+        run_market(con, run_id, a.days, a.out_dir)
     if a.job in ("all", "macro"):
         run_macro(con, run_id, a.days)
     if a.job in ("all", "fin"):
         run_ratios_latest(con, run_id)
         run_vnd_fin(con, run_id, a.out_dir, a.fin_top)
         run_vnstock(con, run_id, a.out_dir, a.fin_top)
+        run_bank_notes(con, run_id, a.out_dir)
         run_fin(con, run_id)
     bad = con.execute("SELECT COUNT(*) FROM etl_run WHERE run_id=? AND status='error'", (run_id,)).fetchone()[0]
     print(f"Xong lượt {run_id}. Số bước lỗi: {bad}")

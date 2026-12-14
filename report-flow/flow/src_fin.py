@@ -14,6 +14,8 @@ Mã chỉ tiêu chuẩn hoá (cột item):
   Ngân hàng: nii (thu nhập lãi thuần), toi (tổng thu nhập hoạt động), opex (chi phí hoạt động, số dương),
           loans (dư nợ cho vay KH, gộp), deposits (tiền gửi KH), casa (tiền gửi không kỳ hạn),
           npl (nợ nhóm 3-5), llr (dự phòng rủi ro cho vay), earning_assets (tài sản sinh lãi)
+          Từ thuyết minh (Vietcap IQ, src_bank_notes.py): casa, loan_g1..loan_g5, npl, loans_classified (nhóm 1-5);
+          llr_cust = chỉ dự phòng rủi ro cho vay KH (CĐKT VNDirect).
 """
 import csv
 import os
@@ -87,8 +89,8 @@ def compute(cur, prev=None, prev_year=None, annualize=1, price=None, is_bank=Fal
         r["cir"] = _div(g("opex"), g("toi"))
         r["ldr"] = _div(g("loans"), g("deposits"))
         r["casa"] = _div(g("casa"), g("deposits"))
-        r["npl"] = _div(g("npl"), g("loans"))
-        r["coverage"] = _div(g("llr"), g("npl"))
+        r["npl"] = _div(g("npl"), g("loans_classified") or g("loans"))   # nợ nhóm 3-5 / dư nợ đã phân loại
+        r["coverage"] = _div(g("llr_cust") or g("llr"), g("npl"))        # dự phòng cho vay KH / nợ nhóm 3-5
         if py.get("loans"):
             r["credit_yoy"] = _div(g("loans"), py["loans"]) - 1 if g("loans") else None
         if py.get("deposits"):

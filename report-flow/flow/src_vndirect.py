@@ -29,10 +29,13 @@ def _get(path, params):
 
 
 def _get_all(path, q, fields, size=50000):
-    first = _get(path, {"q": q, "size": size, "page": 1, "fields": fields})
+    params = {"q": q, "size": size}
+    if fields:
+        params["fields"] = fields
+    first = _get(path, {**params, "page": 1})
     rows, pages = first["data"], first.get("totalPages", 1)
     for p in range(2, pages + 1):
-        rows += _get(path, {"q": q, "size": size, "page": p, "fields": fields})["data"]
+        rows += _get(path, {**params, "page": p})["data"]
     return rows
 
 
@@ -93,6 +96,55 @@ def map_foreign(r):
         "buy_val": r.get("buyVal"), "sell_val": r.get("sellVal"), "net_val": r.get("netVal"),
         "current_room": r.get("currentRoom"), "total_room": r.get("totalRoom"),
     }
+
+
+def proprietary(start, end):
+    """Tự doanh theo mã và phiên: /v4/proprietary_trading (khoá ngày là `date`, khác `tradingDate` của khối ngoại).
+    Nguồn công bố sau giờ đóng cửa, và thỉnh thoảng thiếu trọn một phiên."""
+    rows = _get_all("proprietary_trading", f"date:gte:{start}~date:lte:{end}", None, size=10000)
+    return [m for m in (map_prop(r) for r in rows) if m]
+
+
+def map_prop(r):
+    if not r.get("code") or not r.get("date"):
+        return None
+    buy, sell, net = r.get("buyVal"), r.get("sellVal"), r.get("netVal")
+    if net is None and buy is not None and sell is not None:
+        net = buy - sell
+    if net is None:
+        return None
+    return {"ticker": r["code"], "trade_date": str(r["date"])[:10].replace(":", "-"),
+            "buy_val": buy, "sell_val": sell, "net_val": net}
+
+
+def probe_prop(out_path, days=10):
+    """Ghi vài dòng thô và tổng ròng theo phiên của endpoint tự doanh, để kiểm khoá và đơn vị."""
+    import json
+    end = dt.date.today()
+    start = end - dt.timedelta(days=days)
+    lines = []
+    try:
+        d = _get("proprietary_trading", {"q": f"date:gte:{start}~date:lte:{end}", "size": 5, "page": 1})
+        lines.append(f"== proprietary_trading {start}..{end}: {d.get('totalElements')} dòng; "
+                     f"khoá: {sorted(d['data'][0].keys()) if d.get('data') else '-'}")
+        lines += [json.dumps(r, ensure_ascii=False) for r in d.get("data", [])]
+        rows = proprietary(start, end)
+        by = {}
+        for r in rows:
+            b = by.setdefault(r["trade_date"], [0, 0, 0.0, 0.0, 0.0])
+            b[0] += 1
+            b[2] += r["buy_val"] or 0
+            b[3] += r["sell_val"] or 0
+            b[4] += r["net_val"]
+        lines.append("phiên | số mã | mua | bán | ròng (tỷ đ, nếu đơn vị là đồng)")
+        for k in sorted(by):
+            n, _, bu, se, ne = by[k]
+            lines.append(f"{k}\t{n}\t{bu / 1e9:,.1f}\t{se / 1e9:,.1f}\t{ne / 1e9:,.1f}")
+    except Exception as e:  # noqa: BLE001
+        lines.append(f"== proprietary_trading: LỖI {type(e).__name__}: {e}")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    return len(lines)
 
 
 def indices(start):

@@ -8,13 +8,13 @@ import urllib.request
 UA = "stock-report-flow/0.1"
 
 
-def get_text(url, params=None, tries=4, timeout=120, safe=":~,"):
+def get_text(url, params=None, tries=4, timeout=120, safe=":~,", headers=None):
     if params:
         url = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params, safe=safe)
     last = None
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read().decode("utf-8")
         except Exception as e:  # noqa: BLE001
