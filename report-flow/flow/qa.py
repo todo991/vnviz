@@ -63,6 +63,18 @@ def main():
                                    t, have[t][1])}
         f = lambda k, m=100: "–" if v.get(k) is None else f"{v[k] * m:.2f}"  # noqa: E731
         p(" ", t, have[t][1], f("casa"), f("npl"), f("coverage"))
+    p("\nĐối chiếu thuyết minh quý mới nhất (tỷ đ): mã | kỳ | nhóm1..5 | tổng theo chất lượng nợ (nob39) | cho vay KH CĐKT | "
+      "tiền gửi KH CĐKT | tổng tiền gửi thuyết minh (nob65) | không kỳ hạn")
+    for t in ("VCB", "TCB", "MBB", "BID", "ACB"):
+        per = q("SELECT MAX(period) FROM fact_fin_raw WHERE ticker=? AND statement='VCI_NOTE' AND period LIKE '%-Q%'", t)[0][0]
+        if not per:
+            continue
+        n = {r[0]: r[1] for r in q("SELECT item_key, value FROM fact_fin_raw WHERE ticker=? AND statement='VCI_NOTE' AND period=?", t, per)}
+        y, qq = int(per[:4]), int(per[-1])
+        it = {r[0]: r[1] for r in q("SELECT item, value FROM fact_fin_item WHERE ticker=? AND fiscal_year=? AND fiscal_q=?", t, y, qq)}
+        b = lambda v: "–" if v is None else f"{v / 1e9:,.0f}"  # noqa: E731
+        p(" ", t, per, " ".join(b(n.get(f"nob{k}")) for k in range(40, 45)), b(n.get("nob39")), b(it.get("loans")),
+          b(it.get("deposits")), b(n.get("nob65")), b(n.get("nob66")))
     p("\nVĩ mô (bản mới nhất mỗi chuỗi): chuỗi | kỳ | giá trị | ngày công bố")
     for r in q("SELECT series_id, MAX(period_date), value, release_date FROM v_macro_latest GROUP BY series_id ORDER BY series_id"):
         p(" ", r[0], r[1], r[2], r[3])

@@ -147,8 +147,10 @@ class TestNotesAndProp(unittest.TestCase):
         self.assertAlmostEqual(r["casa"], 0.25)
 
     def test_prop_map_and_report(self):
-        m = vnd.map_prop({"code": "VCB", "date": "2026-12-10", "buyVal": 3e9, "sellVal": 1e9})
+        m = vnd.map_prop({"code": "VCB", "type": "STOCK", "date": "2026-12-10", "buyingVal": 3e9, "sellingVal": 1e9})
         self.assertEqual(m["net_val"], 2e9)
+        self.assertEqual(m["buy_val"], 3e9)
+        self.assertIsNone(vnd.map_prop({"code": "HNX", "type": "INDEX", "date": "2026-12-10", "netVal": 5e9}))
         self.assertIsNone(vnd.map_prop({"code": "VCB", "date": "2026-12-10"}))
         tmp = tempfile.mkdtemp()
         con = db.connect(os.path.join(tmp, "t.db"))

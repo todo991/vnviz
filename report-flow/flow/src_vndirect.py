@@ -100,15 +100,19 @@ def map_foreign(r):
 
 def proprietary(start, end):
     """Tự doanh theo mã và phiên: /v4/proprietary_trading (khoá ngày là `date`, khác `tradingDate` của khối ngoại).
-    Nguồn công bố sau giờ đóng cửa, và thỉnh thoảng thiếu trọn một phiên."""
-    rows = _get_all("proprietary_trading", f"date:gte:{start}~date:lte:{end}", None, size=10000)
+    Nguồn công bố sau giờ đóng cửa, và thỉnh thoảng thiếu trọn một phiên.
+    Nguồn trả cả dòng tổng theo sàn (type=INDEX) lẫn ETF, chứng quyền; chỉ giữ cổ phiếu để khớp với bảng giá.
+    Tên trường: buyingVal/sellingVal/netVal (đồng), buyingVol/sellingVol/netVol."""
+    rows = _get_all("proprietary_trading", f"type:STOCK~date:gte:{start}~date:lte:{end}", None, size=10000)
     return [m for m in (map_prop(r) for r in rows) if m]
 
 
 def map_prop(r):
-    if not r.get("code") or not r.get("date"):
+    if not r.get("code") or not r.get("date") or (r.get("type") or "STOCK") != "STOCK":
         return None
-    buy, sell, net = r.get("buyVal"), r.get("sellVal"), r.get("netVal")
+    buy = r.get("buyingVal", r.get("buyVal"))
+    sell = r.get("sellingVal", r.get("sellVal"))
+    net = r.get("netVal")
     if net is None and buy is not None and sell is not None:
         net = buy - sell
     if net is None:
@@ -136,7 +140,11 @@ def probe_prop(out_path, days=10):
             b[2] += r["buy_val"] or 0
             b[3] += r["sell_val"] or 0
             b[4] += r["net_val"]
-        lines.append("phiên | số mã | mua | bán | ròng (tỷ đ, nếu đơn vị là đồng)")
+        idx = _get_all("proprietary_trading", f"type:INDEX~date:gte:{start}~date:lte:{end}", None, size=1000)
+        lines.append("Dòng tổng theo sàn của nguồn (tỷ đ): phiên | mã | ròng")
+        lines += [f"{r.get('date')}\t{r.get('code')}\t{(r.get('netVal') or 0) / 1e9:,.1f}" for r in
+                  sorted(idx, key=lambda r: (r.get("date") or "", r.get("code") or ""))]
+        lines.append("Tổng cổ phiếu tự cộng: phiên | số mã | mua | bán | ròng (tỷ đ)")
         for k in sorted(by):
             n, _, bu, se, ne = by[k]
             lines.append(f"{k}\t{n}\t{bu / 1e9:,.1f}\t{se / 1e9:,.1f}\t{ne / 1e9:,.1f}")
