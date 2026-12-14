@@ -192,19 +192,19 @@ def build(con):
 
         if pd:
             pdate = pd[-1]["trade_date"]
-            ptop = q(con, "SELECT p.ticker, s.sector_l2, p.net_val, x.value FROM fact_prop_daily p "
+            ptop = q(con, "SELECT p.ticker, s.sector_l2, p.net_val, COALESCE(x.value,0)+COALESCE(x.pt_value,0) AS value FROM fact_prop_daily p "
                           "LEFT JOIN dim_security s ON s.ticker=p.ticker "
                           "LEFT JOIN fact_price_daily x ON x.ticker=p.ticker AND x.trade_date=p.trade_date "
                           "WHERE p.trade_date=? AND p.net_val<>0 ORDER BY p.net_val DESC", pdate)
             def prow(r):
                 return [r["ticker"], r["sector_l2"] or "", (ty(r["net_val"], 1), cls(r["net_val"])),
                         pct((r["net_val"] / r["value"]) * 100, 1) if r["value"] else "–"]
-            ph = ["Mã", "Ngành", "Tự doanh ròng (tỷ)", "Ròng/GT khớp mã"]
+            ph = ["Mã", "Ngành", "Tự doanh ròng (tỷ)", "Ròng/GT giao dịch mã"]
             S.append(f"<h3>Tự doanh phiên {vdate(pdate)}</h3>")
             S.append("<div class='two'><div><h4>Mua ròng nhiều nhất</h4>" + table(ph, [prow(r) for r in ptop[:10]], (2, 3)) +
                      "</div><div><h4>Bán ròng nhiều nhất</h4>" + table(ph, [prow(r) for r in ptop[::-1][:10]], (2, 3)) + "</div></div>")
             S.append("<p class='muted'>Tự doanh công ty chứng khoán theo VNDirect finfo, công bố sau giờ đóng cửa; "
-                     "nguồn đôi khi thiếu trọn một phiên.</p>")
+                     "nguồn đôi khi thiếu trọn một phiên. GT giao dịch mã gồm khớp lệnh và thoả thuận, vì tự doanh hay mua bán thoả thuận.</p>")
 
         sec = q(con, "SELECT * FROM v_flow_sector_daily WHERE trade_date=? ORDER BY value DESC", last["trade_date"])
         sec5 = {r["sector_l2"]: r for r in q(con,

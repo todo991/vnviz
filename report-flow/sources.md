@@ -1,6 +1,6 @@
 # Nguồn dữ liệu theo nhóm
 
-Trạng thái "đã chạy" nghĩa là đã tải được trong lượt GitHub Actions ngày 11/12/2026.
+Trạng thái "đã chạy" nghĩa là đã tải được trong lượt GitHub Actions ngày 11/12/2026 (tự doanh và thuyết minh ngân hàng: ngày 14/12/2026).
 
 | Nhóm | Chỉ tiêu | Nguồn | Tần suất | Trạng thái |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@ Trạng thái "đã chạy" nghĩa là đã tải được trong lượt GitHub 
 | A | Hiệu suất ngành | tính từ giá điều chỉnh và vốn hoá | ngày | đã chạy |
 | B | Khối ngoại mua/bán/ròng theo mã | VNDirect finfo (foreigns) | ngày | đã chạy |
 | B | Dòng tiền theo ngành, A/D, KL tăng/giảm, tỷ lệ so thanh khoản | tính trong view SQL | ngày | đã chạy |
-| B | Tự doanh | chưa có nguồn miễn phí | ngày | thiếu |
+| B | Tự doanh mua/bán/ròng theo mã (cổ phiếu 3 sàn) | VNDirect finfo (proprietary_trading) | ngày, sau giờ đóng cửa | đã chạy |
 | C | Fed funds, UST 1/2/5/10Y, USD rộng, WTI, Brent | FRED | ngày | đã chạy |
 | C | Đồng, chỉ số hàng hoá, CPI Mỹ | FRED | tháng | đã chạy |
 | C | Vàng, USD/VND thị trường | currency-api qua jsDelivr | ngày | đã chạy |
@@ -20,5 +20,6 @@ Trạng thái "đã chạy" nghĩa là đã tải được trong lượt GitHub 
 | D | P/E, P/B, P/S, ROE/ROA TTM, EPS, BVPS, vốn hoá, sở hữu NN | VNDirect finfo (ratios/latest) | ngày/quý | đã chạy |
 | D | BCTC quý (CĐKT, KQKD, LCTT), doanh nghiệp và ngân hàng | VNDirect finfo (financial_statements, financial_models) | quý | đã chạy, 50 mã |
 | D | NIM, CIR, ROE, ROIC, D/E, FCF, EV/EBITDA, tăng trưởng | tự tính từ BCTC | quý | đã chạy |
-| D | CASA, nợ xấu, bao phủ nợ xấu | thuyết minh BCTC, chưa có nguồn | quý | thiếu |
+| D | Nợ theo nhóm 1-5, tiền gửi không kỳ hạn (thuyết minh BCTC) | Vietcap IQ (financial-statement?section=NOTE) | quý | đã chạy, 28 ngân hàng |
+| D | CASA, nợ xấu, bao phủ nợ xấu | tự tính từ thuyết minh và CĐKT | quý | đã chạy |
 | D | BCTC qua vnstock 6 | FHSC, cần khoá tài khoản Finhay | quý | chờ khoá |
