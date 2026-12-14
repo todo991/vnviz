@@ -37,7 +37,8 @@ def _plain(s):
 
 
 def _get(path, params=None):
-    return get_json(f"{BASE}/{path}", params, headers=HEADERS)
+    # Hạn chờ ngắn và ít lần thử: nguồn này không cam kết, treo thì bỏ qua chứ không giữ cả lượt chạy.
+    return get_json(f"{BASE}/{path}", params, headers=HEADERS, tries=2, timeout=25)
 
 
 def section(ticker, sec="NOTE"):
@@ -96,12 +97,16 @@ def period_of(row):
 def load(tickers, pause=0.4, log=print):
     """Trả về (dòng fact_fin_raw, tên chỉ tiêu). statement='VCI_NOTE'."""
     names = metric_names(tickers[0] if tickers else "VCB")
-    raw = []
+    raw, fails = [], 0
     for i, t in enumerate(tickers):
         try:
             rows = section(t, "NOTE")
+            fails = 0
         except Exception as e:  # noqa: BLE001
             log(f"  [bỏ qua] thuyết minh {t}: {e}")
+            fails += 1
+            if fails >= 3 and not raw:
+                raise RuntimeError(f"Vietcap IQ không trả lời 3 mã liền: {e}") from e
             continue
         for r in rows:
             p = period_of(r)

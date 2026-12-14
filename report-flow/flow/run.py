@@ -156,11 +156,16 @@ def run_bank_notes(con, run_id, out_dir):
 def run_macro(con, run_id, days):
     db.upsert(con, "dim_macro_series", src_macro.catalog())
     start = (dt.date.today() - dt.timedelta(days=max(days, 400))).isoformat()
+    fred_down = 0
     for s in src_macro.catalog():
         if s["source"] == "FRED":
-            step(con, run_id, f"C.fred.{s['source_code']}",
-                 lambda s=s: db.upsert(con, "fact_macro_obs",
-                                       src_macro.fred(s["series_id"], s["source_code"], s["frequency"], start), "FRED"))
+            if fred_down >= 2:   # FRED treo hai chuỗi liền thì bỏ các chuỗi còn lại, không giữ cả lượt chạy
+                db.log_run(con, run_id, f"C.fred.{s['source_code']}", db.now(), 0, "error", "bỏ qua: FRED không trả lời")
+                continue
+            n = step(con, run_id, f"C.fred.{s['source_code']}",
+                     lambda s=s: db.upsert(con, "fact_macro_obs",
+                                           src_macro.fred(s["series_id"], s["source_code"], s["frequency"], start), "FRED"))
+            fred_down = fred_down + 1 if n == 0 else 0
     step(con, run_id, "C.currency_api", lambda: db.upsert(con, "fact_macro_obs", src_macro.currency_api(10), "currency-api"))
     step(con, run_id, "C.vn_manual", lambda: db.upsert(con, "fact_macro_obs", src_macro.manual()))
 
