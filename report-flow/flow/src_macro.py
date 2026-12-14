@@ -70,7 +70,7 @@ def month_end(y, m):
 
 
 def fred(series_id, code, freq, start):
-    txt = get_text("https://fred.stlouisfed.org/graph/fredgraph.csv", {"id": code, "cosd": start})
+    txt = get_text("https://fred.stlouisfed.org/graph/fredgraph.csv", {"id": code, "cosd": start}, tries=2, timeout=40)
     rows = []
     today = dt.date.today().isoformat()
     for r in csv.DictReader(io.StringIO(txt)):
