@@ -6,7 +6,7 @@ Số ngân hàng: 28 NVB,BAB,PGB,ABB,SGB,PCB,SHB,OCB,TPB,VCB,VPB,VBB,HDB,EIB,BVB
 Ngành cấp 2: ?; Bảo hiểm; Bất động sản; Công nghệ; Du lịch & Giải trí; Dầu khí; Dịch vụ bán lẻ; Dịch vụ tiện ích; Dịch vụ tài chính; Hàng hóa và dịch vụ công nghiệp; Hóa chất; Ngân hàng; Phương tiện truyền thông; Thực phẩm & Đồ uống; Tài nguyên; Viễn thông; Xây dựng & Vật liệu; Y tế; Ôtô & linh kiện phụ tùng; Đồ dùng cá nhân và đồ gia dụng
 
 Dòng tiền thị trường 5 phiên gần nhất (tỷ đ): ngày | GT khớp | NN ròng | A/D | KL tăng/giảm
-  2026-12-14 8,490 -442 310/322 1.28
+  2026-12-14 8,487 -442 310/322 1.28
   2026-12-11 8,669 -743 304/392 0.47
   2026-12-10 7,643 -28 328/294 1.06
   2026-12-09 11,562 460 403/253 6.44
@@ -287,14 +287,16 @@ Vĩ mô (bản mới nhất mỗi chuỗi): chuỗi | kỳ | giá trị | ngày 
   VN_USDVND_MKT 2026-12-13 26090.0 2026-12-14
 
 Các bước chạy:
-  D.fin_items_vndirect ok 8686 
-  D.ratios_computed ok 8139 
   D.bank_notes_raw(28 mã) ok 258201 
   D.bank_notes_items ok 7656 
+  D.fin_items_vndirect ok 8690 
+  D.ratios_computed ok 8146 
   D.bank_notes_probe ok 223 
   D.vnd_fin_raw(53 mã) ok 115013 
   D.vnd_fin_probe ok 485 
   D.ratios_latest ok 21034 
+  C.currency_api ok 20 
+  C.vn_manual ok 14 
   C.fred.DFEDTARU error 0 RuntimeError: Không tải được https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2025-11-09: The read operation timed out
   C.fred.DGS1 error 0 bỏ qua: FRED không trả lời
   C.fred.DGS2 error 0 bỏ qua: FRED không trả lời
@@ -306,8 +308,6 @@ Các bước chạy:
   C.fred.PCOPPUSDM error 0 bỏ qua: FRED không trả lời
   C.fred.PALLFNFINDEXM error 0 bỏ qua: FRED không trả lời
   C.fred.CPIAUCSL error 0 bỏ qua: FRED không trả lời
-  C.currency_api ok 20 
-  C.vn_manual ok 14 
   C.fred.DFF error 0 RuntimeError: Không tải được https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=2025-11-09: The read operation timed out
   B.prop_probe ok 211 
   B.prop ok 2365 
