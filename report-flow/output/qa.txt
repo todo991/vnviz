@@ -1,68 +1,68 @@
-Phiên mới nhất (giá): 2026-12-11
+Phiên mới nhất (giá): 2026-12-14
 Số mã có giá phiên mới nhất: 1516
 Số mã có khối ngoại phiên mới nhất: 1516
 Mã thiếu ngành: 1 / 1516
-Số ngân hàng: 28 BAB,NVB,ABB,PCB,SGB,PGB,MSB,ACB,BID,SHB,TCB,VAB,VCB,SSB,BVB,LPB,KLB,TPB,VBB,HDB,EIB,NAB,STB,VPB,MBB,CTG,OCB,VIB
+Số ngân hàng: 28 NVB,BAB,PGB,ABB,SGB,PCB,SHB,OCB,TPB,VCB,VPB,VBB,HDB,EIB,BVB,VAB,ACB,NAB,BID,MBB,MSB,LPB,STB,TCB,SSB,KLB,CTG,VIB
 Ngành cấp 2: ?; Bảo hiểm; Bất động sản; Công nghệ; Du lịch & Giải trí; Dầu khí; Dịch vụ bán lẻ; Dịch vụ tiện ích; Dịch vụ tài chính; Hàng hóa và dịch vụ công nghiệp; Hóa chất; Ngân hàng; Phương tiện truyền thông; Thực phẩm & Đồ uống; Tài nguyên; Viễn thông; Xây dựng & Vật liệu; Y tế; Ôtô & linh kiện phụ tùng; Đồ dùng cá nhân và đồ gia dụng
 
 Dòng tiền thị trường 5 phiên gần nhất (tỷ đ): ngày | GT khớp | NN ròng | A/D | KL tăng/giảm
-  2026-12-11 3,678 -119 250/364 0.97
+  2026-12-14 8,490 -442 310/322 1.28
+  2026-12-11 8,669 -743 304/392 0.47
   2026-12-10 7,643 -28 328/294 1.06
   2026-12-09 11,562 460 403/253 6.44
   2026-12-08 11,555 -2,170 207/447 0.18
-  2026-12-07 8,625 178 320/367 0.54
 
 Chỉ số VNINDEX 5 phiên: ngày | đóng cửa | GT (tỷ) | tăng/giảm
-  2026-12-11 1666.79 8,096 97/187
+  2026-12-14 1662.02 12,743 148/153
+  2026-12-11 1660.1 13,915 108/192
   2026-12-10 1672.03 9,762 132/155
   2026-12-09 1671.98 14,372 201/108
   2026-12-08 1642.96 20,804 73/231
-  2026-12-07 1657.8 14,069 128/181
 
 Chỉ số nguồn của VCB, FPT, HPG (kiểm đơn vị):
-  FPT beta 0.8232228662182528 2026-12-10
-  FPT bvps 22735.833653811922 2026-12-10
-  FPT div_yield 0.037376913703334416 2026-12-10
+  FPT beta 0.8323808024358776 2026-12-14
+  FPT bvps 22735.833653811922 2026-12-11
+  FPT div_yield 0.03792657419897169 2026-12-11
   FPT eps_ttm 5455.508599978378 2026-09-30
-  FPT foreign_own 0.2564905926436308 2026-12-31
+  FPT foreign_own 0.2574845829486401 2026-12-31
   FPT free_float 0.8772468944571575 2026-12-31
   FPT gross_margin_ttm 0.32924271144468287 2026-09-30
-  FPT market_cap 91080645398400.0 2026-12-10
-  FPT pb 2.124399779460119 2026-12-10
-  FPT pe 8.853436689695885 2026-12-10
-  FPT ps 1.511759390579209 2026-12-10
+  FPT market_cap 89760636044800.0 2026-12-11
+  FPT pb 2.093611376859248 2026-12-11
+  FPT pe 8.725126013033625 2026-12-11
+  FPT ps 1.4898498341940032 2026-12-11
   FPT roa_ttm 0.13244966213844805 2026-09-30
   FPT roe_ttm 0.2429350643351328 2026-09-30
   FPT shares_out 1885727648.0 2026-12-31
-  HPG beta 0.665651324694097 2026-12-10
-  HPG bvps 17623.598586815453 2026-12-10
-  HPG div_yield 0.022498771387038406 2026-12-10
+  HPG beta 0.6702555460896262 2026-12-14
+  HPG bvps 17623.598586815453 2026-12-11
+  HPG div_yield 0.022953292021119988 2026-12-11
   HPG eps_ttm 3250.806682912722 2026-09-30
-  HPG foreign_own 0.21950268055846336 2026-12-31
+  HPG foreign_own 0.21994380606493416 2026-12-31
   HPG free_float 0.6327161397333457 2026-12-31
   HPG gross_margin_ttm 0.1717343616372609 2026-09-30
-  HPG market_cap 170547883304000.0 2026-12-10
-  HPG pb 1.1461904275958714 2026-12-10
-  HPG pe 6.213842276803986 2026-12-10
-  HPG ps 0.7879304748409143 2026-12-10
+  HPG market_cap 167170697496000.0 2026-12-11
+  HPG pb 1.1234935874454581 2026-12-11
+  HPG pe 6.090795895085095 2026-12-11
+  HPG ps 0.7723278911806982 2026-12-11
   HPG roa_ttm 0.10351074557130678 2026-09-30
   HPG roe_ttm 0.1990020166730768 2026-09-30
   HPG shares_out 8442964520.0 2026-12-31
-  VCB beta 0.7902181735159896 2026-12-10
-  VCB bvps 30358.85205519218 2026-12-10
-  VCB div_yield 0.018499487147270594 2026-12-10
+  VCB beta 0.8003020001197061 2026-12-14
+  VCB bvps 30358.85205519218 2026-12-11
+  VCB div_yield 0.018750001035723215 2026-12-11
   VCB eps_ttm 4990.014754156739 2026-09-30
-  VCB foreign_own 0.19611406589716304 2026-12-31
+  VCB foreign_own 0.19597801285689867 2026-12-31
   VCB free_float 0.8996501627256787 2026-12-31
-  VCB market_cap 406503593323100.0 2026-12-10
-  VCB pb 1.602498009857377 2026-12-10
-  VCB pe 9.749470171300395 2026-12-10
-  VCB ps 5.5343195824306335 2026-12-10
+  VCB market_cap 401072404512000.0 2026-12-11
+  VCB pb 1.5810874506300943 2026-12-11
+  VCB pe 9.619210035404294 2026-12-11
+  VCB ps 5.460376977526627 2026-12-11
   VCB roa_ttm 0.016400709606129348 2026-09-30
   VCB roe_ttm 0.176126851575018 2026-09-30
   VCB shares_out 8355675094.0 2026-12-31
 
-BCTC chuẩn hoá: số mã, kỳ đầu, kỳ cuối: 50 2022-03-31 2026-09-30
+BCTC chuẩn hoá: số mã, kỳ đầu, kỳ cuối: 50 2018-03-31 2026-09-30
 Chỉ tiêu chuẩn VCB, TCB, FPT, HPG kỳ mới nhất (tỷ đ):
   FPT 2026-09-30 capex -692.3
   FPT 2026-09-30 cash 28,827.0
@@ -93,15 +93,24 @@ Chỉ tiêu chuẩn VCB, TCB, FPT, HPG kỳ mới nhất (tỷ đ):
   HPG 2026-09-30 total_debt 105,736.8
   HPG 2026-09-30 total_equity 148,795.4
   TCB 2026-09-30 capex -211.8
+  TCB 2026-09-30 casa 205,336.1
   TCB 2026-09-30 cff 5.5
   TCB 2026-09-30 cfi -468.8
   TCB 2026-09-30 cfo 7,494.9
   TCB 2026-09-30 deposits 661,390.2
   TCB 2026-09-30 earning_assets 1,253,751.5
   TCB 2026-09-30 llr 11,833.8
+  TCB 2026-09-30 llr_cust 11,832.1
+  TCB 2026-09-30 loan_g1 849,784.6
+  TCB 2026-09-30 loan_g2 7,640.7
+  TCB 2026-09-30 loan_g3 3,235.2
+  TCB 2026-09-30 loan_g4 2,462.1
+  TCB 2026-09-30 loan_g5 5,350.9
   TCB 2026-09-30 loans 868,480.1
+  TCB 2026-09-30 loans_classified 868,473.4
   TCB 2026-09-30 net_income 7,942.9
   TCB 2026-09-30 nii 11,700.0
+  TCB 2026-09-30 npl 11,048.1
   TCB 2026-09-30 opex 5,295.2
   TCB 2026-09-30 provision 917.1
   TCB 2026-09-30 shares_out 10.6
@@ -110,15 +119,24 @@ Chỉ tiêu chuẩn VCB, TCB, FPT, HPG kỳ mới nhất (tỷ đ):
   TCB 2026-09-30 total_equity 187,087.0
   TCB 2026-09-30 valuable_papers 237,047.1
   VCB 2026-09-30 capex -748.5
+  VCB 2026-09-30 casa 566,125.6
   VCB 2026-09-30 cff -3,760.1
   VCB 2026-09-30 cfi -729.1
   VCB 2026-09-30 cfo -49,547.9
   VCB 2026-09-30 deposits 1,781,703.0
   VCB 2026-09-30 earning_assets 2,655,201.3
   VCB 2026-09-30 llr 31,168.1
+  VCB 2026-09-30 llr_cust 31,168.1
+  VCB 2026-09-30 loan_g1 1,798,281.2
+  VCB 2026-09-30 loan_g2 4,994.5
+  VCB 2026-09-30 loan_g3 2,571.4
+  VCB 2026-09-30 loan_g4 1,657.2
+  VCB 2026-09-30 loan_g5 8,588.9
   VCB 2026-09-30 loans 1,816,093.3
+  VCB 2026-09-30 loans_classified 1,816,093.3
   VCB 2026-09-30 net_income 9,033.3
   VCB 2026-09-30 nii 20,386.0
+  VCB 2026-09-30 npl 12,817.6
   VCB 2026-09-30 opex 8,029.3
   VCB 2026-09-30 provision 6,184.1
   VCB 2026-09-30 shares_out 8.4
@@ -130,13 +148,13 @@ Chỉ số tự tính, kỳ mới nhất:
   FPT 2026-09-30 bvps 22735.8337
   FPT 2026-09-30 de 0.3871
   FPT 2026-09-30 eps 5455.5086
-  FPT 2026-09-30 ev_ebitda 5.138
+  FPT 2026-09-30 ev_ebitda 5.1132
   FPT 2026-09-30 fcf 2059337859460.0
   FPT 2026-09-30 gross_margin 0.3292
   FPT 2026-09-30 net_debt -12230553238395.0
   FPT 2026-09-30 net_income_yoy 0.1184
-  FPT 2026-09-30 pb 2.1068
-  FPT 2026-09-30 pe 8.7801
+  FPT 2026-09-30 pb 2.098
+  FPT 2026-09-30 pe 8.7435
   FPT 2026-09-30 revenue_yoy -0.2005
   FPT 2026-09-30 roa 0.1302
   FPT 2026-09-30 roe 0.2616
@@ -145,72 +163,107 @@ Chỉ số tự tính, kỳ mới nhất:
   HPG 2026-09-30 bvps 17623.5986
   HPG 2026-09-30 de 0.7106
   HPG 2026-09-30 eps 3250.8067
-  HPG 2026-09-30 ev_ebitda 4.655
+  HPG 2026-09-30 ev_ebitda 4.6121
   HPG 2026-09-30 fcf 13007901418760.0
   HPG 2026-09-30 gross_margin 0.1717
   HPG 2026-09-30 net_debt 59610029374708.0
   HPG 2026-09-30 net_income_yoy 1.0604
-  HPG 2026-09-30 pb 1.1377
-  HPG 2026-09-30 pe 6.1677
+  HPG 2026-09-30 pb 1.1235
+  HPG 2026-09-30 pe 6.0908
   HPG 2026-09-30 revenue_yoy 0.7088
   HPG 2026-09-30 roa 0.1036
   HPG 2026-09-30 roe 0.2002
   HPG 2026-09-30 roic 0.144
   HPG 2026-09-30 total_assets_yoy 0.1514
   MBB 2026-09-30 bvps 15594.4645
+  MBB 2026-09-30 casa 0.3284
   MBB 2026-09-30 cir 0.2768
+  MBB 2026-09-30 coverage 0.8467
   MBB 2026-09-30 credit_yoy 0.386
   MBB 2026-09-30 deposit_yoy 0.2614
   MBB 2026-09-30 eps 3232.4412
   MBB 2026-09-30 ldr 1.3024
   MBB 2026-09-30 net_income_yoy 0.4431
   MBB 2026-09-30 nim 0.0415
-  MBB 2026-09-30 pb 1.1671
-  MBB 2026-09-30 pe 5.6304
+  MBB 2026-09-30 npl 0.0167
+  MBB 2026-09-30 pb 1.1735
+  MBB 2026-09-30 pe 5.6614
   MBB 2026-09-30 roa 0.0206
   MBB 2026-09-30 roe 0.2288
   MBB 2026-09-30 total_assets_yoy 0.3833
   TCB 2026-09-30 bvps 17600.9703
+  TCB 2026-09-30 casa 0.3105
   TCB 2026-09-30 cir 0.3101
+  TCB 2026-09-30 coverage 1.071
   TCB 2026-09-30 credit_yoy 0.1327
   TCB 2026-09-30 deposit_yoy 0.1114
   TCB 2026-09-30 eps 2694.3904
   TCB 2026-09-30 ldr 1.3131
   TCB 2026-09-30 net_income_yoy 0.2373
   TCB 2026-09-30 nim 0.0367
+  TCB 2026-09-30 npl 0.0127
   TCB 2026-09-30 pb 1.1931
   TCB 2026-09-30 pe 7.794
   TCB 2026-09-30 roa 0.0234
   TCB 2026-09-30 roe 0.1631
   TCB 2026-09-30 total_assets_yoy 0.167
   VCB 2026-09-30 bvps 30358.8521
+  VCB 2026-09-30 casa 0.3177
   VCB 2026-09-30 cir 0.3348
+  VCB 2026-09-30 coverage 2.4317
   VCB 2026-09-30 credit_yoy 0.1142
   VCB 2026-09-30 deposit_yoy 0.1053
   VCB 2026-09-30 eps 4990.0148
   VCB 2026-09-30 ldr 1.0193
   VCB 2026-09-30 net_income_yoy 0.0014
   VCB 2026-09-30 nim 0.0293
-  VCB 2026-09-30 pb 1.5893
-  VCB 2026-09-30 pe 9.6693
+  VCB 2026-09-30 npl 0.0071
+  VCB 2026-09-30 pb 1.5745
+  VCB 2026-09-30 pe 9.5791
   VCB 2026-09-30 roa 0.0165
   VCB 2026-09-30 roe 0.1751
   VCB 2026-09-30 total_assets_yoy 0.1279
 
+Tự doanh 5 phiên gần nhất: ngày | số mã | ròng (tỷ đ)
+  2026-12-14 515 8,033.8
+  2026-12-11 516 -7,999.7
+  2026-12-10 540 1,118.8
+  2026-12-09 538 1,679.6
+  2026-12-08 580 -19,151.2
+Phiên có giá mà thiếu tự doanh: không
+
+Thuyết minh ngân hàng, quý mới nhất có số: mã | kỳ | CASA | nợ xấu | bao phủ
+  ABB 2026-09-30 8.47 1.42 86.77
+  ACB 2026-09-30 19.26 1.19 90.94
+  BAB 2026-09-30 3.50 1.19 127.33
+  BID 2026-09-30 19.90 1.85 73.43
+  BVB 2026-09-30 8.68 2.88 46.26
+  CTG 2026-09-30 22.67 1.20 160.40
+  EIB 2026-09-30 12.94 2.62 41.39
+  HDB 2026-09-30 7.57 3.42 45.99
+  KLB 2026-09-30 5.97 1.98 80.90
+  LPB 2026-09-30 6.55 1.87 62.82
+  MBB 2026-09-30 32.84 1.67 84.67
+  MSB 2026-09-30 20.42 2.70 47.17
+  NAB 2026-09-30 4.94 1.61 66.94
+  NVB 2026-09-30 9.85 4.87 25.49
+  OCB 2026-09-30 11.95 3.99 58.13
+  PCB 2026-09-30 9.74 2.85 50.07
+  PGB 2026-09-30 21.41 3.93 30.55
+  SGB 2026-09-30 8.05 3.06 34.74
+  SHB 2026-09-30 6.66 2.22 81.66
+  SSB 2026-09-30 10.80 2.28 70.98
+  STB 2026-09-30 18.96 7.33 34.83
+  TCB 2026-09-30 31.05 1.27 107.10
+  TPB 2026-09-30 16.35 2.10 57.02
+  VAB 2026-09-30 6.60 1.38 54.85
+  VBB 2026-09-30 5.24 2.28 62.36
+  VCB 2026-09-30 31.77 0.71 243.17
+  VIB 2026-09-30 11.35 3.20 41.77
+  VPB 2026-09-30 12.26 3.12 53.99
+
 Vĩ mô (bản mới nhất mỗi chuỗi): chuỗi | kỳ | giá trị | ngày công bố
-  GL_BRENT 2026-12-08 101.36 2026-12-11
-  GL_COMMOD_IDX 2026-10-31 224.9099476289 2026-12-11
-  GL_COPPER 2026-10-31 14507.9736363636 2026-12-11
-  GL_GOLD 2026-12-09 3783.66 2026-12-10
-  GL_WTI 2026-12-08 84.21 2026-12-11
-  US_CPI 2026-11-30 337.196 2026-12-11
-  US_FFR_EFF 2026-12-09 3.89 2026-12-11
-  US_FFR_UPPER 2026-12-09 4.0 2026-12-11
-  US_USD_BROAD 2026-12-04 124.5892 2026-12-11
-  US_UST10Y 2026-12-09 4.92 2026-12-11
-  US_UST1Y 2026-12-09 4.7 2026-12-11
-  US_UST2Y 2026-12-09 4.78 2026-12-11
-  US_UST5Y 2026-12-09 4.78 2026-12-11
+  GL_GOLD 2026-12-13 3700.59 2026-12-14
   VN_CORE_CPI_YOY 2026-11-30 3.68 2026-12-03
   VN_CPI_MOM 2026-11-30 -1.41 2026-12-03
   VN_CPI_YOY 2026-11-30 3.14 2026-12-03
@@ -224,29 +277,31 @@ Vĩ mô (bản mới nhất mỗi chuỗi): chuỗi | kỳ | giá trị | ngày 
   VN_IB_ON 2026-12-04 4.5 2026-12-07
   VN_PMI_MFG 2026-11-30 52.1 2026-12-01
   VN_USDVND_CENTRAL 2026-12-04 25700.0 2026-12-07
-  VN_USDVND_MKT 2026-12-09 26091.9 2026-12-10
+  VN_USDVND_MKT 2026-12-13 26090.0 2026-12-14
 
 Các bước chạy:
-  D.fin_items_vndirect ok 8385 
-  D.ratios_computed ok 6573 
+  D.fin_items_vndirect ok 8690 
+  D.ratios_computed ok 8146 
+  D.bank_notes_raw(28 mã) ok 258201 
+  D.bank_notes_items ok 7656 
+  D.bank_notes_probe ok 223 
   D.vnd_fin_raw(53 mã) ok 115013 
   D.vnd_fin_probe ok 485 
-  D.ratios_latest ok 21033 
-  C.currency_api ok 16 
+  D.ratios_latest ok 21034 
+  C.currency_api ok 20 
   C.vn_manual ok 14 
-  C.fred.PALLFNFINDEXM ok 12 
-  C.fred.CPIAUCSL ok 13 
-  C.fred.DGS2 ok 272 
-  C.fred.DGS5 ok 272 
-  C.fred.DGS10 ok 272 
-  C.fred.DTWEXBGS ok 269 
-  C.fred.DCOILWTICO ok 272 
-  C.fred.DCOILBRENTEU ok 276 
-  C.fred.PCOPPUSDM ok 12 
-  B.foreign ok 50076 
-  C.fred.DFF ok 399 
-  C.fred.DFEDTARU ok 399 
-  C.fred.DGS1 ok 272 
-  A.indices ok 165 
-  A.prices ok 50076 
-  A.securities ok 1516 
+  C.fred.DFEDTARU error 0 RuntimeError: Không tải được https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2025-11-09: The read operation timed out
+  C.fred.DGS1 error 0 bỏ qua: FRED không trả lời
+  C.fred.DGS2 error 0 bỏ qua: FRED không trả lời
+  C.fred.DGS5 error 0 bỏ qua: FRED không trả lời
+  C.fred.DGS10 error 0 bỏ qua: FRED không trả lời
+  C.fred.DTWEXBGS error 0 bỏ qua: FRED không trả lời
+  C.fred.DCOILWTICO error 0 bỏ qua: FRED không trả lời
+  C.fred.DCOILBRENTEU error 0 bỏ qua: FRED không trả lời
+  C.fred.PCOPPUSDM error 0 bỏ qua: FRED không trả lời
+  C.fred.PALLFNFINDEXM error 0 bỏ qua: FRED không trả lời
+  C.fred.CPIAUCSL error 0 bỏ qua: FRED không trả lời
+  C.fred.DFF error 0 RuntimeError: Không tải được https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=2025-11-09: The read operation timed out
+  B.prop_probe ok 14 
+  B.prop ok 15299 
+  B.foreign ok 47034 

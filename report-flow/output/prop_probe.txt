@@ -1,0 +1,14 @@
+== proprietary_trading 2026-12-04..2026-12-14: 3761 dòng; khoá: ['buyingVal', 'buyingValPct', 'buyingVol', 'buyingVolPct', 'code', 'date', 'floor', 'netVal', 'netVol', 'sellingVal', 'sellingValPct', 'sellingVol', 'sellingVolPct', 'type']
+{"code": "DP3", "type": "STOCK", "floor": "HNX", "date": "2026-12-04", "buyingVol": 4600.0, "buyingVolPct": 0.505050505, "sellingVol": 0.0, "sellingVolPct": 0.0, "buyingVal": 273600000.0, "buyingValPct": 0.506876175, "sellingVal": 0.0, "sellingValPct": 0.0, "netVal": 273600000.0, "netVol": 4600.0}
+{"code": "IDC", "type": "STOCK", "floor": "HNX", "date": "2026-12-04", "buyingVol": 0.0, "buyingVolPct": 0.0, "sellingVol": 7500.0, "sellingVolPct": 0.017687261, "buyingVal": 0.0, "buyingValPct": 0.0, "sellingVal": 259500000.0, "sellingValPct": 0.017747669, "netVal": -259500000.0, "netVol": -7500.0}
+{"code": "PVS", "type": "STOCK", "floor": "HNX", "date": "2026-12-04", "buyingVol": 230000.0, "buyingVolPct": 0.088505451, "sellingVol": 0.0, "sellingVolPct": 0.0, "buyingVal": 6160000000.0, "buyingValPct": 0.087615274, "sellingVal": 0.0, "sellingValPct": 0.0, "netVal": 6160000000.0, "netVol": 230000.0}
+{"code": "VCC", "type": "STOCK", "floor": "HNX", "date": "2026-12-04", "buyingVol": 0.0, "buyingVolPct": 0.0, "sellingVol": 600.0, "sellingVolPct": 0.3, "buyingVal": 0.0, "buyingValPct": 0.0, "sellingVal": 4800000.0, "sellingValPct": 0.3, "netVal": -4800000.0, "netVol": -600.0}
+{"code": "HNX", "type": "INDEX", "floor": "HNX", "date": "2026-12-04", "buyingVol": 234600.0, "buyingVolPct": 0.005938637, "sellingVol": 30700.0, "sellingVolPct": 0.000777136, "buyingVal": 6433600000.0, "buyingValPct": 0.012964855, "sellingVal": 501630000.0, "sellingValPct": 0.001010874, "netVal": 5931970000.0, "netVol": 203900.0}
+phiên | số mã | mua | bán | ròng (tỷ đ, nếu đơn vị là đồng)
+2026-12-04	539	0.0	0.0	4,960.6
+2026-12-07	533	0.0	0.0	-6,855.0
+2026-12-08	580	0.0	0.0	-19,151.2
+2026-12-09	538	0.0	0.0	1,679.6
+2026-12-10	540	0.0	0.0	1,118.8
+2026-12-11	516	0.0	0.0	-7,999.7
+2026-12-14	515	0.0	0.0	8,033.8
