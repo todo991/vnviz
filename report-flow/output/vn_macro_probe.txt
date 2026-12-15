@@ -1,13 +1,13 @@
-Dò nguồn vĩ mô Việt Nam 2026-12-15 02:55
+Dò nguồn vĩ mô Việt Nam 2026-12-15 03:12
 
 NSO wp-json: 20 bài
 NSO trang tìm kiếm: đọc được
 NSO 2026-11 (Báo cáo tình hình kinh tế – xã hội tháng Mười Một và 11 tháng năm 2026): {'VN_CPI_MOM': -1.41, 'VN_CPI_YOY': 3.14, 'VN_CPI_YTD_AVG': 4.44, 'VN_CORE_CPI_YTD_AVG': 4.19, 'VN_IIP_MOM': 3.6, 'VN_IIP_YOY': 18.6}
 NSO 2026-10 (Báo cáo tình hình kinh tế – xã hội tháng Mười và 10 tháng năm 2026): {'VN_CPI_MOM': 0.2, 'VN_CPI_YOY': 5.09, 'VN_CPI_YTD_AVG': 4.57, 'VN_CORE_CPI_YTD_AVG': 4.24, 'VN_IIP_MOM': 2.3, 'VN_IIP_YOY': 15.0}
-NSO 2023-10 (Báo cáo tình hình kinh tế xã hội tháng 10 và 10 tháng năm 2023): {'VN_CPI_YTD_AVG': 3.2, 'VN_CORE_CPI_YTD_AVG': 4.38, 'VN_IIP_MOM': 5.5, 'VN_IIP_YOY': 4.1}
-NSO 2022-10 (Báo cáo tình hình kinh tế xã hội tháng 10 và 10 tháng năm 2022): {'VN_CPI_MOM': 0.15, 'VN_CPI_YOY': 4.3, 'VN_CPI_YTD_AVG': 2.89, 'VN_CORE_CPI_YTD_AVG': 2.14, 'VN_IIP_MOM': 3.0, 'VN_IIP_YOY': 6.3}
-NSO 2022-07 (Báo cáo tình hình kinh tế xã hội tháng 7 và 7 tháng năm 2022): {'VN_CPI_MOM': 0.4, 'VN_CPI_YOY': 3.14, 'VN_CPI_YTD_AVG': 2.54, 'VN_CORE_CPI_YTD_AVG': 1.44, 'VN_IIP_MOM': 1.6, 'VN_IIP_YOY': 11.2}
-NSO 2021-07 (Báo cáo tình hình kinh tế xã hội tháng 7 và 7 tháng năm 2021): {'VN_CPI_MOM': 0.62, 'VN_CPI_YTD_AVG': 1.64, 'VN_CORE_CPI_YOY': 0.99, 'VN_IIP_MOM': 1.8, 'VN_IIP_YOY': 2.2}
+NSO bỏ báo cáo cũ 2023-10
+NSO bỏ báo cáo cũ 2022-10
+NSO bỏ báo cáo cũ 2022-07
+NSO bỏ báo cáo cũ 2021-07
 NSO không rõ kỳ: Báo cáo tình hình kinh tế - xã hội (https://www.nso.gov.vn/bao-cao-tinh-hinh-kinh-te-xa-hoi-hang-thang/)
 NHNN tỷ giá trung tâm: [('VN_USDVND_CENTRAL', '2026-12-15', 25701.0)]
 NHNN tổng phương tiện thanh toán: [('VN_M2_YTD', '2026-09', 8.36), ('VN_M2_BAL', '2026-09', 21069378.0)]
