@@ -1,0 +1,3 @@
+Bộ Tài chính Mỹ 2025: 140 số; thẻ có trong XML: ['BC_10YEAR', 'BC_1MONTH', 'BC_1YEAR', 'BC_1_5MONTH', 'BC_20YEAR', 'BC_2MONTH', 'BC_2YEAR', 'BC_30YEAR', 'BC_30YEARDISPLAY', 'BC_3MONTH', 'BC_3YEAR', 'BC_4MONTH', 'BC_5YEAR', 'BC_6MONTH', 'BC_7YEAR']
+Bộ Tài chính Mỹ 2026: 952 số; thẻ có trong XML: ['BC_10YEAR', 'BC_1MONTH', 'BC_1YEAR', 'BC_1_5MONTH', 'BC_20YEAR', 'BC_2MONTH', 'BC_2YEAR', 'BC_30YEAR', 'BC_30YEARDISPLAY', 'BC_3MONTH', 'BC_3YEAR', 'BC_4MONTH', 'BC_5YEAR', 'BC_6MONTH', 'BC_7YEAR']
+Fed New York: 546 số; trường: ['effectiveDate', 'percentPercentile1', 'percentPercentile25', 'percentPercentile75', 'percentPercentile99', 'percentRate', 'revisionIndicator', 'targetRateFrom', 'targetRateTo', 'type', 'volumeInBillions']
