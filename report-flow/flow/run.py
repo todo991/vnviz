@@ -183,6 +183,13 @@ def save_macro_cache(con, path):
     return len(rows)
 
 
+def new_obs(con, rows):
+    """Bỏ các số đã có (cùng chuỗi, kỳ, giá trị) để ngày công bố giữ là ngày thấy số lần đầu."""
+    seen = {(r[0], r[1], round(r[2], 6)) for r in con.execute(
+        "SELECT series_id, period_date, value FROM fact_macro_obs WHERE value IS NOT NULL")}
+    return [r for r in rows if (r["series_id"], r["period_date"], round(r["value"], 6)) not in seen]
+
+
 def run_macro(con, run_id, days, out_dir):
     db.upsert(con, "dim_macro_series", src_macro.catalog())
     cache = os.path.join(out_dir, "macro_cache.csv")
@@ -201,7 +208,7 @@ def run_macro(con, run_id, days, out_dir):
             fred_down = fred_down + 1 if n == 0 else 0
     step(con, run_id, "C.currency_api", lambda: db.upsert(con, "fact_macro_obs", src_macro.currency_api(10), "currency-api"))
     step(con, run_id, "C.vn_auto", lambda: db.upsert(
-        con, "fact_macro_obs", src_vn_macro.fetch(os.path.join(out_dir, "vn_macro_probe.txt"))))
+        con, "fact_macro_obs", new_obs(con, src_vn_macro.fetch(os.path.join(out_dir, "vn_macro_probe.txt")))))
     step(con, run_id, "C.vn_manual", lambda: db.upsert(con, "fact_macro_obs", src_macro.manual()))
     step(con, run_id, "C.cache_save", lambda: save_macro_cache(con, cache))
 

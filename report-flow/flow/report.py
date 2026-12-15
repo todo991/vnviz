@@ -272,7 +272,7 @@ def build(con):
             else:
                 ref = prev
             chg = None if not ref else last["value"] - ref["value"]
-            d = 2 if s["unit"] not in ("VND/USD", "USD/tấn") else 0
+            d = 2 if s["unit"] not in ("VND/USD", "USD/tấn", "tỷ đồng") else 0
             rows.append([s["name"], s["country"], last["period_label"], num(last["value"], d), E(s["unit"]),
                          (("+" if chg and chg > 0 else "") + num(chg, d)) if chg is not None else "–",
                          ref["period_label"] if ref else "–", vdate(last["release_date"]), (last["source"] or "")[:40]])

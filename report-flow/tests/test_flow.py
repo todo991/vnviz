@@ -186,6 +186,20 @@ class TestVnMacro(unittest.TestCase):
         self.assertEqual(got["VN_IIP_YOY"], 18.6)
         self.assertNotIn("VN_GDP_YOY", got)
 
+    def test_parse_sbv(self):
+        import src_vn_macro as v
+        t = v.html_to_text("<p>Ngân hàng Nhà nước Việt Nam công bố tỷ giá trung tâm của Đồng Việt Nam với Đô la Mỹ, "
+                           "áp dụng cho ngày 15/12/2026 như sau:</p><table><tr><td><b>1 Đô la Mỹ =</b></td>"
+                           "<td>25.701 VND</td></tr><tr><td>Ngày ban hành</td><td>15/12/2026</td></tr></table>")
+        r = v.parse_sbv_central(t)
+        self.assertEqual((r["period_date"], r["value"], r["release_date"]), ("2026-12-15", 25701.0, "2026-12-15"))
+        t = v.html_to_text("<h3>THÁNG 09 NĂM 2026</h3><table><tr><td>Tổng phương tiện thanh toán (*)</td>"
+                           "<td>21.069.378</td><td>8,36</td></tr></table>")
+        got = {r["series_id"]: r for r in v.parse_sbv_m2(t, "2026-12-15")}
+        self.assertEqual(got["VN_M2_YTD"]["value"], 8.36)
+        self.assertEqual(got["VN_M2_BAL"]["value"], 21069378.0)
+        self.assertEqual(got["VN_M2_YTD"]["period_date"], "2026-09-30")
+
     def test_parse_pmi(self):
         import src_vn_macro as v
         text = ("S&P Global Vietnam Manufacturing PMI News Release Embargoed until 0730 ICT 1 October 2025 "

@@ -3,8 +3,9 @@
 - Cục Thống kê (nso.gov.vn): báo cáo tình hình kinh tế – xã hội hằng tháng (đầu tháng sau).
   Đọc CPI so tháng trước, so cùng kỳ, CPI bình quân từ đầu năm, lạm phát cơ bản, IIP, và GDP khi là báo cáo quý.
 - S&P Global (pmi.spglobal.com): thông cáo PMI sản xuất Việt Nam (ngày làm việc đầu tháng).
-- NHNN (sbv.gov.vn): trang thống kê nạp số bằng JavaScript, nên hiện chỉ dò (probe) xem trang gọi dữ liệu từ đâu;
-  tỷ giá trung tâm, liên ngân hàng, tín dụng, M2 vẫn lấy từ file tay cho tới khi tìm được đường đọc.
+- NHNN (sbv.gov.vn): tỷ giá trung tâm (hằng ngày) và tổng phương tiện thanh toán (M2, hằng tháng).
+  Cổng thống kê tín dụng và lãi suất liên ngân hàng (dttktt.sbv.gov.vn) không trả lời máy chạy GitHub, nên chỉ dò;
+  tín dụng, liên ngân hàng, TPCP vẫn lấy từ file tay.
 
 Số đọc được ghi với release_date là ngày đăng bài, period_date là ngày cuối kỳ, nên số tháng không bị lặp thành số ngày.
 Trang nào không đọc được thì bỏ qua và ghi lý do vào file probe; file tay inputs/vn_macro.csv vẫn là lớp dự phòng.
@@ -228,42 +229,88 @@ def pmi(log):
     return rows
 
 
-# ---------- NHNN: chỉ dò ----------
-def sbv_probe(log):
+# ---------- NHNN ----------
+SBV_FALLBACK = {
+    "tỷ giá trung tâm": "https://sbv.gov.vn/tỷ-giá",
+    "tổng phương tiện thanh toán": "https://sbv.gov.vn/tổng-phương-tiện-thanh-toán-và-tiền-gửi-của-khách-hàng-tại-tctd",
+}
+
+
+def _vn_date(s):
+    d, m, y = s.split("/")
+    return dt.date(int(y), int(m), int(d)).isoformat()
+
+
+def parse_sbv_central(text):
+    m = re.search(r"áp dụng cho ngày\s+(\d{1,2}/\d{1,2}/\d{4})", text)
+    v = re.search(r"1 Đô la Mỹ\s*=\s*(\d{2}\.\d{3})\s*VND", text)
+    if not (m and v):
+        return None
+    day = _vn_date(m.group(1))
+    rel = re.search(r"Ngày ban hành\s+(\d{1,2}/\d{1,2}/\d{4})", text)
+    return {"series_id": "VN_USDVND_CENTRAL", "period_date": day, "period_label": day,
+            "value": vn_num(v.group(1)), "release_date": _vn_date(rel.group(1)) if rel else day}
+
+
+def parse_sbv_m2(text, release_date):
+    m = re.search(r"THÁNG\s+(\d{1,2})\s+NĂM\s+(\d{4})", text, re.I)
+    v = re.search(r"Tổng phương tiện thanh toán\s*(?:\(\*\))?\s*([\d.]+)\s+(-?\d+(?:,\d+)?)", text)
+    if not (m and v):
+        return []
+    y, mth = int(m.group(2)), int(m.group(1))
+    base = {"period_date": month_end(y, mth).isoformat(), "period_label": f"{y}-{mth:02d}", "release_date": release_date}
+    return [dict(base, series_id="VN_M2_YTD", value=vn_num(v.group(2))),
+            dict(base, series_id="VN_M2_BAL", value=vn_num(v.group(1)))]
+
+
+def sbv(log):
+    """Đọc tỷ giá trung tâm và tổng phương tiện thanh toán; dò thêm các trang thống kê khác."""
+    pages = dict(SBV_FALLBACK)
+    others = []
     try:
         page = get_text(SBV_SEED, tries=2, timeout=60)
+        for href, label in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', page, re.S):
+            lab = html_to_text(label).strip().lower()
+            url = urllib.parse.urljoin(SBV_SEED, href)
+            if lab == "tỷ giá trung tâm":
+                pages["tỷ giá trung tâm"] = url
+            elif lab.startswith("tổng phương tiện thanh toán"):
+                pages["tổng phương tiện thanh toán"] = url
+            elif any(w in lab for w in SBV_WANT):
+                others.append((url, lab[:60]))
     except Exception as e:  # noqa: BLE001
-        log.append(f"NHNN lỗi trang mốc: {e}")
-        return
-    links = re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', page, re.S)
-    picked = []
-    for href, label in links:
-        lab = html_to_text(label).strip().lower()
-        if any(w in lab for w in SBV_WANT):
-            picked.append((urllib.parse.urljoin(SBV_SEED, href), lab[:60]))
-    log.append(f"NHNN: {len(links)} link, chọn {len(picked)}")
-    for url, lab in list(dict.fromkeys(picked))[:8]:
+        log.append(f"NHNN lỗi trang mốc, dùng link đã biết: {e}")
+    rows = []
+    today = dt.date.today().isoformat()
+    for key, url in pages.items():
+        try:
+            text = html_to_text(get_text(url, tries=2, timeout=90))
+        except Exception as e:  # noqa: BLE001
+            log.append(f"NHNN {key} lỗi: {e}")
+            continue
+        got = [parse_sbv_central(text)] if key == "tỷ giá trung tâm" else parse_sbv_m2(text, today)
+        got = [r for r in got if r]
+        log.append(f"NHNN {key}: {[(r['series_id'], r['period_label'], r['value']) for r in got] or 'không đọc được'}")
+        for r in got:
+            r["source"] = "NHNN: " + url
+        rows += got
+    for url, lab in list(dict.fromkeys(others))[:6]:
         try:
             raw = get_text(url, tries=1, timeout=90)
+            nums = re.findall(r"\d{1,3}(?:[.,]\d{3})+(?:[.,]\d+)?|\d+,\d+", html_to_text(raw))[:12]
+            log.append(f"  dò {lab} -> {len(raw)} ký tự, số thấy: {nums}")
         except Exception as e:  # noqa: BLE001
-            log.append(f"  {lab} -> lỗi {e}")
-            continue
-        apis = sorted(set(re.findall(r'["\'](/(?:o|api|jsonws|c/portal)[^"\'\s<>]{3,160})["\']', raw)))[:25]
-        nums = re.findall(r"\d{1,3}(?:[.,]\d{3})+(?:[.,]\d+)?|\d+,\d+\s*%", html_to_text(raw))[:15]
-        log.append(f"  {lab} -> {url} ({len(raw)} ký tự)\n    đường gọi: {apis}\n    số thấy trong trang: {nums}")
+            log.append(f"  dò {lab} -> lỗi {e}")
+    return rows
 
 
 def fetch(probe_path=None):
     log, rows = [], []
-    for name, fn in (("NSO", nso), ("PMI", pmi)):
+    for name, fn in (("NSO", nso), ("NHNN", sbv), ("PMI", pmi)):
         try:
             rows += fn(log)
         except Exception as e:  # noqa: BLE001
             log.append(f"{name} lỗi: {type(e).__name__}: {e}")
-    try:
-        sbv_probe(log)
-    except Exception as e:  # noqa: BLE001
-        log.append(f"NHNN lỗi: {type(e).__name__}: {e}")
     if probe_path:
         with open(probe_path, "w", encoding="utf-8") as f:
             f.write(f"Dò nguồn vĩ mô Việt Nam {dt.datetime.now():%Y-%m-%d %H:%M}\n\n" + "\n".join(log) + "\n")

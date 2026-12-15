@@ -14,10 +14,12 @@ Trạng thái "đã chạy" nghĩa là đã tải được trong lượt GitHub 
 | C | Fed funds, UST 1/2/5/10Y, USD rộng, WTI, Brent | FRED (lượt nào FRED không trả lời thì dùng số lượt trước trong output/macro_cache.csv) | ngày | đã chạy |
 | C | Đồng, chỉ số hàng hoá, CPI Mỹ | FRED | tháng | đã chạy |
 | C | Vàng, USD/VND thị trường | currency-api qua jsDelivr | ngày | đã chạy |
-| C | Tỷ giá trung tâm, LNH, TPCP VN | nhập tay (NHNN, VIRA) | ngày/tuần | nhập tay |
+| C | Tỷ giá trung tâm USD/VND | tự đọc trang tỷ giá của NHNN (sbv.gov.vn); file tay làm dự phòng | ngày, trước 9h | đang chạy thử |
+| C | Lãi suất LNH, TPCP VN | nhập tay (NHNN, VIRA); cổng thống kê NHNN không trả lời máy chạy GitHub | ngày/tuần | nhập tay |
 | C | CPI (so tháng trước, so cùng kỳ, bình quân), lạm phát cơ bản, IIP, GDP quý | tự đọc báo cáo kinh tế – xã hội của Cục Thống kê (nso.gov.vn); file tay làm dự phòng | tháng (đăng đầu tháng sau), GDP theo quý | đang chạy thử |
 | C | PMI sản xuất | tự đọc thông cáo S&P Global; file tay làm dự phòng | tháng (ngày làm việc đầu tháng) | đang chạy thử |
-| C | Tín dụng, M2 | NHNN: trang nạp số bằng JavaScript, đang dò đường đọc (output/vn_macro_probe.txt) | tháng | còn trống |
+| C | Tổng phương tiện thanh toán (M2): số dư và tăng so cuối năm trước | tự đọc trang thống kê NHNN (sbv.gov.vn) | tháng, trễ khoảng 2–3 tháng | đang chạy thử |
+| C | Tăng trưởng tín dụng | NHNN; cổng thống kê không trả lời máy chạy GitHub, chưa có nguồn tự động | tháng | còn trống |
 | D | P/E, P/B, P/S, ROE/ROA TTM, EPS, BVPS, vốn hoá, sở hữu NN | VNDirect finfo (ratios/latest) | ngày/quý | đã chạy |
 | D | BCTC quý (CĐKT, KQKD, LCTT), doanh nghiệp và ngân hàng | VNDirect finfo (financial_statements, financial_models) | quý | đã chạy, 50 mã |
 | D | NIM, CIR, ROE, ROIC, D/E, FCF, EV/EBITDA, tăng trưởng | tự tính từ BCTC | quý | đã chạy |

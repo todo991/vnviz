@@ -41,8 +41,8 @@ Mã nguồn đặt trên nhánh `report-flow` của repo riêng todo991/vnviz, t
   - Bao phủ nợ xấu = dự phòng rủi ro cho vay KH (CĐKT VNDirect) / nợ nhóm 3-5.
 - LDR theo quy định, CAR: chưa đưa vào.
 - Công ty chứng khoán và bảo hiểm dùng mẫu BCTC khác, chưa chuẩn hoá. Số cổ phiếu dùng số hiện tại cho mọi kỳ.
-- Vĩ mô Việt Nam: CPI, lạm phát cơ bản, IIP, GDP và PMI tự đọc (`flow/src_vn_macro.py`); kết quả dò nguồn ở `output/vn_macro_probe.txt`.
-  Tỷ giá trung tâm, liên ngân hàng, TPCP vẫn nhập tay trong `inputs/vn_macro.csv`; tín dụng, M2 còn trống.
+- Vĩ mô Việt Nam: CPI, lạm phát cơ bản, IIP, GDP (Cục Thống kê), tỷ giá trung tâm và M2 (NHNN) tự đọc (`flow/src_vn_macro.py`);
+  kết quả từng nguồn ở `output/vn_macro_probe.txt`. PMI, liên ngân hàng, TPCP vẫn nhập tay trong `inputs/vn_macro.csv`; tín dụng còn trống.
 - Số tự động đã lấy được lưu ở `output/macro_cache.csv`, để lượt nào FRED không trả lời thì report vẫn có số gần nhất.
 - DXY: dùng chỉ số USD rộng của Fed (FRED DTWEXBGS) thay thế vì FRED không có DXY.
 - Tỷ lệ của VNDirect là số thập phân (0,176 = 17,6%); report đã nhân 100.

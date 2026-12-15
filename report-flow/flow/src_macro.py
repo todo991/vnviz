@@ -3,8 +3,8 @@
 - Mỹ và hàng hoá: FRED (CSV công khai, không cần khoá).
 - Vàng và tỷ giá USD/VND tham khảo quốc tế: gói npm @fawazahmed0/currency-api qua CDN jsDelivr
   (số đóng cửa ngày hôm trước; không phải tỷ giá NHNN).
-- Việt Nam: CPI, lạm phát cơ bản, IIP, GDP (Cục Thống kê) và PMI (S&P Global) đọc tự động ở src_vn_macro.py.
-  Tỷ giá trung tâm, liên ngân hàng, TPCP, tín dụng, M2 vẫn nạp từ file inputs/vn_macro.csv
+- Việt Nam: CPI, lạm phát cơ bản, IIP, GDP (Cục Thống kê), tỷ giá trung tâm, M2 (NHNN) và PMI (S&P Global)
+  đọc tự động ở src_vn_macro.py. Liên ngân hàng, TPCP, tín dụng vẫn nạp từ file inputs/vn_macro.csv
   (mỗi dòng ghi rõ kỳ dữ liệu, ngày công bố và nguồn); file này cũng là lớp dự phòng cho các số tự động.
 
 Quy ước: period_date là ngày cuối kỳ (tháng -> ngày cuối tháng), release_date là ngày công bố/ngày lấy số.
@@ -25,7 +25,7 @@ MANUAL = os.path.join(HERE, "..", "inputs", "vn_macro.csv")
 # series_id, tên, nước, đơn vị, tần suất, loại giá trị, nguồn, mã ở nguồn
 SERIES = [
     # --- Việt Nam (file tay) ---
-    ("VN_USDVND_CENTRAL", "Tỷ giá trung tâm USD/VND", "VN", "VND/USD", "D", "level", "manual:SBV", ""),
+    ("VN_USDVND_CENTRAL", "Tỷ giá trung tâm USD/VND", "VN", "VND/USD", "D", "level", "NHNN (tự động) + file tay", ""),
     ("VN_IB_ON", "Lãi suất liên ngân hàng qua đêm", "VN", "%/năm", "D", "rate", "manual:SBV/VIRA", ""),
     ("VN_IB_1W", "Lãi suất liên ngân hàng 1 tuần", "VN", "%/năm", "D", "rate", "manual:SBV/VIRA", ""),
     ("VN_IB_1M", "Lãi suất liên ngân hàng 1 tháng", "VN", "%/năm", "D", "rate", "manual:SBV/VIRA", ""),
@@ -39,7 +39,8 @@ SERIES = [
     ("VN_CORE_CPI_YOY", "Lạm phát cơ bản so cùng kỳ", "VN", "%", "M", "yoy", "NSO (tự động) + file tay", ""),
     ("VN_PMI_MFG", "PMI sản xuất", "VN", "điểm", "M", "level", "S&P Global (tự động) + file tay", ""),
     ("VN_CREDIT_YTD", "Tăng trưởng tín dụng từ đầu năm", "VN", "%", "M", "ytd", "manual:SBV", ""),
-    ("VN_M2_YTD", "Tăng trưởng M2 từ đầu năm", "VN", "%", "M", "ytd", "manual:SBV", ""),
+    ("VN_M2_YTD", "Tăng trưởng M2 so cuối năm trước", "VN", "%", "M", "ytd", "NHNN (tự động) + file tay", ""),
+    ("VN_M2_BAL", "Tổng phương tiện thanh toán (số dư)", "VN", "tỷ đồng", "M", "level", "NHNN (tự động)", ""),
     ("VN_GDP_YOY", "GDP so cùng kỳ", "VN", "%", "Q", "yoy", "NSO (tự động) + file tay", ""),
     ("VN_IIP_YOY", "IIP so cùng kỳ", "VN", "%", "M", "yoy", "NSO (tự động) + file tay", ""),
     # Việt Nam đọc tự động từ Cục Thống kê (thêm ở src_vn_macro)
