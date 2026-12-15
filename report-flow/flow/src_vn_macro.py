@@ -244,7 +244,7 @@ def sbv_probe(log):
     log.append(f"NHNN: {len(links)} link, chọn {len(picked)}")
     for url, lab in list(dict.fromkeys(picked))[:8]:
         try:
-            raw = get_text(url, tries=1, timeout=60)
+            raw = get_text(url, tries=1, timeout=90)
         except Exception as e:  # noqa: BLE001
             log.append(f"  {lab} -> lỗi {e}")
             continue

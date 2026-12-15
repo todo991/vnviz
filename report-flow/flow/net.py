@@ -11,6 +11,7 @@ UA = "stock-report-flow/0.1"
 def get_text(url, params=None, tries=4, timeout=120, safe=":~,", headers=None):
     if params:
         url = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params, safe=safe)
+    url = urllib.parse.quote(url, safe=":/?&=%#~,+@;!$'()*[]")  # đường dẫn có chữ tiếng Việt
     last = None
     for i in range(tries):
         try:
