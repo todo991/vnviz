@@ -184,10 +184,22 @@ def save_macro_cache(con, path):
 
 
 def new_obs(con, rows):
-    """Bỏ các số đã có (cùng chuỗi, kỳ, giá trị) để ngày công bố giữ là ngày thấy số lần đầu."""
-    seen = {(r[0], r[1], round(r[2], 6)) for r in con.execute(
-        "SELECT series_id, period_date, value FROM fact_macro_obs WHERE value IS NOT NULL")}
-    return [r for r in rows if (r["series_id"], r["period_date"], round(r["value"], 6)) not in seen]
+    """Bỏ các số đã có (cùng chuỗi, kỳ, giá trị) để ngày công bố giữ là ngày thấy số sớm nhất.
+    Nếu số đã có mang ngày muộn hơn ngày công bố thật vừa đọc được thì thay bằng ngày thật."""
+    out = []
+    for r in rows:
+        key = (r["series_id"], r["period_date"])
+        same = [x[0] for x in con.execute(
+            "SELECT release_date FROM fact_macro_obs WHERE series_id=? AND period_date=? AND ABS(value-?)<1e-9",
+            (*key, r["value"]))]
+        if not same:
+            out.append(r)
+        elif min(same) > r["release_date"]:
+            con.execute("DELETE FROM fact_macro_obs WHERE series_id=? AND period_date=? AND ABS(value-?)<1e-9",
+                        (*key, r["value"]))
+            out.append(r)
+    con.commit()
+    return out
 
 
 def run_macro(con, run_id, days, out_dir):

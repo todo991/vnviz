@@ -122,8 +122,17 @@ def parse_nso(text, year, month):
 
 
 def _published(raw_html):
-    m = re.search(r'article:published_time"\s+content="(\d{4}-\d{2}-\d{2})', raw_html)
-    return m.group(1) if m else None
+    for pat in (r'article:published_time"[^>]*?content="(\d{4}-\d{2}-\d{2})',
+                r'content="(\d{4}-\d{2}-\d{2})[^"]*"[^>]*article:published_time',
+                r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})',
+                r'<time[^>]+datetime="(\d{4}-\d{2}-\d{2})'):
+        m = re.search(pat, raw_html)
+        if m:
+            return m.group(1)
+    return None
+
+
+NSO_DATES = {}  # link -> ngày đăng, lấy từ wp-json
 
 
 def nso_find(log, limit=8):
@@ -132,7 +141,10 @@ def nso_find(log, limit=8):
     q = "Báo cáo tình hình kinh tế xã hội"
     try:
         js = json.loads(get_text(NSO + "/wp-json/wp/v2/posts", {"search": q, "per_page": 20}, tries=2, timeout=60, safe=""))
-        urls += [p.get("link", "") for p in js if isinstance(p, dict)]
+        for p in js:
+            if isinstance(p, dict) and p.get("link"):
+                urls.append(p["link"])
+                NSO_DATES[p["link"].rstrip("/") + "/"] = (p.get("date") or "")[:10] or None
         log.append(f"NSO wp-json: {len(js)} bài")
     except Exception as e:  # noqa: BLE001
         log.append(f"NSO wp-json lỗi: {e}")
@@ -169,7 +181,10 @@ def nso(log):
             log.append(f"NSO không rõ kỳ: {title[:80]} ({url})")
             continue
         y, mth = per
-        rel = _published(raw) or dt.date.today().isoformat()
+        if (dt.date.today() - month_end(y, mth)).days > 400:  # chỉ giữ báo cáo trong khoảng 13 tháng gần nhất
+            log.append(f"NSO bỏ báo cáo cũ {y}-{mth:02d}")
+            continue
+        rel = NSO_DATES.get(url) or _published(raw) or dt.date.today().isoformat()
         vals = parse_nso(text, y, mth)
         log.append(f"NSO {y}-{mth:02d} ({title[:70]}): {vals}")
         for sid, v in vals.items():

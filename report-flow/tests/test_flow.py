@@ -200,6 +200,18 @@ class TestVnMacro(unittest.TestCase):
         self.assertEqual(got["VN_M2_BAL"]["value"], 21069378.0)
         self.assertEqual(got["VN_M2_YTD"]["period_date"], "2026-09-30")
 
+    def test_new_obs_keeps_earliest_date(self):
+        import run
+        con = db.connect(os.path.join(tempfile.mkdtemp(), "t.db"))
+        db.upsert(con, "dim_macro_series", src_macro.catalog())
+        row = {"series_id": "VN_CPI_YOY", "period_date": "2026-11-30", "period_label": "2026-11", "value": 3.14}
+        db.upsert(con, "fact_macro_obs", [dict(row, release_date="2026-12-15")])
+        self.assertEqual(run.new_obs(con, [dict(row, release_date="2026-12-16")]), [])
+        got = run.new_obs(con, [dict(row, release_date="2026-12-06")])
+        self.assertEqual(len(got), 1)
+        self.assertEqual(con.execute("SELECT COUNT(*) FROM fact_macro_obs").fetchone()[0], 0)
+        con.close()
+
     def test_parse_pmi(self):
         import src_vn_macro as v
         text = ("S&P Global Vietnam Manufacturing PMI News Release Embargoed until 0730 ICT 1 October 2025 "
