@@ -20,6 +20,7 @@ import src_bank_notes  # noqa: E402
 import src_macro  # noqa: E402
 import src_vnd_fin  # noqa: E402
 import src_vn_macro  # noqa: E402
+import src_us_macro  # noqa: E402
 import src_vndirect as vnd  # noqa: E402
 
 
@@ -207,9 +208,15 @@ def run_macro(con, run_id, days, out_dir):
     cache = os.path.join(out_dir, "macro_cache.csv")
     step(con, run_id, "C.cache_load", lambda: load_macro_cache(con, cache))
     start = (dt.date.today() - dt.timedelta(days=max(days, 400))).isoformat()
+    us_log = []
+    for job, fn in (("C.ust_treasury", src_us_macro.treasury), ("C.effr_nyfed", src_us_macro.nyfed)):
+        step(con, run_id, job, lambda fn=fn, job=job: db.upsert(con, "fact_macro_obs", fn(start, us_log),
+                                                    {"C.ust_treasury": "Bộ Tài chính Mỹ", "C.effr_nyfed": "Fed New York"}[job]))
+    with open(os.path.join(out_dir, "us_macro_probe.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(us_log) + "\n")
     fred_down = 0
     for s in src_macro.catalog():
-        if s["source"] == "FRED":
+        if s["source"] == "FRED" and s["series_id"] not in src_us_macro.COVERED:
             if fred_down >= 2:   # FRED treo hai chuỗi liền thì bỏ các chuỗi còn lại, dùng số đã lưu
                 db.log_run(con, run_id, f"C.fred.{s['source_code']}", db.now(), 0, "error",
                            "bỏ qua: FRED không trả lời, dùng số lượt trước")

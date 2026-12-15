@@ -1,6 +1,7 @@
 """Nhóm C: vĩ mô.
 
-- Mỹ và hàng hoá: FRED (CSV công khai, không cần khoá).
+- Lợi suất UST: Bộ Tài chính Mỹ; Fed funds: Fed New York (src_us_macro.py), vì FRED hay không trả lời máy chạy GitHub.
+- Dầu, đồng, chỉ số hàng hoá, CPI Mỹ, chỉ số USD: FRED (CSV công khai, không cần khoá).
 - Vàng và tỷ giá USD/VND tham khảo quốc tế: gói npm @fawazahmed0/currency-api qua CDN jsDelivr
   (số đóng cửa ngày hôm trước; không phải tỷ giá NHNN).
 - Việt Nam: CPI, lạm phát cơ bản, IIP, GDP (Cục Thống kê), tỷ giá trung tâm, M2 (NHNN) và PMI (S&P Global)
@@ -47,12 +48,12 @@ SERIES = [
     ("VN_CORE_CPI_YTD_AVG", "Lạm phát cơ bản bình quân từ đầu năm so cùng kỳ", "VN", "%", "M", "ytd", "NSO (tự động)", ""),
     ("VN_IIP_MOM", "IIP so tháng trước", "VN", "%", "M", "mom", "NSO (tự động)", ""),
     # --- Thế giới (tự động) ---
-    ("US_FFR_EFF", "Fed funds hiệu dụng", "US", "%", "D", "rate", "FRED", "DFF"),
-    ("US_FFR_UPPER", "Fed funds trần mục tiêu", "US", "%", "D", "rate", "FRED", "DFEDTARU"),
-    ("US_UST1Y", "Lợi suất UST 1 năm", "US", "%", "D", "rate", "FRED", "DGS1"),
-    ("US_UST2Y", "Lợi suất UST 2 năm", "US", "%", "D", "rate", "FRED", "DGS2"),
-    ("US_UST5Y", "Lợi suất UST 5 năm", "US", "%", "D", "rate", "FRED", "DGS5"),
-    ("US_UST10Y", "Lợi suất UST 10 năm", "US", "%", "D", "rate", "FRED", "DGS10"),
+    ("US_FFR_EFF", "Fed funds hiệu dụng", "US", "%", "D", "rate", "Fed New York", "EFFR"),
+    ("US_FFR_UPPER", "Fed funds trần mục tiêu", "US", "%", "D", "rate", "Fed New York", "targetRateTo"),
+    ("US_UST1Y", "Lợi suất UST 1 năm", "US", "%", "D", "rate", "Bộ Tài chính Mỹ", "BC_1YEAR"),
+    ("US_UST2Y", "Lợi suất UST 2 năm", "US", "%", "D", "rate", "Bộ Tài chính Mỹ", "BC_2YEAR"),
+    ("US_UST5Y", "Lợi suất UST 5 năm", "US", "%", "D", "rate", "Bộ Tài chính Mỹ", "BC_5YEAR"),
+    ("US_UST10Y", "Lợi suất UST 10 năm", "US", "%", "D", "rate", "Bộ Tài chính Mỹ", "BC_10YEAR"),
     ("US_USD_BROAD", "Chỉ số USD rộng (Fed, thay cho DXY)", "US", "điểm", "D", "level", "FRED", "DTWEXBGS"),
     ("GL_WTI", "Dầu WTI", "GLOBAL", "USD/thùng", "D", "level", "FRED", "DCOILWTICO"),
     ("GL_BRENT", "Dầu Brent", "GLOBAL", "USD/thùng", "D", "level", "FRED", "DCOILBRENTEU"),

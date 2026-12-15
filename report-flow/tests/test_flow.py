@@ -223,5 +223,25 @@ class TestVnMacro(unittest.TestCase):
         r = v.parse_pmi("Vietnam Manufacturing PMI rose to 51.2 in December", "2027-01-02")
         self.assertEqual(r["period_label"], "2026-12")
 
+
+class TestUsMacro(unittest.TestCase):
+    def test_treasury_xml(self):
+        import src_us_macro as u
+        xml = ("<entry><content><m:properties><d:Id m:type='Edm.Int32'>1</d:Id>"
+               "<d:NEW_DATE m:type='Edm.DateTime'>2026-12-12T00:00:00</d:NEW_DATE>"
+               "<d:BC_1YEAR m:type='Edm.Double'>3.61</d:BC_1YEAR><d:BC_2YEAR m:type='Edm.Double'>3.52</d:BC_2YEAR>"
+               "<d:BC_5YEAR m:type='Edm.Double'>3.70</d:BC_5YEAR><d:BC_10YEAR m:type='Edm.Double'>4.12</d:BC_10YEAR>"
+               "</m:properties></content></entry>")
+        got = {r["series_id"]: r["value"] for r in u.parse_treasury_xml(xml, "2026-01-01")}
+        self.assertEqual(got, {"US_UST1Y": 3.61, "US_UST2Y": 3.52, "US_UST5Y": 3.70, "US_UST10Y": 4.12})
+        self.assertEqual(u.parse_treasury_xml(xml, "2027-01-01"), [])
+
+    def test_nyfed(self):
+        import src_us_macro as u
+        js = {"refRates": [{"effectiveDate": "2026-12-12", "type": "EFFR", "percentRate": 3.58,
+                            "targetRateFrom": 3.5, "targetRateTo": 3.75}]}
+        got = {r["series_id"]: r["value"] for r in u.parse_nyfed(js)}
+        self.assertEqual(got, {"US_FFR_EFF": 3.58, "US_FFR_UPPER": 3.75})
+
 if __name__ == "__main__":
     unittest.main()

@@ -11,7 +11,9 @@ Trạng thái "đã chạy" nghĩa là đã tải được trong lượt GitHub 
 | B | Khối ngoại mua/bán/ròng theo mã | VNDirect finfo (foreigns) | ngày | đã chạy |
 | B | Dòng tiền theo ngành, A/D, KL tăng/giảm, tỷ lệ so thanh khoản | tính trong view SQL | ngày | đã chạy |
 | B | Tự doanh mua/bán/ròng theo mã (cổ phiếu 3 sàn) | VNDirect finfo (proprietary_trading) | ngày, sau giờ đóng cửa | đã chạy |
-| C | Fed funds, UST 1/2/5/10Y, USD rộng, WTI, Brent | FRED (lượt nào FRED không trả lời thì dùng số lượt trước trong output/macro_cache.csv) | ngày | đã chạy |
+| C | Lợi suất UST 1/2/5/10Y | Bộ Tài chính Mỹ, bảng lợi suất par hằng ngày (XML, không cần khoá) | ngày, sau giờ đóng cửa Mỹ | đang chạy thử |
+| C | Fed funds hiệu dụng (EFFR), biên trên mục tiêu | Fed New York, API công khai | ngày, sáng hôm sau giờ Mỹ | đang chạy thử |
+| C | USD rộng, WTI, Brent | FRED (lượt nào FRED không trả lời thì dùng số lượt trước trong output/macro_cache.csv) | ngày | FRED không trả lời từ 14/12 |
 | C | Đồng, chỉ số hàng hoá, CPI Mỹ | FRED | tháng | đã chạy |
 | C | Vàng, USD/VND thị trường | currency-api qua jsDelivr | ngày | đã chạy |
 | C | Tỷ giá trung tâm USD/VND | tự đọc trang tỷ giá của NHNN (sbv.gov.vn); file tay làm dự phòng | ngày, trước 9h | đang chạy thử |
