@@ -1,38 +1,10 @@
-== proprietary_trading 2026-12-04..2026-12-14: 3761 dòng; khoá: ['buyingVal', 'buyingValPct', 'buyingVol', 'buyingVolPct', 'code', 'date', 'floor', 'netVal', 'netVol', 'sellingVal', 'sellingValPct', 'sellingVol', 'sellingVolPct', 'type']
-{"code": "DP3", "type": "STOCK", "floor": "HNX", "date": "2026-12-04", "buyingVol": 4600.0, "buyingVolPct": 0.505050505, "sellingVol": 0.0, "sellingVolPct": 0.0, "buyingVal": 273600000.0, "buyingValPct": 0.506876175, "sellingVal": 0.0, "sellingValPct": 0.0, "netVal": 273600000.0, "netVol": 4600.0}
-{"code": "IDC", "type": "STOCK", "floor": "HNX", "date": "2026-12-04", "buyingVol": 0.0, "buyingVolPct": 0.0, "sellingVol": 7500.0, "sellingVolPct": 0.017687261, "buyingVal": 0.0, "buyingValPct": 0.0, "sellingVal": 259500000.0, "sellingValPct": 0.017747669, "netVal": -259500000.0, "netVol": -7500.0}
-{"code": "PVS", "type": "STOCK", "floor": "HNX", "date": "2026-12-04", "buyingVol": 230000.0, "buyingVolPct": 0.088505451, "sellingVol": 0.0, "sellingVolPct": 0.0, "buyingVal": 6160000000.0, "buyingValPct": 0.087615274, "sellingVal": 0.0, "sellingValPct": 0.0, "netVal": 6160000000.0, "netVol": 230000.0}
-{"code": "VCC", "type": "STOCK", "floor": "HNX", "date": "2026-12-04", "buyingVol": 0.0, "buyingVolPct": 0.0, "sellingVol": 600.0, "sellingVolPct": 0.3, "buyingVal": 0.0, "buyingValPct": 0.0, "sellingVal": 4800000.0, "sellingValPct": 0.3, "netVal": -4800000.0, "netVol": -600.0}
-{"code": "HNX", "type": "INDEX", "floor": "HNX", "date": "2026-12-04", "buyingVol": 234600.0, "buyingVolPct": 0.005938637, "sellingVol": 30700.0, "sellingVolPct": 0.000777136, "buyingVal": 6433600000.0, "buyingValPct": 0.012964855, "sellingVal": 501630000.0, "sellingValPct": 0.001010874, "netVal": 5931970000.0, "netVol": 203900.0}
+== proprietary_trading 2026-12-05..2026-12-15: 3229 dòng; khoá: ['buyingVal', 'buyingValPct', 'buyingVol', 'buyingVolPct', 'code', 'date', 'floor', 'netVal', 'netVol', 'sellingVal', 'sellingValPct', 'sellingVol', 'sellingVolPct', 'type']
+{"code": "BSR", "type": "STOCK", "floor": "HOSE", "date": "2026-12-07", "buyingVol": 104700.0, "buyingVolPct": 0.024551058, "sellingVol": 38000.0, "sellingVolPct": 0.008910604, "buyingVal": 2448700000.0, "buyingValPct": 0.02453512, "sellingVal": 888430000.0, "sellingValPct": 0.008901759, "netVal": 1560270000.0, "netVol": 66700.0}
+{"code": "BWE", "type": "STOCK", "floor": "HOSE", "date": "2026-12-07", "buyingVol": 0.0, "buyingVolPct": 0.0, "sellingVol": 10108108.0, "sellingVolPct": 0.958215501, "buyingVal": 0.0, "buyingValPct": 0.0, "sellingVal": 486199995000.0, "sellingValPct": 0.96090292, "netVal": -486199995000.0, "netVol": -10108108.0}
+{"code": "DBC", "type": "STOCK", "floor": "HOSE", "date": "2026-12-07", "buyingVol": 300.0, "buyingVolPct": 0.000133633, "sellingVol": 29400.0, "sellingVolPct": 0.013096048, "buyingVal": 4740000.0, "buyingValPct": 0.000131852, "sellingVal": 467460000.0, "sellingValPct": 0.013003303, "netVal": -462720000.0, "netVol": -29100.0}
+{"code": "DPG", "type": "STOCK", "floor": "HOSE", "date": "2026-12-07", "buyingVol": 100.0, "buyingVolPct": 0.000785978, "sellingVol": 0.0, "sellingVolPct": 0.0, "buyingVal": 2950000.0, "buyingValPct": 0.000790254, "sellingVal": 0.0, "sellingValPct": 0.0, "netVal": 2950000.0, "netVol": 100.0}
+{"code": "HDB", "type": "STOCK", "floor": "HOSE", "date": "2026-12-07", "buyingVol": 705300.0, "buyingVolPct": 0.055800547, "sellingVol": 281500.0, "sellingVolPct": 0.022271167, "buyingVal": 14749156000.0, "buyingValPct": 0.054772375, "sellingVal": 5872535000.0, "sellingValPct": 0.02180821, "netVal": 8876621000.0, "netVol": 423800.0}
 Dòng tổng theo sàn của nguồn (tỷ đ): phiên | mã | ròng
-2026-12-04	HNX	5.9
-2026-12-04	UPCOM	-0.3
-2026-12-04	VN100	398.7
-2026-12-04	VN30	294.3
-2026-12-04	VN50	400.7
-2026-12-04	VNALL	398.7
-2026-12-04	VNCOND	215.6
-2026-12-04	VNCONS	12.5
-2026-12-04	VNDIAMOND	240.6
-2026-12-04	VNDIVIDEND	193.9
-2026-12-04	VNENE	0.5
-2026-12-04	VNFIN	67.6
-2026-12-04	VNFINLEAD	67.3
-2026-12-04	VNFINSELECT	67.6
-2026-12-04	VNIND	4.1
-2026-12-04	VNINDEX	357.1
-2026-12-04	VNIT	-16.4
-2026-12-04	VNMAT	-8.7
-2026-12-04	VNMID	104.4
-2026-12-04	VNMITECH	-21.2
-2026-12-04	VNPRIVGRO	392.1
-2026-12-04	VNREAL	123.4
-2026-12-04	VNSHINE	221.0
-2026-12-04	VNSI	269.0
-2026-12-04	VNSML	0.0
-2026-12-04	VNUTI	0.1
-2026-12-04	VNX50	398.1
-2026-12-04	VNXALL	398.2
 2026-12-07	VN100	-875.7
 2026-12-07	VN30	-32.5
 2026-12-07	VN50	-399.3
@@ -175,6 +147,8 @@ Dòng tổng theo sàn của nguồn (tỷ đ): phiên | mã | ròng
 2026-12-11	VNUTI	1.1
 2026-12-11	VNX50	-762.0
 2026-12-11	VNXALL	-763.1
+2026-12-14	HNX	203.2
+2026-12-14	UPCOM	0.8
 2026-12-14	VN100	834.7
 2026-12-14	VN30	-22.7
 2026-12-14	VN50	91.0
@@ -202,10 +176,9 @@ Dòng tổng theo sàn của nguồn (tỷ đ): phiên | mã | ròng
 2026-12-14	VNX50	836.8
 2026-12-14	VNXALL	834.1
 Tổng cổ phiếu tự cộng: phiên | số mã | mua | bán | ròng (tỷ đ)
-2026-12-04	80	858.8	496.0	362.8
 2026-12-07	89	673.7	1,551.2	-877.5
 2026-12-08	114	1,026.8	2,878.6	-1,851.8
 2026-12-09	75	648.2	528.7	119.5
 2026-12-10	90	422.2	366.1	56.1
 2026-12-11	75	299.5	1,057.4	-757.9
-2026-12-14	67	1,148.2	314.1	834.2
+2026-12-14	72	1,371.7	333.5	1,038.2

@@ -141,184 +141,184 @@ VNDirect finfo	1	11451	Giá trị khấu hao luỹ kế	5	22	2026-Q3
 VNDirect finfo	1	12200	Tài sản cố định	2	22	2026-Q3
 VNDirect finfo	1	12500	Các khoản đầu tư tài chính dài hạn	2	22	2026-Q3
 VNDirect finfo	1	11520	Thuế GTGT được khấu trừ	3	22	2026-Q3
-VNDirect finfo	101	411600	Các công cụ chứng khoán phái sinh và các tài sản tài chính khác	1	28	2026-Q3
+VNDirect finfo	101	412300	Chứng khoán đầu tư	1	28	2026-Q3
+VNDirect finfo	101	413400	Các công cụ tài chính phái sinh và các khoản nợ tài chính khác	1	28	2026-Q3
+VNDirect finfo	101	12400	Bất động sản đầu tư	1	28	2026-Q3
+VNDirect finfo	101	412450	Dự phòng giảm giá đầu tư dài hạn	2	28	2026-Q3
+VNDirect finfo	101	12700	TỔNG CỘNG TÀI SẢN	0	28	2026-Q3
+VNDirect finfo	101	600150	Cam kết cho vay không hủy ngang	1	28	2026-Q3
+VNDirect finfo	101	14220	Lợi nhuận sau thuế chưa phân phối lũy kế đến cuối kỳ trước	2	28	2026-Q3
+VNDirect finfo	101	12200	Tài sản cố định	1	28	2026-Q3
+VNDirect finfo	101	12210	Tài sản cố định hữu hình	2	28	2026-Q3
+VNDirect finfo	101	12220	Nguyên giá TSCĐHH	3	28	2026-Q3
+VNDirect finfo	101	12260	Hao mòn TSCĐTTC	3	28	2026-Q3
+VNDirect finfo	101	12270	Tài sản cố định vô hình	2	28	2026-Q3
+VNDirect finfo	101	12290	Hao mòn TSCĐVH	3	28	2026-Q3
+VNDirect finfo	101	14160	Chênh lệch tỷ giá hối đoái	1	28	2026-Q3
+VNDirect finfo	101	612200	Góp vốn liên doanh	3	28	2026-Q3
+VNDirect finfo	101	600014	Bảo lãnh khác	1	28	2026-Q3
+VNDirect finfo	101	600130	Thư tín dụng trả ngay	1	28	2026-Q3
+VNDirect finfo	101	600125	Bảo lãnh thanh toán	1	28	2026-Q3
+VNDirect finfo	101	600126	Bảo lãnh thực hiện hợp đồng	1	28	2026-Q3
+VNDirect finfo	101	600127	Bảo lãnh dự thầu	1	28	2026-Q3
+VNDirect finfo	101	700487	Tiền gửi tại các TCTD khác	2	28	2026-Q3
+VNDirect finfo	101	412000	Cho vay khách hàng	1	28	2026-Q3
 VNDirect finfo	101	14191	Các Quỹ	1	28	2026-Q3
 VNDirect finfo	101	413100	Các khoản nợ Chính phủ và NHNN	1	28	2026-Q3
-VNDirect finfo	101	413300	Tiền gửi của khách hàng	1	28	2026-Q3
-VNDirect finfo	101	413500	Vốn tài trợ, uỷ thác đầu tư, cho vay TCTD chịu rủi ro	1	28	2026-Q3
 VNDirect finfo	101	413600	Phát hành giấy tờ có giá	1	28	2026-Q3
-VNDirect finfo	101	413700	Các khoản nợ khác	1	28	2026-Q3
-VNDirect finfo	101	14100	Vốn và các quỹ	1	28	2026-Q3
-VNDirect finfo	101	411400	Tiền, vàng gửi tại các TCTD khác và cho vay các TCTD khác	1	28	2026-Q3
-VNDirect finfo	101	411500	Chứng khoán kinh doanh	1	28	2026-Q3
-VNDirect finfo	101	411100	Tiền mặt, vàng bạc, đá quí	1	28	2026-Q3
-VNDirect finfo	101	412410	Đầu tư vào công ty con	2	28	2026-Q3
-VNDirect finfo	101	600145	Cam kết mua ngoại tệ	2	28	2026-Q3
-VNDirect finfo	101	600146	Cam kết bán ngoại tệ	2	28	2026-Q3
-VNDirect finfo	101	600147	Cam kết hoán đổi ngoại tệ	2	28	2026-Q3
-VNDirect finfo	101	600148	Cam kết giao dịch tương lại	2	28	2026-Q3
-VNDirect finfo	101	600150	Cam kết cho vay không hủy ngang	1	28	2026-Q3
-VNDirect finfo	101	660000	Cam kết khác	1	28	2026-Q3
 VNDirect finfo	101	413210	Tiền gửi của các TCTD khác	2	28	2026-Q3
-VNDirect finfo	101	413220	Vay các TCTD khác	2	28	2026-Q3
-VNDirect finfo	101	413720	Các khoản lãi, phí phải trả	2	28	2026-Q3
-VNDirect finfo	101	413754	Dự phòng rủi ro khác	2	28	2026-Q3
-VNDirect finfo	101	12290	Hao mòn TSCĐVH	3	28	2026-Q3
-VNDirect finfo	101	14110	Vốn góp	2	28	2026-Q3
-VNDirect finfo	101	14120	Thặng dư vốn cổ phần	2	28	2026-Q3
-VNDirect finfo	101	14140	Cổ phiếu quỹ	2	28	2026-Q3
-VNDirect finfo	101	14160	Chênh lệch tỷ giá hối đoái	1	28	2026-Q3
-VNDirect finfo	101	600125	Bảo lãnh thanh toán	1	28	2026-Q3
-VNDirect finfo	101	700492	Dự phòng rủi ro hoạt động mua nợ	2	28	2026-Q3
-VNDirect finfo	101	412510	Các khoản phải thu	2	28	2026-Q3
-VNDirect finfo	101	412500	Tài sản Có khác	1	28	2026-Q3
-VNDirect finfo	101	411520	Dự phòng giảm giá chứng khoán kinh doanh	2	28	2026-Q3
-VNDirect finfo	101	413740	Các khoản phải trả và công nợ khác	2	28	2026-Q3
-VNDirect finfo	101	412553	Tài sản có khác	2	28	2026-Q3
-VNDirect finfo	101	12230	Hao mòn TSCĐHH	3	28	2026-Q3
-VNDirect finfo	101	12280	Nguyên giá TSCĐVH	3	28	2026-Q3
-VNDirect finfo	101	14150	Chênh lệch đánh giá lại tài sản	1	28	2026-Q3
+VNDirect finfo	101	700493	Trong đó: Lợi thế thương mại	3	28	2026-Q3
+VNDirect finfo	101	600015	Nghĩa vụ nợ tiềm ẩn	0	28	2026-Q3
+VNDirect finfo	101	12250	Nguyên giá TSCĐTTC	3	28	2026-Q3
 VNDirect finfo	101	412430	Đầu tư vào công ty liên kết	3	28	2026-Q3
-VNDirect finfo	101	612200	Góp vốn liên doanh	3	28	2026-Q3
+VNDirect finfo	101	600128	Bảo lãnh xuất khẩu	1	28	2026-Q3
+VNDirect finfo	101	600018	Cam kết tín dụng	0	28	2026-Q3
+VNDirect finfo	101	600129	Thư tín dụng	1	28	2026-Q3
 VNDirect finfo	101	600131	Thư tín dụng trả chậm	1	28	2026-Q3
 VNDirect finfo	101	600132	Thư tín dụng khác	1	28	2026-Q3
 VNDirect finfo	101	600133	Bảo lãnh tín dụng	1	28	2026-Q3
-VNDirect finfo	101	600126	Bảo lãnh thực hiện hợp đồng	1	28	2026-Q3
-VNDirect finfo	101	600127	Bảo lãnh dự thầu	1	28	2026-Q3
-VNDirect finfo	101	700491	Mua nợ	2	28	2026-Q3
-VNDirect finfo	101	412100	Cho vay khách hàng	2	28	2026-Q3
-VNDirect finfo	101	412320	Đầu tư giữ đến ngày đáo hạn	2	28	2026-Q3
-VNDirect finfo	101	14145	Cổ phiếu ưu đãi	2	28	2026-Q3
-VNDirect finfo	101	413400	Các công cụ tài chính phái sinh và các khoản nợ tài chính khác	1	28	2026-Q3
-VNDirect finfo	101	600144	Cam kết trong giao dịch hối đoái	1	28	2026-Q3
-VNDirect finfo	101	12210	Tài sản cố định hữu hình	2	28	2026-Q3
-VNDirect finfo	101	600014	Bảo lãnh khác	1	28	2026-Q3
-VNDirect finfo	101	600129	Thư tín dụng	1	28	2026-Q3
-VNDirect finfo	101	600130	Thư tín dụng trả ngay	1	28	2026-Q3
-VNDirect finfo	101	14400	TỔNG CỘNG NGUỒN VỐN	0	28	2026-Q3
-VNDirect finfo	101	700489	Dự phòng rủi ro	2	28	2026-Q3
-VNDirect finfo	101	700487	Tiền gửi tại các TCTD khác	2	28	2026-Q3
 VNDirect finfo	101	700488	Cho vay các TCTD khác	2	28	2026-Q3
-VNDirect finfo	101	412200	Dự phòng rủi ro cho vay khách hàng	2	28	2026-Q3
-VNDirect finfo	101	412300	Chứng khoán đầu tư	1	28	2026-Q3
-VNDirect finfo	101	412330	Dự phòng giảm giá chứng khoán đầu tư	2	28	2026-Q3
-VNDirect finfo	101	600015	Nghĩa vụ nợ tiềm ẩn	0	28	2026-Q3
-VNDirect finfo	101	12240	Tài sản cố định thuê tài chính	2	28	2026-Q3
-VNDirect finfo	101	12260	Hao mòn TSCĐTTC	3	28	2026-Q3
-VNDirect finfo	101	12270	Tài sản cố định vô hình	2	28	2026-Q3
-VNDirect finfo	101	14130	Vốn khác của chủ sở hữu	2	28	2026-Q3
-VNDirect finfo	101	600128	Bảo lãnh xuất khẩu	1	28	2026-Q3
-VNDirect finfo	101	15000	Lợi ích của cổ đông không kiểm soát (trước 2015)	1	28	2026-Q3
-VNDirect finfo	101	700490	Hoạt động mua nợ	1	28	2026-Q3
-VNDirect finfo	101	12420	Hao mòn bất động sản đầu tư	2	28	2026-Q3
-VNDirect finfo	101	412400	Góp vốn, đầu tư dài hạn	1	28	2026-Q3
-VNDirect finfo	101	412420	Đầu tư vào công ty liên doanh, liên kết	2	28	2026-Q3
-VNDirect finfo	101	13000	Nợ phải trả	1	28	2026-Q3
-VNDirect finfo	101	14200	Lợi nhuận sau thuế chưa phân phối	1	28	2026-Q3
-VNDirect finfo	101	14230	Lợi nhuận sau thuế chưa phân phối kỳ này	2	28	2026-Q3
-VNDirect finfo	101	14220	Lợi nhuận sau thuế chưa phân phối lũy kế đến cuối kỳ trước	2	28	2026-Q3
 VNDirect finfo	101	14210	Nguồn vốn đầu tư XDCB	2	28	2026-Q3
-VNDirect finfo	101	14000	Vốn chủ sở hữu	1	28	2026-Q3
-VNDirect finfo	101	12400	Bất động sản đầu tư	1	28	2026-Q3
-VNDirect finfo	101	12410	Nguyên giá bất động sản đầu tư	2	28	2026-Q3
-VNDirect finfo	101	600012	Bảo lãnh vay vốn	1	28	2026-Q3
-VNDirect finfo	101	411510	Chứng khoán kinh doanh	2	28	2026-Q3
-VNDirect finfo	101	412310	Sẵn sàng để bán	2	28	2026-Q3
 VNDirect finfo	101	412440	Đầu tư dài hạn khác	2	28	2026-Q3
-VNDirect finfo	101	700493	Trong đó: Lợi thế thương mại	3	28	2026-Q3
-VNDirect finfo	101	12200	Tài sản cố định	1	28	2026-Q3
-VNDirect finfo	101	12250	Nguyên giá TSCĐTTC	3	28	2026-Q3
-VNDirect finfo	101	14240	Lợi ích cổ đông không kiểm soát	1	28	2026-Q3
-VNDirect finfo	101	412530	Tài sản thuế TNDN hoãn lại	2	28	2026-Q3
-VNDirect finfo	101	600018	Cam kết tín dụng	0	28	2026-Q3
-VNDirect finfo	101	412450	Dự phòng giảm giá đầu tư dài hạn	2	28	2026-Q3
-VNDirect finfo	101	12700	TỔNG CỘNG TÀI SẢN	0	28	2026-Q3
-VNDirect finfo	101	413730	Thuế TNDN hoãn lại phải trả	2	28	2026-Q3
-VNDirect finfo	101	412000	Cho vay khách hàng	1	28	2026-Q3
-VNDirect finfo	101	413200	Tiền gửi và vay các TCTD khác	1	28	2026-Q3
 VNDirect finfo	101	600013	Cam kết trong nghiệp vụ L/C	1	28	2026-Q3
-VNDirect finfo	101	412520	Các khoản lãi, phí phải thu	2	28	2026-Q3
+VNDirect finfo	101	600144	Cam kết trong giao dịch hối đoái	1	28	2026-Q3
+VNDirect finfo	101	14240	Lợi ích cổ đông không kiểm soát	1	28	2026-Q3
+VNDirect finfo	101	412553	Tài sản có khác	2	28	2026-Q3
+VNDirect finfo	101	600012	Bảo lãnh vay vốn	1	28	2026-Q3
+VNDirect finfo	101	12280	Nguyên giá TSCĐVH	3	28	2026-Q3
+VNDirect finfo	101	14110	Vốn góp	2	28	2026-Q3
+VNDirect finfo	101	14120	Thặng dư vốn cổ phần	2	28	2026-Q3
+VNDirect finfo	101	14130	Vốn khác của chủ sở hữu	2	28	2026-Q3
+VNDirect finfo	101	14140	Cổ phiếu quỹ	2	28	2026-Q3
+VNDirect finfo	101	14150	Chênh lệch đánh giá lại tài sản	1	28	2026-Q3
+VNDirect finfo	101	15000	Lợi ích của cổ đông không kiểm soát (trước 2015)	1	28	2026-Q3
+VNDirect finfo	101	14400	TỔNG CỘNG NGUỒN VỐN	0	28	2026-Q3
+VNDirect finfo	101	411600	Các công cụ chứng khoán phái sinh và các tài sản tài chính khác	1	28	2026-Q3
+VNDirect finfo	101	413700	Các khoản nợ khác	1	28	2026-Q3
+VNDirect finfo	101	411100	Tiền mặt, vàng bạc, đá quí	1	28	2026-Q3
+VNDirect finfo	101	12420	Hao mòn bất động sản đầu tư	2	28	2026-Q3
+VNDirect finfo	101	600147	Cam kết hoán đổi ngoại tệ	2	28	2026-Q3
+VNDirect finfo	101	600148	Cam kết giao dịch tương lại	2	28	2026-Q3
+VNDirect finfo	101	413730	Thuế TNDN hoãn lại phải trả	2	28	2026-Q3
 VNDirect finfo	101	700494	Dự phòng rủi ro cho các tài sản Có nội bảng khác	2	28	2026-Q3
+VNDirect finfo	101	12230	Hao mòn TSCĐHH	3	28	2026-Q3
+VNDirect finfo	101	700492	Dự phòng rủi ro hoạt động mua nợ	2	28	2026-Q3
+VNDirect finfo	101	412510	Các khoản phải thu	2	28	2026-Q3
+VNDirect finfo	101	14200	Lợi nhuận sau thuế chưa phân phối	1	28	2026-Q3
+VNDirect finfo	101	412330	Dự phòng giảm giá chứng khoán đầu tư	2	28	2026-Q3
+VNDirect finfo	101	413300	Tiền gửi của khách hàng	1	28	2026-Q3
+VNDirect finfo	101	600145	Cam kết mua ngoại tệ	2	28	2026-Q3
+VNDirect finfo	101	413740	Các khoản phải trả và công nợ khác	2	28	2026-Q3
+VNDirect finfo	101	413754	Dự phòng rủi ro khác	2	28	2026-Q3
+VNDirect finfo	101	700489	Dự phòng rủi ro	2	28	2026-Q3
+VNDirect finfo	101	413720	Các khoản lãi, phí phải trả	2	28	2026-Q3
+VNDirect finfo	101	411400	Tiền, vàng gửi tại các TCTD khác và cho vay các TCTD khác	1	28	2026-Q3
+VNDirect finfo	101	411500	Chứng khoán kinh doanh	1	28	2026-Q3
+VNDirect finfo	101	660000	Cam kết khác	1	28	2026-Q3
+VNDirect finfo	101	412310	Sẵn sàng để bán	2	28	2026-Q3
+VNDirect finfo	101	412320	Đầu tư giữ đến ngày đáo hạn	2	28	2026-Q3
+VNDirect finfo	101	14100	Vốn và các quỹ	1	28	2026-Q3
+VNDirect finfo	101	13000	Nợ phải trả	1	28	2026-Q3
+VNDirect finfo	101	14230	Lợi nhuận sau thuế chưa phân phối kỳ này	2	28	2026-Q3
+VNDirect finfo	101	412520	Các khoản lãi, phí phải thu	2	28	2026-Q3
+VNDirect finfo	101	12240	Tài sản cố định thuê tài chính	2	28	2026-Q3
+VNDirect finfo	101	411510	Chứng khoán kinh doanh	2	28	2026-Q3
+VNDirect finfo	101	412200	Dự phòng rủi ro cho vay khách hàng	2	28	2026-Q3
+VNDirect finfo	101	413500	Vốn tài trợ, uỷ thác đầu tư, cho vay TCTD chịu rủi ro	1	28	2026-Q3
+VNDirect finfo	101	412420	Đầu tư vào công ty liên doanh, liên kết	2	28	2026-Q3
+VNDirect finfo	101	412500	Tài sản Có khác	1	28	2026-Q3
+VNDirect finfo	101	413200	Tiền gửi và vay các TCTD khác	1	28	2026-Q3
+VNDirect finfo	101	12410	Nguyên giá bất động sản đầu tư	2	28	2026-Q3
+VNDirect finfo	101	412400	Góp vốn, đầu tư dài hạn	1	28	2026-Q3
+VNDirect finfo	101	412410	Đầu tư vào công ty con	2	28	2026-Q3
+VNDirect finfo	101	600146	Cam kết bán ngoại tệ	2	28	2026-Q3
+VNDirect finfo	101	413220	Vay các TCTD khác	2	28	2026-Q3
+VNDirect finfo	101	412530	Tài sản thuế TNDN hoãn lại	2	28	2026-Q3
+VNDirect finfo	101	14000	Vốn chủ sở hữu	1	28	2026-Q3
+VNDirect finfo	101	412100	Cho vay khách hàng	2	28	2026-Q3
 VNDirect finfo	101	411200	Tiền gửi tại NHNN	1	28	2026-Q3
-VNDirect finfo	101	12220	Nguyên giá TSCĐHH	3	28	2026-Q3
+VNDirect finfo	101	14145	Cổ phiếu ưu đãi	2	28	2026-Q3
+VNDirect finfo	101	411520	Dự phòng giảm giá chứng khoán kinh doanh	2	28	2026-Q3
+VNDirect finfo	101	700490	Hoạt động mua nợ	1	28	2026-Q3
+VNDirect finfo	101	700491	Mua nợ	2	28	2026-Q3
+VNDirect finfo	102	422100	Chi phí lãi và các khoản chi phí tương tự	2	28	2026-Q3
 VNDirect finfo	102	421602	Chi phí hoạt động khác	2	28	2026-Q3
-VNDirect finfo	102	423500	Lãi thuần từ chứng khoán đầu tư	1	28	2026-Q3
 VNDirect finfo	102	22070	Chi phí thuế TNDN	1	28	2026-Q3
-VNDirect finfo	102	421600	Thu nhập thuần từ hoạt động kinh doanh khác	1	28	2026-Q3
 VNDirect finfo	102	22200	Chi phí quản lý doanh nghiệp	1	28	2026-Q3
-VNDirect finfo	102	421701	Tổng thu nhập hoạt động	1	28	2026-Q3
-VNDirect finfo	102	23001	Lãi cơ bản trên cổ phiếu	1	28	2026-Q3
-VNDirect finfo	102	422200	Chi phí hoạt động dịch vụ	2	28	2026-Q3
-VNDirect finfo	102	421200	Thu nhập từ hoạt động dịch vụ	2	28	2026-Q3
-VNDirect finfo	102	421900	Thu nhập lãi thuần	1	28	2026-Q3
-VNDirect finfo	102	23500	Lợi ích của cổ đông thiểu số	1	28	2026-Q3
-VNDirect finfo	102	23003	Lợi nhuận sau thuế thu nhập doanh nghiệp	1	28	2026-Q3
 VNDirect finfo	102	22051	Chi phí thuế TNDN hiện hành	2	28	2026-Q3
-VNDirect finfo	102	423400	Lợi nhuận thuần từ hoạt động kinh doanh chứng khoán	1	28	2026-Q3
-VNDirect finfo	102	423200	Thu nhập thuần từ hoạt động dịch vụ	1	28	2026-Q3
-VNDirect finfo	102	88888	Lợi nhuận thuần từ hoạt động kinh doanh trước chi phí dự phòng rủi ro tín dụng	1	28	2026-Q3
-VNDirect finfo	102	421601	Thu nhập từ hoạt động khác	2	28	2026-Q3
-VNDirect finfo	102	22052	Chi phí thuế TNDN hoãn lại	2	28	2026-Q3
-VNDirect finfo	102	23000	Lợi nhuận sau thuế của Công ty mẹ	1	28	2026-Q3
-VNDirect finfo	102	422900	Chi phí dự phòng rủi ro tín dụng	1	28	2026-Q3
 VNDirect finfo	102	23800	Lợi nhuận kế toán trước thuế	1	28	2026-Q3
-VNDirect finfo	102	421700	Thu nhập vốn góp mua cổ phần	1	28	2026-Q3
+VNDirect finfo	102	423400	Lợi nhuận thuần từ hoạt động kinh doanh chứng khoán	1	28	2026-Q3
 VNDirect finfo	102	423300	Lợi nhuận thuần từ hoạt động kinh doanh ngoại hối	1	28	2026-Q3
 VNDirect finfo	102	421100	Thu nhập lãi và các khoản thu nhập tương tự	2	28	2026-Q3
-VNDirect finfo	102	422100	Chi phí lãi và các khoản chi phí tương tự	2	28	2026-Q3
-VNDirect finfo	103	431310	Thu nhập lãi và các khoản thu nhập tương tự	1	28	2026-Q3
-VNDirect finfo	103	431350	Tiền thu các khoản nợ đã được xử lý xoá,bù đắp bằng nguồn rủi ro	1	28	2026-Q3
-VNDirect finfo	103	32000	Lưu chuyển tiền thuần từ hoạt động kinh doanh	0	28	2026-Q3
-VNDirect finfo	103	431150	Tăng/ (Giảm) các khoản cho vay, ứng trước khách hàng	2	28	2026-Q3
-VNDirect finfo	103	431340	Chênh lệch số tiền thực thu/thực chi từ hoạt động kinh doanh (vàng bạc, ngoại tệ, v.v…)	1	28	2026-Q3
-VNDirect finfo	103	21900	Thu nhập khác	1	28	2026-Q3
-VNDirect finfo	103	32200	Tiền thu từ thanh lý, nhượng bán TSCĐ và các tài sản dài hạn khác	1	28	2026-Q3
-VNDirect finfo	103	32500	Tiền chi đầu tư góp vốn vào đơn vị khác	1	28	2026-Q3
-VNDirect finfo	103	33600	Cổ tức, lợi nhuận đã trả cho chủ sở hữu	1	28	2026-Q3
-VNDirect finfo	103	431180	Giảm/ (Tăng) nguồn dự phòng để bù đắp tổn thất các khoản	2	28	2026-Q3
-VNDirect finfo	103	431440	Tăng/ (Giảm) khác về tài sản hoạt động	2	28	2026-Q3
-VNDirect finfo	103	34000	Lưu chuyển tiền thuần từ hoạt động tài chính	0	28	2026-Q3
-VNDirect finfo	103	431520	Chi từ các quỹ của TCTD (*)	1	28	2026-Q3
-VNDirect finfo	103	36000	Tiền và tương đương tiền đầu kỳ	0	28	2026-Q3
-VNDirect finfo	103	431470	Tăng/ (Giảm) tiền gửi của khách hàng (bao gồm cả Kho bạc Nhà nước)	2	28	2026-Q3
-VNDirect finfo	103	36100	Ảnh hưởng của thay đổi tỷ giá hối đoái quy đổi ngoại tệ	0	28	2026-Q3
-VNDirect finfo	103	32201	Tiền chi từ thanh lý, nhượng bán TSCĐ	1	28	2026-Q3
-VNDirect finfo	103	431280	Thuế TNDN đã nộp (*)	1	28	2026-Q3
-VNDirect finfo	103	431400	Tăng/ (Giảm) chứng khoán kinh doanh	2	28	2026-Q3
-VNDirect finfo	103	431160	Tăng)/Giảm lãi, phí phải thu	2	28	2026-Q3
-VNDirect finfo	103	32700	Tiền thu lãi cho vay, cổ tức và lợi nhuận được chia	1	28	2026-Q3
-VNDirect finfo	103	431130	Tăng/ (Giảm) các khoản tiền gửi, tiền vay các tổ chức tín dụng khác	2	28	2026-Q3
-VNDirect finfo	103	431480	Tăng/ (Giảm) phát hành GTCG (ngoại trừ GTCG phát hành được tính vào hoạt động tài chính)	2	28	2026-Q3
-VNDirect finfo	103	431300	Thu được từ nợ khó đòi	1	28	2026-Q3
-VNDirect finfo	103	37000	Tiền và tương đương tiền cuối kỳ	0	28	2026-Q3
-VNDirect finfo	103	32202	Mua sắm bất động sản đầu tư	1	28	2026-Q3
-VNDirect finfo	103	421300	Thu nhập từ hoạt động kinh doanh ngoại hối	1	28	2026-Q3
-VNDirect finfo	103	32100	Mua sắm TSCĐ	1	28	2026-Q3
-VNDirect finfo	103	33000	Lưu chuyển tiền thuần từ hoạt động đầu tư	0	28	2026-Q3
-VNDirect finfo	103	431420	Tăng/ (Giảm) tiền gửi dự trữ bắt buộc tại NHNN	2	28	2026-Q3
-VNDirect finfo	103	431490	Tăng/ (Giảm) vốn tài trợ, uỷ thác đầu tư, cho vay mà TCTD chịu rủi ro	2	28	2026-Q3
-VNDirect finfo	103	431240	Tăng/ (Giảm) lãi, phí phải trả	2	28	2026-Q3
-VNDirect finfo	103	431500	Tăng/ (Giảm) các công cụ tài chính phái sinh và các khoản nợ tài chính khác	2	28	2026-Q3
-VNDirect finfo	103	32203	Tiền thu từ bán, thanh lý bất động sản đầu tư	1	28	2026-Q3
-VNDirect finfo	103	32600	Tiền thu hồi đầu tư góp vốn vào đơn vị khác	1	28	2026-Q3
+VNDirect finfo	102	23001	Lãi cơ bản trên cổ phiếu	1	28	2026-Q3
+VNDirect finfo	102	23500	Lợi ích của cổ đông thiểu số	1	28	2026-Q3
+VNDirect finfo	102	88888	Lợi nhuận thuần từ hoạt động kinh doanh trước chi phí dự phòng rủi ro tín dụng	1	28	2026-Q3
+VNDirect finfo	102	421601	Thu nhập từ hoạt động khác	2	28	2026-Q3
+VNDirect finfo	102	23003	Lợi nhuận sau thuế thu nhập doanh nghiệp	1	28	2026-Q3
+VNDirect finfo	102	22052	Chi phí thuế TNDN hoãn lại	2	28	2026-Q3
+VNDirect finfo	102	421701	Tổng thu nhập hoạt động	1	28	2026-Q3
+VNDirect finfo	102	421700	Thu nhập vốn góp mua cổ phần	1	28	2026-Q3
+VNDirect finfo	102	421200	Thu nhập từ hoạt động dịch vụ	2	28	2026-Q3
+VNDirect finfo	102	421900	Thu nhập lãi thuần	1	28	2026-Q3
+VNDirect finfo	102	422900	Chi phí dự phòng rủi ro tín dụng	1	28	2026-Q3
+VNDirect finfo	102	421600	Thu nhập thuần từ hoạt động kinh doanh khác	1	28	2026-Q3
+VNDirect finfo	102	422200	Chi phí hoạt động dịch vụ	2	28	2026-Q3
+VNDirect finfo	102	23000	Lợi nhuận sau thuế của Công ty mẹ	1	28	2026-Q3
+VNDirect finfo	102	423200	Thu nhập thuần từ hoạt động dịch vụ	1	28	2026-Q3
+VNDirect finfo	102	423500	Lãi thuần từ chứng khoán đầu tư	1	28	2026-Q3
 VNDirect finfo	103	32204	Tiền chi ra do bán, thanh lý bất động sản đầu tư	1	28	2026-Q3
-VNDirect finfo	103	431320	Chi phí lãi và các chi phí tương tự đã trả	1	28	2026-Q3
+VNDirect finfo	103	433100	Tiền thu từ PH GTCG dài hạn có đủ đk tính vào vốn tự có & các khoản vốn vay dài hạn khác	1	28	2026-Q3
 VNDirect finfo	103	433200	Tiền chi từ PH GTCG dài hạn có đủ đk tính vào vốn tự có & các khoản vốn vay dài hạn khác	1	28	2026-Q3
-VNDirect finfo	103	33200	Tiền chi trả vốn góp cho các chủ sở hữu, mua lại cổ phiếu của doanh nghiệp đã phát hành	1	28	2026-Q3
 VNDirect finfo	103	433300	Tiền thu được do bán/mua cổ phiếu ngân quỹ	1	28	2026-Q3
 VNDirect finfo	103	400003	Thu nhập từ hoạt động dịch vụ nhận được	1	28	2026-Q3
+VNDirect finfo	103	32201	Tiền chi từ thanh lý, nhượng bán TSCĐ	1	28	2026-Q3
+VNDirect finfo	103	32202	Mua sắm bất động sản đầu tư	1	28	2026-Q3
+VNDirect finfo	103	32203	Tiền thu từ bán, thanh lý bất động sản đầu tư	1	28	2026-Q3
+VNDirect finfo	103	431350	Tiền thu các khoản nợ đã được xử lý xoá,bù đắp bằng nguồn rủi ro	1	28	2026-Q3
+VNDirect finfo	103	431340	Chênh lệch số tiền thực thu/thực chi từ hoạt động kinh doanh (vàng bạc, ngoại tệ, v.v…)	1	28	2026-Q3
 VNDirect finfo	103	431375	Lưu chuyển tiền thuần từ hoạt động kinh doanh trước những thay đổi về TS & vốn lưu động	0	28	2026-Q3
+VNDirect finfo	103	21900	Thu nhập khác	1	28	2026-Q3
 VNDirect finfo	103	431360	Tiền chi trả cho nhân viên và hoạt động quản lý, công vụ (*)	1	28	2026-Q3
+VNDirect finfo	103	32200	Tiền thu từ thanh lý, nhượng bán TSCĐ và các tài sản dài hạn khác	1	28	2026-Q3
+VNDirect finfo	103	32500	Tiền chi đầu tư góp vốn vào đơn vị khác	1	28	2026-Q3
+VNDirect finfo	103	421300	Thu nhập từ hoạt động kinh doanh ngoại hối	1	28	2026-Q3
+VNDirect finfo	103	432110	Thu nhập từ hoạt động kinh doanh chứng khoán	1	28	2026-Q3
+VNDirect finfo	103	431280	Thuế TNDN đã nộp (*)	1	28	2026-Q3
+VNDirect finfo	103	32000	Lưu chuyển tiền thuần từ hoạt động kinh doanh	0	28	2026-Q3
+VNDirect finfo	103	431420	Tăng/ (Giảm) tiền gửi dự trữ bắt buộc tại NHNN	2	28	2026-Q3
+VNDirect finfo	103	33100	Tiền thu từ phát hành cổ phiếu, nhận vốn góp của chủ sở hữu	1	28	2026-Q3
+VNDirect finfo	103	431130	Tăng/ (Giảm) các khoản tiền gửi, tiền vay các tổ chức tín dụng khác	2	28	2026-Q3
 VNDirect finfo	103	431510	Tăng/ (Giảm) khác về công nợ hoạt động	2	28	2026-Q3
-VNDirect finfo	103	431275	Lưu chuyển tiền tệ thuần từ hoạt động kinh doanh trước thuế thu nhập	0	28	2026-Q3
+VNDirect finfo	103	431520	Chi từ các quỹ của TCTD (*)	1	28	2026-Q3
 VNDirect finfo	103	35000	Lưu chuyển tiền thuần trong kỳ	0	28	2026-Q3
 VNDirect finfo	103	431460	Tăng/ (Giảm) các khoản tiền gửi, tiền vay các tổ chức tín dụng	2	28	2026-Q3
 VNDirect finfo	103	431430	Tăng/ (Giảm) các công cụ tài chính phái sinh và các tài sản tài chính khác	2	28	2026-Q3
-VNDirect finfo	103	33100	Tiền thu từ phát hành cổ phiếu, nhận vốn góp của chủ sở hữu	1	28	2026-Q3
-VNDirect finfo	103	432110	Thu nhập từ hoạt động kinh doanh chứng khoán	1	28	2026-Q3
-VNDirect finfo	103	433100	Tiền thu từ PH GTCG dài hạn có đủ đk tính vào vốn tự có & các khoản vốn vay dài hạn khác	1	28	2026-Q3
-VNDirect finfo	103	431370	Tiền thuế thu nhập thực nộp trong kỳ (*)	1	28	2026-Q3
+VNDirect finfo	103	431150	Tăng/ (Giảm) các khoản cho vay, ứng trước khách hàng	2	28	2026-Q3
+VNDirect finfo	103	431160	Tăng)/Giảm lãi, phí phải thu	2	28	2026-Q3
+VNDirect finfo	103	33600	Cổ tức, lợi nhuận đã trả cho chủ sở hữu	1	28	2026-Q3
+VNDirect finfo	103	431180	Giảm/ (Tăng) nguồn dự phòng để bù đắp tổn thất các khoản	2	28	2026-Q3
+VNDirect finfo	103	431440	Tăng/ (Giảm) khác về tài sản hoạt động	2	28	2026-Q3
+VNDirect finfo	103	32700	Tiền thu lãi cho vay, cổ tức và lợi nhuận được chia	1	28	2026-Q3
+VNDirect finfo	103	431490	Tăng/ (Giảm) vốn tài trợ, uỷ thác đầu tư, cho vay mà TCTD chịu rủi ro	2	28	2026-Q3
+VNDirect finfo	103	431480	Tăng/ (Giảm) phát hành GTCG (ngoại trừ GTCG phát hành được tính vào hoạt động tài chính)	2	28	2026-Q3
+VNDirect finfo	103	431470	Tăng/ (Giảm) tiền gửi của khách hàng (bao gồm cả Kho bạc Nhà nước)	2	28	2026-Q3
+VNDirect finfo	103	431500	Tăng/ (Giảm) các công cụ tài chính phái sinh và các khoản nợ tài chính khác	2	28	2026-Q3
+VNDirect finfo	103	32600	Tiền thu hồi đầu tư góp vốn vào đơn vị khác	1	28	2026-Q3
+VNDirect finfo	103	32100	Mua sắm TSCĐ	1	28	2026-Q3
+VNDirect finfo	103	36100	Ảnh hưởng của thay đổi tỷ giá hối đoái quy đổi ngoại tệ	0	28	2026-Q3
+VNDirect finfo	103	33000	Lưu chuyển tiền thuần từ hoạt động đầu tư	0	28	2026-Q3
+VNDirect finfo	103	431320	Chi phí lãi và các chi phí tương tự đã trả	1	28	2026-Q3
+VNDirect finfo	103	431400	Tăng/ (Giảm) chứng khoán kinh doanh	2	28	2026-Q3
+VNDirect finfo	103	431300	Thu được từ nợ khó đòi	1	28	2026-Q3
+VNDirect finfo	103	33200	Tiền chi trả vốn góp cho các chủ sở hữu, mua lại cổ phiếu của doanh nghiệp đã phát hành	1	28	2026-Q3
+VNDirect finfo	103	34000	Lưu chuyển tiền thuần từ hoạt động tài chính	0	28	2026-Q3
+VNDirect finfo	103	36000	Tiền và tương đương tiền đầu kỳ	0	28	2026-Q3
+VNDirect finfo	103	37000	Tiền và tương đương tiền cuối kỳ	0	28	2026-Q3
+VNDirect finfo	103	431240	Tăng/ (Giảm) lãi, phí phải trả	2	28	2026-Q3
 VNDirect finfo	103	431450	Tăng/ (Giảm) các khoản tiền vay NHNN	2	28	2026-Q3
+VNDirect finfo	103	431310	Thu nhập lãi và các khoản thu nhập tương tự	1	28	2026-Q3
+VNDirect finfo	103	431275	Lưu chuyển tiền tệ thuần từ hoạt động kinh doanh trước thuế thu nhập	0	28	2026-Q3
+VNDirect finfo	103	431370	Tiền thuế thu nhập thực nộp trong kỳ (*)	1	28	2026-Q3
 VNDirect finfo	103	431030	Dự phòng rủi ro tín dụng, Giảm giá, đầu tư trích thêm,/(hoàn nhập) trong năm	1	1	2025-Q4
 VNDirect finfo	103	431050	Lãi và phí phải trả trong kì (Thực tế chưa trả)	1	1	2025-Q4
 VNDirect finfo	103	431080	Lãi lỗ do đầu tư vào đơn vị khác, cổ tức nhận được từ hoạt động đầu tư	1	1	2025-Q4
@@ -823,7 +823,7 @@ BID	102	275	2024-Q1	2026-Q3
 BID	103	583	2024-Q1	2026-Q3
 BSR	1	1365	2024-Q1	2026-Q3
 BSR	2	267	2024-Q1	2026-Q3
-BSR	3	433	2024-Q1	2026-Q3
+BSR	3	442	2024-Q1	2026-Q3
 BVB	101	1185	2023-Q4	2026-Q3
 BVB	102	297	2023-Q4	2026-Q3
 BVB	103	636	2023-Q4	2026-Q3
@@ -831,8 +831,8 @@ CTG	101	1018	2024-Q1	2026-Q3
 CTG	102	250	2024-Q1	2026-Q3
 CTG	103	533	2024-Q1	2026-Q3
 DMX	1	426	2026-Q1	2026-Q3
-DMX	2	156	2025-Q1	2026-Q3
-DMX	3	246	2025-Q1	2026-Q3
+DMX	2	135	2025-Q1	2026-Q3
+DMX	3	239	2025-Q1	2026-Q3
 EIB	101	1166	2023-Q4	2026-Q3
 EIB	102	292	2023-Q4	2026-Q3
 EIB	103	625	2023-Q4	2026-Q3
@@ -842,7 +842,7 @@ FPT	3	369	2024-Q3	2026-Q3
 GAS	1	1229	2024-Q2	2026-Q3
 GAS	2	247	2024-Q2	2026-Q3
 GAS	3	390	2024-Q2	2026-Q3
-GVR	1	1372	2024-Q1	2026-Q3
+GVR	1	1374	2024-Q1	2026-Q3
 GVR	2	263	2024-Q1	2026-Q3
 GVR	3	442	2024-Q1	2026-Q3
 HDB	101	1000	2024-Q1	2026-Q3
@@ -872,9 +872,9 @@ MCH	3	410	2024-Q2	2026-Q3
 MSB	101	1036	2024-Q1	2026-Q3
 MSB	102	260	2024-Q1	2026-Q3
 MSB	103	563	2024-Q1	2026-Q3
-MSN	1	1372	2024-Q1	2026-Q3
-MSN	2	263	2024-Q1	2026-Q3
-MSN	3	429	2024-Q1	2026-Q3
+MSN	1	1164	2024-Q3	2026-Q3
+MSN	2	228	2024-Q3	2026-Q3
+MSN	3	369	2024-Q3	2026-Q3
 MSR	1	1164	2024-Q3	2026-Q3
 MSR	2	228	2024-Q3	2026-Q3
 MSR	3	369	2024-Q3	2026-Q3
@@ -893,9 +893,9 @@ NVB	103	583	2024-Q1	2026-Q3
 OCB	101	1100	2024-Q1	2026-Q3
 OCB	102	275	2024-Q1	2026-Q3
 OCB	103	583	2024-Q1	2026-Q3
-PCB	101	1100	2024-Q1	2026-Q3
-PCB	102	275	2024-Q1	2026-Q3
-PCB	103	583	2024-Q1	2026-Q3
+PCB	101	1077	2024-Q1	2026-Q3
+PCB	102	259	2024-Q1	2026-Q3
+PCB	103	561	2024-Q1	2026-Q3
 PGB	101	1042	2023-Q4	2026-Q3
 PGB	102	256	2023-Q4	2026-Q3
 PGB	103	564	2023-Q4	2026-Q3
@@ -905,12 +905,12 @@ SAB	3	779	2022-Q1	2026-Q3
 SGB	101	1100	2024-Q1	2026-Q3
 SGB	102	275	2024-Q1	2026-Q3
 SGB	103	583	2024-Q1	2026-Q3
-SHB	101	1181	2023-Q4	2026-Q3
-SHB	102	291	2023-Q4	2026-Q3
-SHB	103	625	2023-Q4	2026-Q3
-SSB	101	1075	2024-Q1	2026-Q3
-SSB	102	267	2024-Q1	2026-Q3
-SSB	103	576	2024-Q1	2026-Q3
+SHB	101	1192	2023-Q4	2026-Q3
+SHB	102	298	2023-Q4	2026-Q3
+SHB	103	628	2023-Q4	2026-Q3
+SSB	101	1100	2024-Q1	2026-Q3
+SSB	102	275	2024-Q1	2026-Q3
+SSB	103	583	2024-Q1	2026-Q3
 SSI	89	3287	2022-Q1	2026-Q3
 SSI	90	1615	2022-Q1	2026-Q3
 SSI	91	2850	2022-Q1	2026-Q3
@@ -935,9 +935,9 @@ VBB	103	530	2024-Q1	2026-Q3
 VCB	101	1100	2024-Q1	2026-Q3
 VCB	102	275	2024-Q1	2026-Q3
 VCB	103	583	2024-Q1	2026-Q3
-VCK	89	1476	2024-Q3	2026-Q3
+VCK	89	1406	2024-Q3	2026-Q3
 VCK	90	765	2024-Q3	2026-Q3
-VCK	91	1307	2024-Q3	2026-Q3
+VCK	91	1297	2024-Q3	2026-Q3
 VGI	1	1363	2024-Q1	2026-Q3
 VGI	2	264	2024-Q1	2026-Q3
 VGI	3	443	2024-Q1	2026-Q3
@@ -950,9 +950,9 @@ VIB	103	583	2024-Q1	2026-Q3
 VIC	1	1397	2023-Q4	2026-Q3
 VIC	2	282	2023-Q4	2026-Q3
 VIC	3	457	2023-Q4	2026-Q3
-VJC	1	1089	2024-Q3	2026-Q3
-VJC	2	228	2024-Q3	2026-Q3
-VJC	3	336	2024-Q3	2026-Q3
+VJC	1	1357	2024-Q1	2026-Q3
+VJC	2	270	2024-Q1	2026-Q3
+VJC	3	426	2024-Q1	2026-Q3
 VNM	1	1287	2024-Q2	2026-Q3
 VNM	2	253	2024-Q2	2026-Q3
 VNM	3	410	2024-Q2	2026-Q3

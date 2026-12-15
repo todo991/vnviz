@@ -1,0 +1,21 @@
+Dò nguồn vĩ mô Việt Nam 2026-12-15 02:20
+
+NSO wp-json: 20 bài
+NSO trang tìm kiếm: đọc được
+NSO 2026-11 (Báo cáo tình hình kinh tế – xã hội tháng Mười Một và 11 tháng năm 2026): {'VN_CPI_MOM': -1.41, 'VN_CPI_YOY': 3.14, 'VN_CPI_YTD_AVG': 4.44, 'VN_CORE_CPI_YTD_AVG': 4.19, 'VN_IIP_MOM': 3.6, 'VN_IIP_YOY': 18.6}
+NSO 2026-10 (Báo cáo tình hình kinh tế – xã hội tháng Mười và 10 tháng năm 2026): {'VN_CPI_MOM': 0.2, 'VN_CPI_YOY': 5.09, 'VN_CPI_YTD_AVG': 4.57, 'VN_CORE_CPI_YTD_AVG': 4.24, 'VN_IIP_MOM': 2.3, 'VN_IIP_YOY': 15.0}
+NSO 2023-10 (Báo cáo tình hình kinh tế xã hội tháng 10 và 10 tháng năm 2023): {'VN_CPI_YTD_AVG': 3.2, 'VN_CORE_CPI_YTD_AVG': 4.38, 'VN_IIP_MOM': 5.5, 'VN_IIP_YOY': 4.1}
+NSO 2022-10 (Báo cáo tình hình kinh tế xã hội tháng 10 và 10 tháng năm 2022): {'VN_CPI_MOM': 0.15, 'VN_CPI_YOY': 4.3, 'VN_CPI_YTD_AVG': 2.89, 'VN_CORE_CPI_YTD_AVG': 2.14, 'VN_IIP_MOM': 3.0, 'VN_IIP_YOY': 6.3}
+NSO 2022-07 (Báo cáo tình hình kinh tế xã hội tháng 7 và 7 tháng năm 2022): {'VN_CPI_MOM': 0.4, 'VN_CPI_YOY': 3.14, 'VN_CPI_YTD_AVG': 2.54, 'VN_CORE_CPI_YTD_AVG': 1.44, 'VN_IIP_MOM': 1.6, 'VN_IIP_YOY': 11.2}
+NSO 2021-07 (Báo cáo tình hình kinh tế xã hội tháng 7 và 7 tháng năm 2021): {'VN_CPI_MOM': 0.62, 'VN_CPI_YTD_AVG': 1.64, 'VN_CORE_CPI_YOY': 0.99, 'VN_IIP_MOM': 1.8, 'VN_IIP_YOY': 2.2}
+NSO không rõ kỳ: Báo cáo tình hình kinh tế - xã hội (https://www.nso.gov.vn/bao-cao-tinh-hinh-kinh-te-xa-hoi-hang-thang/)
+PMI trang chủ lỗi: Không tải được https://www.pmi.spglobal.com/: HTTP Error 403: Forbidden
+PMI lỗi https://www.pmi.spglobal.com/Public/Home/PressRelease/80f2fb0a24ff41c8b6a9bcea0ac48e14: Không tải được https://www.pmi.spglobal.com/Public/Home/PressRelease/80f2fb0a24ff41c8b6a9bcea0ac48e14: HTTP Error 403: Forbidden
+NHNN: 225 link, chọn 14
+  tỷ giá trung tâm -> lỗi Không tải được https://sbv.gov.vn/tỷ-giá: 'ascii' codec can't encode character '\u1ef7' in position 6: ordinal not in range(128)
+  lãi suất thị trường liên ngân hàng -> lỗi Không tải được https://dttktt.sbv.gov.vn/webcenter/portal/vi/menu/rm/ls/lsttlnh: <urlopen error timed out>
+  tổng phương tiện thanh toán -> lỗi Không tải được https://sbv.gov.vn/tổng-phương-tiện-thanh-toán-và-tiền-gửi-của-khách-hàng-tại-tctd: 'ascii' codec can't encode character '\u1ed5' in position 6: ordinal not in range(128)
+  tổng phương tiện thanh toán và tiền gửi của khách hàng tại t -> lỗi Không tải được https://sbv.gov.vn/tổng-phương-tiện-thanh-toán-và-tiền-gửi-của-khách-hàng-tại-tctd: 'ascii' codec can't encode character '\u1ed5' in position 6: ordinal not in range(128)
+  tiền mặt lưu thông trên tổng phương tiện thanh toán -> lỗi Không tải được https://sbv.gov.vn/tiền-mặt-lưu-thông-trên-tổng-phương-tiện-thanh-toán: 'ascii' codec can't encode character '\u1ec1' in position 7: ordinal not in range(128)
+  dư nợ tín dụng đối với nền kinh tế -> lỗi Không tải được https://dttktt.sbv.gov.vn/webcenter/portal/vi/menu/trangchu/tk/dntddvnkt: <urlopen error timed out>
+  tỷ lệ nợ xấu trong tổng dư nợ tín dụng -> lỗi Không tải được https://dttktt.sbv.gov.vn/webcenter/portal/vi/menu/trangchu/tk/hdchtctctd/tlnxttdntd: <urlopen error timed out>
