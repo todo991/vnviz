@@ -11,12 +11,13 @@ Trạng thái "đã chạy" nghĩa là đã tải được trong lượt GitHub 
 | B | Khối ngoại mua/bán/ròng theo mã | VNDirect finfo (foreigns) | ngày | đã chạy |
 | B | Dòng tiền theo ngành, A/D, KL tăng/giảm, tỷ lệ so thanh khoản | tính trong view SQL | ngày | đã chạy |
 | B | Tự doanh mua/bán/ròng theo mã (cổ phiếu 3 sàn) | VNDirect finfo (proprietary_trading) | ngày, sau giờ đóng cửa | đã chạy |
-| C | Fed funds, UST 1/2/5/10Y, USD rộng, WTI, Brent | FRED | ngày | đã chạy |
+| C | Fed funds, UST 1/2/5/10Y, USD rộng, WTI, Brent | FRED (lượt nào FRED không trả lời thì dùng số lượt trước trong output/macro_cache.csv) | ngày | đã chạy |
 | C | Đồng, chỉ số hàng hoá, CPI Mỹ | FRED | tháng | đã chạy |
 | C | Vàng, USD/VND thị trường | currency-api qua jsDelivr | ngày | đã chạy |
 | C | Tỷ giá trung tâm, LNH, TPCP VN | nhập tay (NHNN, VIRA) | ngày/tuần | nhập tay |
-| C | CPI, lạm phát cơ bản, PMI | nhập tay (Cục Thống kê, S&P Global) | tháng | nhập tay |
-| C | Tín dụng, M2, GDP, IIP | nhập tay | tháng/quý | còn trống |
+| C | CPI (so tháng trước, so cùng kỳ, bình quân), lạm phát cơ bản, IIP, GDP quý | tự đọc báo cáo kinh tế – xã hội của Cục Thống kê (nso.gov.vn); file tay làm dự phòng | tháng (đăng đầu tháng sau), GDP theo quý | đang chạy thử |
+| C | PMI sản xuất | tự đọc thông cáo S&P Global; file tay làm dự phòng | tháng (ngày làm việc đầu tháng) | đang chạy thử |
+| C | Tín dụng, M2 | NHNN: trang nạp số bằng JavaScript, đang dò đường đọc (output/vn_macro_probe.txt) | tháng | còn trống |
 | D | P/E, P/B, P/S, ROE/ROA TTM, EPS, BVPS, vốn hoá, sở hữu NN | VNDirect finfo (ratios/latest) | ngày/quý | đã chạy |
 | D | BCTC quý (CĐKT, KQKD, LCTT), doanh nghiệp và ngân hàng | VNDirect finfo (financial_statements, financial_models) | quý | đã chạy, 50 mã |
 | D | NIM, CIR, ROE, ROIC, D/E, FCF, EV/EBITDA, tăng trưởng | tự tính từ BCTC | quý | đã chạy |

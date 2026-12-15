@@ -3,8 +3,9 @@
 - Mỹ và hàng hoá: FRED (CSV công khai, không cần khoá).
 - Vàng và tỷ giá USD/VND tham khảo quốc tế: gói npm @fawazahmed0/currency-api qua CDN jsDelivr
   (số đóng cửa ngày hôm trước; không phải tỷ giá NHNN).
-- Việt Nam (tỷ giá trung tâm, liên ngân hàng, TPCP, CPI, PMI, tín dụng, M2, GDP, IIP): chưa có API miễn phí ổn định,
-  nạp từ file inputs/vn_macro.csv; mỗi dòng ghi rõ kỳ dữ liệu, ngày công bố và nguồn.
+- Việt Nam: CPI, lạm phát cơ bản, IIP, GDP (Cục Thống kê) và PMI (S&P Global) đọc tự động ở src_vn_macro.py.
+  Tỷ giá trung tâm, liên ngân hàng, TPCP, tín dụng, M2 vẫn nạp từ file inputs/vn_macro.csv
+  (mỗi dòng ghi rõ kỳ dữ liệu, ngày công bố và nguồn); file này cũng là lớp dự phòng cho các số tự động.
 
 Quy ước: period_date là ngày cuối kỳ (tháng -> ngày cuối tháng), release_date là ngày công bố/ngày lấy số.
 Số tháng chỉ có một dòng mỗi kỳ, không bị trải ra thành dữ liệu ngày.
@@ -32,15 +33,18 @@ SERIES = [
     ("VN_GB_2Y", "Lợi suất TPCP 2 năm", "VN", "%/năm", "D", "rate", "manual:HNX/VIRA", ""),
     ("VN_GB_5Y", "Lợi suất TPCP 5 năm", "VN", "%/năm", "D", "rate", "manual:HNX/VIRA", ""),
     ("VN_GB_10Y", "Lợi suất TPCP 10 năm", "VN", "%/năm", "D", "rate", "manual:HNX/VIRA", ""),
-    ("VN_CPI_YOY", "CPI so cùng kỳ", "VN", "%", "M", "yoy", "manual:NSO", ""),
-    ("VN_CPI_MOM", "CPI so tháng trước", "VN", "%", "M", "mom", "manual:NSO", ""),
-    ("VN_CPI_YTD_AVG", "CPI bình quân từ đầu năm so cùng kỳ", "VN", "%", "M", "ytd", "manual:NSO", ""),
-    ("VN_CORE_CPI_YOY", "Lạm phát cơ bản so cùng kỳ", "VN", "%", "M", "yoy", "manual:NSO", ""),
-    ("VN_PMI_MFG", "PMI sản xuất", "VN", "điểm", "M", "level", "manual:S&P Global", ""),
+    ("VN_CPI_YOY", "CPI so cùng kỳ", "VN", "%", "M", "yoy", "NSO (tự động) + file tay", ""),
+    ("VN_CPI_MOM", "CPI so tháng trước", "VN", "%", "M", "mom", "NSO (tự động) + file tay", ""),
+    ("VN_CPI_YTD_AVG", "CPI bình quân từ đầu năm so cùng kỳ", "VN", "%", "M", "ytd", "NSO (tự động) + file tay", ""),
+    ("VN_CORE_CPI_YOY", "Lạm phát cơ bản so cùng kỳ", "VN", "%", "M", "yoy", "NSO (tự động) + file tay", ""),
+    ("VN_PMI_MFG", "PMI sản xuất", "VN", "điểm", "M", "level", "S&P Global (tự động) + file tay", ""),
     ("VN_CREDIT_YTD", "Tăng trưởng tín dụng từ đầu năm", "VN", "%", "M", "ytd", "manual:SBV", ""),
     ("VN_M2_YTD", "Tăng trưởng M2 từ đầu năm", "VN", "%", "M", "ytd", "manual:SBV", ""),
-    ("VN_GDP_YOY", "GDP so cùng kỳ", "VN", "%", "Q", "yoy", "manual:NSO", ""),
-    ("VN_IIP_YOY", "IIP so cùng kỳ", "VN", "%", "M", "yoy", "manual:NSO", ""),
+    ("VN_GDP_YOY", "GDP so cùng kỳ", "VN", "%", "Q", "yoy", "NSO (tự động) + file tay", ""),
+    ("VN_IIP_YOY", "IIP so cùng kỳ", "VN", "%", "M", "yoy", "NSO (tự động) + file tay", ""),
+    # Việt Nam đọc tự động từ Cục Thống kê (thêm ở src_vn_macro)
+    ("VN_CORE_CPI_YTD_AVG", "Lạm phát cơ bản bình quân từ đầu năm so cùng kỳ", "VN", "%", "M", "ytd", "NSO (tự động)", ""),
+    ("VN_IIP_MOM", "IIP so tháng trước", "VN", "%", "M", "mom", "NSO (tự động)", ""),
     # --- Thế giới (tự động) ---
     ("US_FFR_EFF", "Fed funds hiệu dụng", "US", "%", "D", "rate", "FRED", "DFF"),
     ("US_FFR_UPPER", "Fed funds trần mục tiêu", "US", "%", "D", "rate", "FRED", "DFEDTARU"),

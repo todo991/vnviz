@@ -162,5 +162,40 @@ class TestNotesAndProp(unittest.TestCase):
         self.assertIn("phiên có số gần nhất", body)
 
 
+
+class TestVnMacro(unittest.TestCase):
+    TEXT = ("<h1>Báo cáo tình hình kinh tế – xã hội tháng Mười Một và 11 tháng năm 2026</h1>"
+            "<p>Chỉ số giá tiêu dùng (CPI) tháng Mười Một giảm 1,41% so với tháng trước; tăng 3,14% so với cùng kỳ năm trước. "
+            "Bình quân mười một tháng năm 2026, CPI tăng 4,44%; lạm phát cơ bản tăng 4,19%.</p>"
+            "<p>Lạm phát cơ bản tháng Mười Một tăng 0,25% so với tháng trước, tăng 3,68% so với cùng kỳ năm trước.</p>"
+            "<p>Chỉ số sản xuất công nghiệp (IIP) ước tăng 3,6% so với tháng trước và tăng 18,6% so với cùng kỳ năm trước. "
+            "Bình quân mười một tháng năm 2026, chỉ số giá vàng tăng 32,25% so với cùng kỳ năm trước.</p>")
+
+    def test_parse_nso(self):
+        import src_vn_macro as v
+        text = v.html_to_text(self.TEXT)
+        self.assertEqual(v.nso_period("Báo cáo tình hình kinh tế – xã hội tháng Mười Một và 11 tháng năm 2026", ""), (2026, 11))
+        self.assertEqual(v.nso_period("Báo cáo tình hình kinh tế – xã hội quý IV và năm 2026", ""), (2026, 12))
+        got = v.parse_nso(text, 2026, 11)
+        self.assertEqual(got["VN_CPI_MOM"], -1.41)
+        self.assertEqual(got["VN_CPI_YOY"], 3.14)
+        self.assertEqual(got["VN_CPI_YTD_AVG"], 4.44)
+        self.assertEqual(got["VN_CORE_CPI_YTD_AVG"], 4.19)
+        self.assertEqual(got["VN_CORE_CPI_YOY"], 3.68)
+        self.assertEqual(got["VN_IIP_MOM"], 3.6)
+        self.assertEqual(got["VN_IIP_YOY"], 18.6)
+        self.assertNotIn("VN_GDP_YOY", got)
+
+    def test_parse_pmi(self):
+        import src_vn_macro as v
+        text = ("S&P Global Vietnam Manufacturing PMI News Release Embargoed until 0730 ICT 1 October 2025 "
+                "The headline PMI was unchanged at 50.4 in September, signalling a further slight strengthening.")
+        rd = v._pmi_release_date(text)
+        self.assertEqual(rd, "2025-10-01")
+        r = v.parse_pmi(text, rd)
+        self.assertEqual((r["period_label"], r["value"], r["period_date"]), ("2025-09", 50.4, "2025-09-30"))
+        r = v.parse_pmi("Vietnam Manufacturing PMI rose to 51.2 in December", "2027-01-02")
+        self.assertEqual(r["period_label"], "2026-12")
+
 if __name__ == "__main__":
     unittest.main()

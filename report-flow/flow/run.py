@@ -4,6 +4,7 @@
 Mỗi bước chạy độc lập: nguồn nào lỗi thì ghi vào etl_run và đi tiếp, không làm hỏng cả lượt.
 """
 import argparse
+import csv
 import datetime as dt
 import os
 import sys
@@ -18,6 +19,7 @@ import src_fin  # noqa: E402
 import src_bank_notes  # noqa: E402
 import src_macro  # noqa: E402
 import src_vnd_fin  # noqa: E402
+import src_vn_macro  # noqa: E402
 import src_vndirect as vnd  # noqa: E402
 
 
@@ -153,21 +155,55 @@ def run_bank_notes(con, run_id, out_dir):
              lambda: db.upsert(con, "fact_fin_item", src_bank_notes.standardize(got["raw"], got["codes"]), src_bank_notes.SOURCE))
 
 
-def run_macro(con, run_id, days):
+MACRO_CACHE_DAYS = 500
+
+
+def load_macro_cache(con, path):
+    """Nạp số tự động đã lưu ở lượt trước; số tải mới hôm nay có release_date mới hơn nên sẽ được ưu tiên."""
+    if not os.path.exists(path):
+        return 0
+    with open(path, encoding="utf-8") as f:
+        rows = [dict(r, value=float(r["value"]), source=(r.get("source") or "") + " (bản lưu)") for r in csv.DictReader(f)]
+    known = {r[0] for r in con.execute("SELECT series_id FROM dim_macro_series")}
+    return db.upsert(con, "fact_macro_obs", [r for r in rows if r["series_id"] in known])
+
+
+def save_macro_cache(con, path):
+    cutoff = (dt.date.today() - dt.timedelta(days=MACRO_CACHE_DAYS)).isoformat()
+    rows = con.execute(
+        "SELECT series_id, period_date, period_label, value, release_date, "
+        "REPLACE(source, ' (bản lưu)', '') AS source FROM v_macro_latest "
+        "WHERE (source IS NULL OR source NOT LIKE 'manual%') AND period_date >= ? ORDER BY series_id, period_date",
+        (cutoff,)).fetchall()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["series_id", "period_date", "period_label", "value", "release_date", "source"])
+        w.writerows([tuple(r) for r in rows])
+    return len(rows)
+
+
+def run_macro(con, run_id, days, out_dir):
     db.upsert(con, "dim_macro_series", src_macro.catalog())
+    cache = os.path.join(out_dir, "macro_cache.csv")
+    step(con, run_id, "C.cache_load", lambda: load_macro_cache(con, cache))
     start = (dt.date.today() - dt.timedelta(days=max(days, 400))).isoformat()
     fred_down = 0
     for s in src_macro.catalog():
         if s["source"] == "FRED":
-            if fred_down >= 2:   # FRED treo hai chuỗi liền thì bỏ các chuỗi còn lại, không giữ cả lượt chạy
-                db.log_run(con, run_id, f"C.fred.{s['source_code']}", db.now(), 0, "error", "bỏ qua: FRED không trả lời")
+            if fred_down >= 2:   # FRED treo hai chuỗi liền thì bỏ các chuỗi còn lại, dùng số đã lưu
+                db.log_run(con, run_id, f"C.fred.{s['source_code']}", db.now(), 0, "error",
+                           "bỏ qua: FRED không trả lời, dùng số lượt trước")
                 continue
             n = step(con, run_id, f"C.fred.{s['source_code']}",
                      lambda s=s: db.upsert(con, "fact_macro_obs",
                                            src_macro.fred(s["series_id"], s["source_code"], s["frequency"], start), "FRED"))
             fred_down = fred_down + 1 if n == 0 else 0
     step(con, run_id, "C.currency_api", lambda: db.upsert(con, "fact_macro_obs", src_macro.currency_api(10), "currency-api"))
+    step(con, run_id, "C.vn_auto", lambda: db.upsert(
+        con, "fact_macro_obs", src_vn_macro.fetch(os.path.join(out_dir, "vn_macro_probe.txt"))))
     step(con, run_id, "C.vn_manual", lambda: db.upsert(con, "fact_macro_obs", src_macro.manual()))
+    step(con, run_id, "C.cache_save", lambda: save_macro_cache(con, cache))
 
 
 def main():
@@ -183,7 +219,7 @@ def main():
     if a.job in ("all", "market"):
         run_market(con, run_id, a.days, a.out_dir)
     if a.job in ("all", "macro"):
-        run_macro(con, run_id, a.days)
+        run_macro(con, run_id, a.days, a.out_dir)
     if a.job in ("all", "fin"):
         run_ratios_latest(con, run_id)
         run_vnd_fin(con, run_id, a.out_dir, a.fin_top)
