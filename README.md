@@ -25,6 +25,7 @@ fetch.py                      tải dữ liệu thị trường hiện tại, 40
 fetch_full.py                 tải lịch sử dài nhất (giá từ 2013, khối ngoại từ 2018, chỉ số từ 2017) và xuất CSV
 signals.py                    tín hiệu kỹ thuật, khối ngoại, chuẩn hoá sự kiện và cổ đông
 history.py                    định dạng lưu lịch sử theo cột, số nguyên
+brief.py                      bản tin mỗi phiên (Markdown + Telegram), gửi Telegram khi có token
 build_single.py               đóng gói toàn bộ thành một file HTML để chia sẻ
 tests/                        kiểm thử Python, Node và trình duyệt
 docs/du-lieu-csv.md           mô tả các cột trong file CSV
@@ -113,3 +114,15 @@ Giới hạn của nguồn này:
 - API có thể đổi hoặc chặn truy cập bất kỳ lúc nào. Nếu workflow báo lỗi ở bước tải dữ liệu, hãy kiểm tra lại API trước.
 
 Thông tin chỉ để tham khảo, không phải khuyến nghị đầu tư.
+
+## Bản tin mỗi phiên và kênh Telegram
+
+`python3 brief.py` viết bản tin tiếng Việt từ `data/market.json` và `data/events.json` vào `data/brief/` (`latest.md`, `<ngày>.md`, `latest.html.txt` cho Telegram). Trên GitHub Pages bản tin nằm ở `/data/brief/latest.md`.
+
+Để workflow tự gửi lên kênh Telegram sau mỗi phiên:
+
+1. Tạo bot bằng @BotFather, lấy token.
+2. Tạo kênh công khai, thêm bot làm quản trị viên có quyền đăng bài.
+3. Vào Settings → Secrets and variables → Actions của repo, thêm `TELEGRAM_BOT_TOKEN` (token) và `TELEGRAM_CHAT_ID` (ví dụ `@ten_kenh`).
+
+Không có hai secret này thì workflow chỉ ghi file, không gửi. Bản tin chỉ gửi khi dữ liệu là phiên của ngày hôm nay (ngày nghỉ không gửi lại phiên cũ). Kế hoạch kinh doanh: `docs/kinh-doanh/2026-12-17-ke-hoach-kiem-tien.md`.

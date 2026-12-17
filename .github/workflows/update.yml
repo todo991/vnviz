@@ -44,6 +44,16 @@ jobs:
       - name: Dữ liệu thị trường, sự kiện, cổ đông
         run: python fetch.py
 
+      # Gửi Telegram khi repo có secret TELEGRAM_BOT_TOKEN và TELEGRAM_CHAT_ID; thiếu thì chỉ ghi file.
+      # Lỗi gửi không chặn việc xuất bản trang.
+      - name: Bản tin phiên
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python brief.py --send
+
       - name: Lịch sử đầy đủ và CSV
         run: python fetch_full.py
 
