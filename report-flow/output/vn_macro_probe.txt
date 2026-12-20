@@ -1,14 +1,16 @@
-Dò nguồn vĩ mô Việt Nam 2026-12-15 07:27
+Dò nguồn vĩ mô Việt Nam 2026-12-20 04:38
 
-NSO wp-json lỗi: Expecting value: line 1 column 1 (char 0)
+NSO wp-json: 20 bài
 NSO trang tìm kiếm: đọc được
-NSO 2026-11 (): {}
-NSO không rõ kỳ:  (https://www.nso.gov.vn/bao-cao-tinh-hinh-kinh-te-xa-hoi-hang-thang/)
-NHNN tỷ giá trung tâm: [('VN_USDVND_CENTRAL', '2026-12-15', 25701.0)]
-NHNN tổng phương tiện thanh toán: [('VN_M2_YTD', '2026-09', 8.36), ('VN_M2_BAL', '2026-09', 21069378.0)]
-  dò lãi suất thị trường liên ngân hàng -> lỗi Không tải được https://dttktt.sbv.gov.vn/webcenter/portal/vi/menu/rm/ls/lsttlnh: <urlopen error timed out>
-  dò tiền mặt lưu thông trên tổng phương tiện thanh toán -> lỗi Không tải được https://sbv.gov.vn/ti%E1%BB%81n-m%E1%BA%B7t-l%C6%B0u-th%C3%B4ng-tr%C3%AAn-t%E1%BB%95ng-ph%C6%B0%C6%A1ng-ti%E1%BB%87n-thanh-to%C3%A1n: HTTP Error 404: Not Found
-  dò dư nợ tín dụng đối với nền kinh tế -> lỗi Không tải được https://dttktt.sbv.gov.vn/webcenter/portal/vi/menu/trangchu/tk/dntddvnkt: <urlopen error timed out>
-  dò tỷ lệ nợ xấu trong tổng dư nợ tín dụng -> lỗi Không tải được https://dttktt.sbv.gov.vn/webcenter/portal/vi/menu/trangchu/tk/hdchtctctd/tlnxttdntd: <urlopen error timed out>
+NSO 2026-11 (Báo cáo tình hình kinh tế – xã hội tháng Mười Một và 11 tháng năm 2026): {'VN_CPI_MOM': -1.41, 'VN_CPI_YOY': 3.14, 'VN_CPI_YTD_AVG': 4.44, 'VN_CORE_CPI_YTD_AVG': 4.19, 'VN_IIP_MOM': 3.6, 'VN_IIP_YOY': 18.6}
+NSO 2026-10 (Báo cáo tình hình kinh tế – xã hội tháng Mười và 10 tháng năm 2026): {'VN_CPI_MOM': 0.2, 'VN_CPI_YOY': 5.09, 'VN_CPI_YTD_AVG': 4.57, 'VN_CORE_CPI_YTD_AVG': 4.24, 'VN_IIP_MOM': 2.3, 'VN_IIP_YOY': 15.0}
+NSO bỏ báo cáo cũ 2023-10
+NSO bỏ báo cáo cũ 2022-10
+NSO bỏ báo cáo cũ 2022-07
+NSO bỏ báo cáo cũ 2021-07
+NSO không rõ kỳ: Báo cáo tình hình kinh tế - xã hội (https://www.nso.gov.vn/bao-cao-tinh-hinh-kinh-te-xa-hoi-hang-thang/)
+NHNN lỗi trang mốc, dùng link đã biết: Không tải được https://sbv.gov.vn/en/tien-mat-luu-thong-tren-tong-phuong-tien-thanh-toan: <urlopen error timed out>
+NHNN tỷ giá trung tâm lỗi: Không tải được https://sbv.gov.vn/t%E1%BB%B7-gi%C3%A1: <urlopen error timed out>
+NHNN tổng phương tiện thanh toán lỗi: Không tải được https://sbv.gov.vn/t%E1%BB%95ng-ph%C6%B0%C6%A1ng-ti%E1%BB%87n-thanh-to%C3%A1n-v%C3%A0-ti%E1%BB%81n-g%E1%BB%ADi-c%E1%BB%A7a-kh%C3%A1ch-h%C3%A0ng-t%E1%BA%A1i-tctd: <urlopen error timed out>
 PMI trang chủ lỗi: Không tải được https://www.pmi.spglobal.com/: HTTP Error 403: Forbidden
 PMI lỗi https://www.pmi.spglobal.com/Public/Home/PressRelease/80f2fb0a24ff41c8b6a9bcea0ac48e14: Không tải được https://www.pmi.spglobal.com/Public/Home/PressRelease/80f2fb0a24ff41c8b6a9bcea0ac48e14: HTTP Error 403: Forbidden
