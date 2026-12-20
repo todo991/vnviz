@@ -101,5 +101,13 @@
     }
     return out;
   }
-  return {sma, ema, rsi, macd, bollinger, resample, median, sectorStats, quantile, normalize, decodeFull};
+  // Trạng thái số liệu một chỉ số so với phiên mới nhất của thị trường.
+  // 'live': cùng phiên; 'stale': chậm 1-10 ngày (ví dụ HNX-Index khi cổ phiếu tạm ngừng 24-25/12/2026);
+  // 'off': chậm hơn 10 ngày, chỉ số đã ngừng tính (HNX-Index, HNX30 từ 28/12/2026). Không có ngày thì coi là 'live'.
+  function idxState(date, asOf, maxDays = 10) {
+    if (!date || !asOf || date >= asOf) return 'live';
+    const gap = (Date.parse(asOf + 'T00:00:00Z') - Date.parse(date + 'T00:00:00Z')) / 864e5;
+    return gap > maxDays ? 'off' : 'stale';
+  }
+  return {sma, ema, rsi, macd, bollinger, resample, median, sectorStats, quantile, normalize, decodeFull, idxState};
 });

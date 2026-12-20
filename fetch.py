@@ -69,6 +69,24 @@ def ratios(codes):
     return out
 
 
+def keep_recent(lst, hist, as_of):
+    """Thêm lại mã vừa giao dịch mà danh sách niêm yết của nguồn tạm thiếu (đợt chuyển HNX sang HOSE)."""
+    miss = signals.recently_traded_missing([s["code"] for s in lst], {c: v[-1]["date"] for c, v in hist.items() if v}, as_of)
+    if not miss:
+        return lst
+    extra = []
+    try:
+        for i in range(0, len(miss), 60):
+            extra += get("stocks", {"q": "code:" + ",".join(miss[i:i + 60]), "size": 100,
+                                    "fields": "code,floor,shortName,companyName"})["data"]
+    except Exception as e:  # noqa: BLE001
+        print(f"   không lấy được thông tin {len(miss)} mã thiếu ({e})", file=sys.stderr)
+    found = {s["code"] for s in extra}
+    extra += [{"code": c, "floor": None, "shortName": "", "companyName": ""} for c in miss if c not in found]
+    print(f"   giữ lại {len(miss)} mã có giao dịch gần đây nhưng nguồn không xếp vào niêm yết: {', '.join(miss[:20])}")
+    return lst + extra
+
+
 def month_ranges(days):
     end = dt.date.today()
     a = end - dt.timedelta(days=days)
@@ -240,6 +258,7 @@ def main():
     fh = foreign_history(days)
     print("4/4 Tính toán và ghi file…")
     as_of = max((v[-1]["date"] for v in hist.values() if v), default=None)
+    lst = keep_recent(lst, hist, as_of)
     stocks, hfiles = [], {}
     for s in lst:
         c = s["code"]
@@ -281,7 +300,7 @@ def main():
     idx = {}
     for code, rows in ih.items():
         l = rows[-1]
-        idx[code] = {"close": l["close"], "chg": r2(l.get("change")), "pct": r2(l.get("pctChange")),
+        idx[code] = {"date": l["date"], "close": l["close"], "chg": r2(l.get("change")), "pct": r2(l.get("pctChange")),
                      "adv": l.get("advances"), "dec": l.get("declines"), "unch": l.get("noChange"),
                      "val": l.get("accumulatedVal"), "vol": l.get("accumulatedVol"),
                      "hist": [[r["date"], r["close"]] for r in rows]}

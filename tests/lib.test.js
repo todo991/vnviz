@@ -88,3 +88,9 @@ test('decodeFull giải mã lịch sử theo cột', () => {
     ['2016-03-01', 9.9, 10, 9.8, 9.85, 7, -3e6]]);
   assert.deepStrictEqual(L.decodeFull({t0: null, dd: []}), []);
 });
+test('idxState: cùng phiên, chậm vài ngày, đã ngừng tính', () => {
+  assert.equal(L.idxState('2026-12-28', '2026-12-28'), 'live');
+  assert.equal(L.idxState(undefined, '2026-12-28'), 'live');           // dữ liệu cũ chưa có trường date
+  assert.equal(L.idxState('2026-12-23', '2026-12-25'), 'stale');       // HNX-Index lúc tạm ngừng 24-25/12
+  assert.equal(L.idxState('2026-12-23', '2027-01-05'), 'off');         // HNX-Index sau khi ngừng tính từ 28/12
+});

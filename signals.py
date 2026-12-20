@@ -182,3 +182,18 @@ def top_holders(rows, n=15):
     return [{"name": (r.get("shareholderName") or "").strip(), "role": (r.get("roleType") or "").strip(),
              "type": r.get("shareholderType"), "shares": r.get("numberOfShares"), "pct": r.get("ownershipPct"),
              "date": r.get("effectiveDate")} for r in rows[:n]]
+
+
+def recently_traded_missing(listed, last_dates, as_of, days=7):
+    """Mã có giao dịch trong `days` ngày gần nhất nhưng không có trong danh sách niêm yết.
+
+    Dùng cho đợt chuyển cổ phiếu niêm yết từ HNX sang HOSE (phiên cuối trên HNX 23/12/2026,
+    tạm ngừng 24-25/12, giao dịch trên HOSE từ 28/12): trong lúc chuyển, nguồn có thể tạm bỏ
+    các mã này khỏi danh sách `status:listed`. Giữ chúng lại để trang và lịch sử không mất mã.
+    `last_dates`: {mã: ngày giao dịch gần nhất 'YYYY-MM-DD'}."""
+    if not as_of:
+        return []
+    import datetime as _dt
+    cut = (_dt.date.fromisoformat(as_of) - _dt.timedelta(days=days)).isoformat()
+    listed = set(listed)
+    return sorted(c for c, d in last_dates.items() if d and d >= cut and c not in listed)

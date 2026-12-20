@@ -173,8 +173,8 @@ function viewHome() {
   const headline = !vn ? 'Thị trường hôm nay' : `VN-Index ${vn.pct >= 0 ? 'tăng' : 'giảm'} ${n2.format(Math.abs(vn.pct))}% ${vn.pct >= 0 ? 'lên' : 'xuống'} ${n2.format(vn.close)} điểm`;
   app.innerHTML = `
   <h1>${esc(headline)}, ${br.up + br.ce} mã tăng và ${br.dn + br.fl} mã giảm</h1>
-  <div class="grid idx">${['VNINDEX', 'VN30', 'HNX', 'UPCOM'].filter(k => M.indices[k]).map(k => { const x = M.indices[k]; return `
-    <div class="panel icard"><span class="nm">${INAME[k]}</span><span class="num ${pc(x.pct)}">${F.pct(x.pct)}</span>
+  <div class="grid idx">${['VNINDEX', 'VN30', 'HNX', 'UPCOM'].filter(k => M.indices[k] && window.VNLib.idxState(M.indices[k].date, M.asOf) !== 'off').map(k => { const x = M.indices[k], old = window.VNLib.idxState(x.date, M.asOf) === 'stale'; return `
+    <div class="panel icard"${old ? ' style="opacity:.6"' : ''}><span class="nm">${INAME[k]}${old ? ` <small class="muted">phiên ${x.date.slice(8, 10)}/${x.date.slice(5, 7)}</small>` : ''}</span><span class="num ${pc(x.pct)}">${F.pct(x.pct)}</span>
     <span class="v">${n2.format(x.close)}</span><span class="num ${pc(x.chg)}">${(x.chg > 0 ? '+' : '') + n2.format(x.chg)}</span>
     ${spark(x.hist)}<span class="br muted"><span class="up">▲ ${x.adv ?? '—'}</span> · <span class="ref">■ ${x.unch ?? '—'}</span> · <span class="dn">▼ ${x.dec ?? '—'}</span> · GTGD ${F.int((x.val || 0) / 1e9)} tỷ</span></div>`; }).join('')}</div>
   <div class="grid home">
@@ -366,7 +366,10 @@ const BXAX = {pe: 'P/E', pb: 'P/B', roe: 'ROE (%)', beta: 'Beta', rsi: 'RSI 14',
 const BYAX = {pct: '1 phiên', perfW: '1 tuần', perfM: '1 tháng', perfQ: '3 tháng', perfYTD: 'Từ đầu năm', perfY: '1 năm'};
 function viewMap() {
   mapSt = Object.assign({mode: 'tree', bx: 'pe', by: 'perfY'}, mapSt);
-  const U = {HOSE: 'HOSE', HNX: 'HNX', UPCOM: 'UPCoM', ALL: 'Toàn thị trường'};
+  // Từ 28/12/2026 cổ phiếu niêm yết HNX chuyển sang HOSE: ẩn nút sàn không còn mã nào.
+  const U = Object.fromEntries(Object.entries({HOSE: 'HOSE', HNX: 'HNX', UPCOM: 'UPCoM', ALL: 'Toàn thị trường'})
+    .filter(([k]) => k === 'ALL' || M.stocks.some(s => s.ex === k)));
+  if (!U[mapSt.u]) mapSt.u = U.HOSE ? 'HOSE' : 'ALL';
   app.innerHTML = `<div class="mapbar"><h1 style="margin:0;font-size:26px">Bản đồ thị trường</h1>
     <div class="seg" role="group" aria-label="Kiểu bản đồ"><button class="btn" data-mode="tree">Ô vuông</button><button class="btn" data-mode="bub">Bong bóng</button></div>
     <div class="seg" role="group" aria-label="Sàn">${Object.entries(U).map(([k, v]) => `<button class="btn" data-u="${k}">${v}</button>`).join('')}</div>

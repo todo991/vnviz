@@ -37,3 +37,10 @@ fpt = df[df.code == "FPT"].set_index("date")["adClose"]
 ## Giới hạn
 - Nguồn không có giá ngày trước năm 2013, khối ngoại trước 08/2018, chỉ số trước 08/2017.
 - Đây là dữ liệu tham khảo, không phải lời khuyên đầu tư.
+
+## Đợt chuyển cổ phiếu niêm yết từ HNX sang HOSE (12/2026)
+- Theo VNX: phiên cuối trên HNX là 23/12/2026, tạm ngừng 24-25/12, giao dịch trên HOSE từ 28/12/2026. Cổ phiếu UPCoM không đổi.
+- Từ 28/12 các mã này mang `floor` = HOSE. Cột `floor` của các phiên trước lấy theo nguồn, nên có thể vẫn là HNX hoặc đã bị nguồn đổi thành HOSE; muốn biết sàn tại từng ngày thì đừng dựa vào cột này cho giai đoạn trước 28/12.
+- Phiên 24-25/12 các mã chuyển sàn không có dòng giá. Biên độ trên HOSE là ±7% (HNX trước đây ±10%).
+- HNX và HNX30 ngừng tính từ 28/12/2026: chuỗi chỉ số dừng ở phiên cuối cùng.
+- `listed_now` = 1 cho cả mã có giao dịch trong 7 ngày gần nhất mà nguồn tạm chưa xếp vào danh sách niêm yết.

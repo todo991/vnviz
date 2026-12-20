@@ -14,6 +14,7 @@ import csv, datetime as dt, gzip, json, os, sys, time, urllib.parse, urllib.requ
 from concurrent.futures import ThreadPoolExecutor
 
 import history
+import signals
 
 BASE = "https://api-finfo.vndirect.com.vn/v4"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -114,6 +115,15 @@ def main():
     idx = get_all("vnmarket_prices", f"code:{','.join(INDICES)}", "code,floor,date,open,high,low,close,change,pctChange,accumulatedVol,accumulatedVal,advances,declines,noChange")
     print("4/4 Ghi file…")
     listed = {r["code"] for r in get("stocks", {"q": "type:stock~floor:HOSE,HNX,UPCOM~status:listed", "size": 5000, "fields": "code"})["data"]}
+    # Đợt chuyển HNX sang HOSE: nguồn có thể tạm bỏ mã khỏi danh sách niêm yết; giữ mã vừa giao dịch để không mất lịch sử.
+    last = {}
+    for r in prices:
+        if r.get("date") and r["date"] > last.get(r["code"], ""):
+            last[r["code"]] = r["date"]
+    keep = signals.recently_traded_missing(listed, last, max(last.values(), default=None))
+    if keep:
+        print(f"   giữ lại {len(keep)} mã có giao dịch gần đây nhưng nguồn không xếp vào niêm yết")
+        listed |= set(keep)
 
     fnet = {(r["code"], r["tradingDate"]): r.get("netVal") or 0 for r in foreign}
     by = {}

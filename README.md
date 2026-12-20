@@ -111,5 +111,6 @@ Giới hạn của nguồn này:
 - Giá ngày chỉ có từ 02/01/2013, khối ngoại từ 30/08/2018, chỉ số từ 24/08/2017.
 - Không có tin tức.
 - API có thể đổi hoặc chặn truy cập bất kỳ lúc nào. Nếu workflow báo lỗi ở bước tải dữ liệu, hãy kiểm tra lại API trước.
+- Đợt chuyển cổ phiếu niêm yết HNX sang HOSE (phiên cuối HNX 23/12/2026, tạm ngừng 24-25/12, HOSE từ 28/12): thẻ chỉ số ghi rõ phiên khi số liệu chậm hơn phiên mới nhất, và ẩn hẳn khi chậm hơn 10 ngày (HNX-Index sau khi ngừng tính); bản đồ ẩn nút sàn không còn mã; mã vừa giao dịch mà nguồn tạm bỏ khỏi danh sách niêm yết vẫn được giữ lại. Xem thêm `docs/du-lieu-csv.md`.
 
 Thông tin chỉ để tham khảo, không phải khuyến nghị đầu tư.
