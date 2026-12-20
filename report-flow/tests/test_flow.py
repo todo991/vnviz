@@ -91,6 +91,27 @@ class T(unittest.TestCase):
         for s in ("1. Thị trường", "2. Dòng tiền", "Khối ngoại mua ròng", "4. Vĩ mô", "CPI so cùng kỳ", "Ngân hàng"):
             self.assertIn(s, body)
 
+    def test_hnx_index_stale_and_stopped(self):
+        # HNX: chậm 2 phiên (cổ phiếu tạm ngừng chuyển sàn); HNX30: đã ngừng tính từ lâu.
+        db.upsert(self.con, "fact_index_daily", [
+            vnd.map_index({"code": "HNX", "date": "2026-12-08", "close": 230, "pctChange": 0.1, "accumulatedVal": 1e12}),
+            vnd.map_index({"code": "HNX30", "date": "2026-11-20", "close": 480, "pctChange": 0.1, "accumulatedVal": 1e12}),
+        ], "test")
+        D, body, _ = report.build(self.con)
+        self.assertIn("HNX (phiên 08/12/2026)", body)
+        self.assertNotIn("HNX30", body)
+        self.assertNotIn("chuyển sang HOSE", body)
+
+    def test_hose_merge_note(self):
+        d = "2026-12-28"
+        db.upsert(self.con, "fact_index_daily", [vnd.map_index({"code": "VNINDEX", "date": d, "close": 1700, "pctChange": 0.3,
+                                                                "accumulatedVal": 2e13})], "test")
+        db.upsert(self.con, "fact_price_daily", [vnd.map_price({"code": "VCB", "date": d, "close": 65, "basicPrice": 64,
+                                                                "adClose": 65, "nmVolume": 1e6, "nmValue": 6.5e10})], "test")
+        D, body, _ = report.build(self.con)
+        self.assertEqual(D, d)
+        self.assertIn("chuyển sang HOSE", body)
+
     def test_fred_month_end(self):
         self.assertEqual(src_macro.month_end(2026, 2), dt.date(2026, 2, 28))
 

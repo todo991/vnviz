@@ -34,6 +34,7 @@ Mã nguồn đặt trên nhánh `report-flow` của repo riêng todo991/vnviz, t
 - Report mẫu: `report/report-2026-12-11.html`. Kết quả QA: `output/qa.txt`.
 
 ## Giới hạn hiện tại
+- Đợt chuyển cổ phiếu niêm yết HNX sang HOSE (phiên cuối HNX 23/12/2026, tạm ngừng 24-25/12, HOSE từ 28/12): bảng chỉ số ghi rõ phiên khi số liệu chậm, bỏ chỉ số đã ngừng tính hơn 10 ngày (HNX, HNX30), và có ghi chú gián đoạn thanh khoản HOSE trong 20 phiên sau mốc 28/12.
 - Tự doanh: VNDirect công bố sau giờ đóng cửa, nên lượt chạy trong phiên chưa có số của phiên đó; nguồn đôi khi thiếu trọn một phiên. Tổng các mã khớp với dòng tổng VNINDEX + HNX + UPCOM của chính nguồn.
 - CASA, nợ xấu, bao phủ nợ xấu: lấy nợ nhóm 1-5 và tiền gửi không kỳ hạn từ thuyết minh qua Vietcap IQ (endpoint nội bộ của công ty chứng khoán, không cam kết; mỗi lượt ghi `output/bank_notes_probe.txt`).
   - CASA = tiền gửi không kỳ hạn / tiền gửi KH (không gồm ký quỹ, vốn chuyên dùng, hay sản phẩm sinh lời tự động mà một số ngân hàng tự cộng vào CASA khi công bố).

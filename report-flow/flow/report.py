@@ -114,6 +114,10 @@ def table(head, rows, num_cols=()):
 
 
 # ---------- dữ liệu ----------
+# Phiên đầu tiên cổ phiếu chuyển từ HNX giao dịch trên HOSE (thông báo của VNX ngày 09/12/2026).
+HOSE_MERGE = "2026-12-28"
+
+
 def q(con, sql, *a):
     return [dict(r) for r in con.execute(sql, a)]
 
@@ -132,6 +136,11 @@ def build(con):
         if not hist:
             continue
         last = hist[-1]
+        gap = (dt.date.fromisoformat(D) - dt.date.fromisoformat(last["trade_date"])).days
+        if gap > 10:  # chỉ số đã ngừng tính (HNX, HNX30 từ 28/12/2026)
+            continue
+        if gap > 0:  # chậm hơn phiên mới nhất, ví dụ HNX lúc cổ phiếu chuyển sàn tạm ngừng 24-25/12/2026
+            code = f"{code} (phiên {vdate(last['trade_date'])})"
         c = lambda k: hist[-1 - k]["close"] if len(hist) > k else None  # noqa: E731
         r5, r20 = c(5), c(20)
         v20 = [h["value"] for h in hist[-21:-1] if h["value"]]
@@ -145,6 +154,9 @@ def build(con):
     S.append("<h2>1. Thị trường</h2>")
     S.append(f"<p class='muted'>Phiên {vdate(D)}. Thanh khoản là giá trị khớp lệnh toàn sàn/rổ theo nguồn. "
              "So với TB20 là so với trung bình 20 phiên trước đó.</p>")
+    if HOSE_MERGE <= D and HOSE_MERGE in idx_dates[-21:]:
+        S.append(f"<p class='muted'>Từ {vdate(HOSE_MERGE)}, cổ phiếu niêm yết HNX chuyển sang HOSE: VN-Index và GT khớp HOSE gồm cả các mã này, "
+                 "nên GT của VN-Index so với TB20 và biểu đồ thanh khoản HOSE bị gián đoạn ở mốc đó; HNX, HNX30 ngừng tính.</p>")
     S.append(table(["Chỉ số", "Đóng cửa", "1 phiên", "5 phiên", "20 phiên", "GT (tỷ đ)", "So với TB20", "Tăng/Giảm/Đứng"],
                    rows, num_cols=(1, 2, 3, 4, 5, 6)))
     if vni:
