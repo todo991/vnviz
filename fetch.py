@@ -23,7 +23,7 @@ RKEY = {"MARKETCAP": "mc", "PRICE_TO_EARNINGS": "pe", "PRICE_TO_BOOK": "pb", "PR
         "FREEFLOAT": "ff", "FOREIGN_OWNERSHIP": "fo"}
 
 
-def get(path, params, tries=4):
+def get(path, params, tries=4, wait=2):
     url = f"{BASE}/{path}?" + urllib.parse.urlencode(params, safe=":~,")
     for i in range(tries):
         try:
@@ -34,7 +34,7 @@ def get(path, params, tries=4):
             if i == tries - 1:
                 raise
             print(f"  thử lại ({e})", file=sys.stderr)
-            time.sleep(2 * (i + 1))
+            time.sleep(wait * (i + 1))
 
 
 def r2(x, n=2):
@@ -56,16 +56,62 @@ def stocks_and_sectors():
     return d, sec, sectors
 
 
+# Bản market.json đã xuất bản lần trước, dùng lại chỉ số cơ bản khi API chỉ số bị lỗi.
+PREV_MARKET = os.environ.get("VNVIZ_PREV_MARKET", "https://todo991.github.io/vnviz/data/market.json")
+
+
+def previous_ratios():
+    """Chỉ số cơ bản của lần cập nhật trước, đã quy về đơn vị gốc của API."""
+    try:
+        req = urllib.request.Request(PREV_MARKET, headers={"User-Agent": "vnviz-fetch/1.0"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            stocks = json.load(r).get("stocks", [])
+    except Exception as e:  # noqa: BLE001
+        print(f"  không lấy được chỉ số lần trước ({e})", file=sys.stderr)
+        return {}
+    out = {}
+    for s in stocks:
+        rt = {k: s[k] for k in RKEY.values() if s.get(k) is not None}
+        # main() đổi vốn hoá sang tỷ đồng và các tỷ lệ sang %, nên đổi ngược lại ở đây
+        if "mc" in rt:
+            rt["mc"] = rt["mc"] * 1e9
+        for k in ("dy", "roe", "roa", "gm", "ff", "fo"):
+            if k in rt:
+                rt[k] = rt[k] / 100
+        if rt:
+            out[s["c"]] = rt
+    return out
+
+
 def ratios(codes):
     out = {}
+    down = []  # API đã lỗi hẳn một lần thì không gọi tiếp, để lần chạy không kéo dài
     def job(batch):
-        return get("ratios/latest", {"order": "reportDate", "filter": "ratioCode:" + ",".join(RATIOS),
-                                     "where": "code:" + ",".join(batch), "size": 5000})["data"]
-    batches = [codes[i:i + 60] for i in range(0, len(codes), 60)]
+        if down:
+            return None
+        try:
+            return get("ratios/latest", {"order": "reportDate", "filter": "ratioCode:" + ",".join(RATIOS),
+                                         "where": "code:" + ",".join(batch), "size": 5000},
+                       tries=5, wait=10)["data"]
+        except Exception as e:  # noqa: BLE001
+            down.append(e)
+            print(f"  API chỉ số lỗi, bỏ qua phần còn lại ({e})", file=sys.stderr)
+            return None
+    batches = [codes[i:i + 30] for i in range(0, len(codes), 30)]
+    missing = []
     with ThreadPoolExecutor(4) as ex:
-        for rows in ex.map(job, batches):
+        for batch, rows in zip(batches, ex.map(job, batches)):
+            if rows is None:
+                missing += batch
+                continue
             for r in rows:
                 out.setdefault(r["code"], {})[RKEY[r["ratioCode"]]] = r["value"]
+    if missing:
+        prev = previous_ratios()
+        got = [c for c in missing if c in prev]
+        for c in got:
+            out[c] = prev[c]
+        print(f"  dùng chỉ số lần trước cho {len(got)}/{len(missing)} mã", file=sys.stderr)
     return out
 
 
