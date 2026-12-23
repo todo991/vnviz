@@ -4,6 +4,7 @@ Một hàng đầy đủ: [date 'YYYY-MM-DD', open, high, low, close (nghìn đ�
 Mã hoá: t0 = ngày đầu; dd = số ngày cách phiên trước; o/h/l/c = giá × 100; v = khối lượng; f = ròng khối ngoại (triệu đồng).
 """
 import datetime as dt
+import gzip
 
 COLS = ("o", "h", "l", "c")
 
@@ -38,3 +39,30 @@ def merge(*parts):
         for r in p:
             by[r[0]] = r
     return [by[k] for k in sorted(by)]
+
+
+# ---------- gói nhị phân cho dashboard một file ----------
+STREAMS = ("dd", "o", "h", "l", "c", "v", "f")
+
+
+def _varint(out, n):
+    """Số nguyên có dấu -> zigzag, 7 bit mỗi byte."""
+    n = n * 2 if n >= 0 else -n * 2 - 1
+    while n > 127:
+        out.append(n & 127 | 128)
+        n >>= 7
+    out.append(n)
+
+
+def pack(group):
+    """{MÃ: encode(...)} -> (danh sách [mã, ngày đầu, số phiên], bytes nén gzip). Không mất dữ liệu so với encode().
+    Giá ghi theo chênh lệch: c và o so với giá đóng cửa phiên trước, h và l so với thân nến. Bản giải mã JS ở build_single.py."""
+    s, meta = {k: bytearray() for k in STREAMS}, []
+    for code, e in group.items():
+        meta.append([code, e["t0"], len(e["c"])])
+        prev = 0
+        for dd, o, h, l, c, v, f in zip(*(e[k] for k in STREAMS)):
+            for k, n in zip(STREAMS, (dd, o - prev, h - max(o, c), min(o, c) - l, c - prev, v, f)):
+                _varint(s[k], n)
+            prev = c
+    return meta, gzip.compress(b"".join(bytes(s[k]) for k in STREAMS), 9, mtime=0)

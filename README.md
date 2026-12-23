@@ -63,10 +63,10 @@ python3 -m http.server 8000
 ### Dashboard một file để chia sẻ
 
 ```bash
-python3 build_single.py   # tạo dist/vnviz-dashboard.html (khoảng 12 MB)
+python3 build_single.py   # tạo dist/vnviz-dashboard.html (khoảng 31 MB)
 ```
 
-File này chứa sẵn giao diện và dữ liệu nén, mở thẳng bằng trình duyệt, không cần máy chủ. Lịch sử biểu đồ trong file là khoảng 1 năm (lịch sử từ 2013 quá lớn để nhúng vào).
+File này chứa sẵn giao diện và dữ liệu nén, mở thẳng bằng trình duyệt, không cần máy chủ. File có đủ lịch sử giá từ 2013 của mọi mã đang niêm yết, chỉ giải nén khi mở mã đó.
 
 ## Kiểm thử
 
