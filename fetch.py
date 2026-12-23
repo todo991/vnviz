@@ -43,7 +43,7 @@ def r2(x, n=2):
 
 def stocks_and_sectors():
     d = get("stocks", {"q": "type:stock~floor:HOSE,HNX,UPCOM~status:listed", "size": 5000,
-                       "fields": "code,floor,shortName,companyName"})["data"]
+                       "fields": "code,floor,shortName,companyName,indexCode,listedDate"})["data"]
     sec = {}
     sectors = []
     for lvl, key in ((2, "sec"), (3, "ind")):
@@ -167,21 +167,45 @@ def history(days):
         for i, part in enumerate(ex.map(job, months)):
             rows += part
             print(f"  lịch sử: tháng {i + 1}/{len(months)} ({len(part)} dòng)")
+    empty = signals.untraded_dates(rows)
+    if empty:
+        print(f"   bỏ phiên chưa có giao dịch: {', '.join(sorted(empty))}")
     by = {}
     for r in rows:
-        by.setdefault(r["code"], []).append(r)
+        if r["date"] not in empty:
+            by.setdefault(r["code"], []).append(r)
     for v in by.values():
         v.sort(key=lambda r: r["date"])
     return by
+
+
+def adjust_steps(hist):
+    """{mã: [[ngày cuối của đoạn, giá gốc/giá điều chỉnh], …]}: để quy giá mục tiêu cũ về giá điều chỉnh."""
+    out = {}
+    for c, rows in hist.items():
+        seg = []
+        for r in rows:
+            if not r.get("close") or not r.get("adClose"):
+                continue
+            f = r["close"] / r["adClose"]
+            if seg and abs(seg[-1][1] / f - 1) < .004:
+                seg[-1][0] = r["date"]
+            else:
+                seg.append([r["date"], round(f, 4)])
+        if len(seg) > 1:
+            out[c] = seg
+    return out
 
 
 def index_history(days):
     start = dt.date.today() - dt.timedelta(days=days)
     rows = get("vnmarket_prices", {"q": f"code:{','.join(INDICES)}~date:gte:{start}", "sort": "date",
                                    "size": 10000})["data"]
+    empty = signals.untraded_dates(rows, vol="accumulatedVol")
     out = {}
     for r in sorted(rows, key=lambda r: r["date"]):
-        out.setdefault(r["code"], []).append(r)
+        if r["date"] not in empty:
+            out.setdefault(r["code"], []).append(r)
     return out
 
 
@@ -302,9 +326,15 @@ def main():
     ih = index_history(days)
     print("   khối ngoại…")
     fh = foreign_history(days)
+    os.makedirs(os.path.join(OUT, "raw"), exist_ok=True)
+    with open(os.path.join(OUT, "raw", "adjust.json"), "w", encoding="utf-8") as f:
+        json.dump(adjust_steps(hist), f)
     print("4/4 Tính toán và ghi file…")
     as_of = max((v[-1]["date"] for v in hist.values() if v), default=None)
     lst = keep_recent(lst, hist, as_of)
+    # khối ngoại cũng có sẵn dòng 0 của phiên chưa diễn ra
+    fh = {c: [r for r in v if r["tradingDate"] <= as_of] for c, v in fh.items()}
+    fh = {c: v for c, v in fh.items() if v}
     stocks, hfiles = [], {}
     for s in lst:
         c = s["code"]
@@ -314,6 +344,7 @@ def main():
         rt = rat.get(c, {})
         row = {"c": c, "ex": s["floor"], "n": (s.get("shortName") or "").strip(),
                "nm": (s.get("companyName") or "").strip(),
+               "idx": s.get("indexCode") or None, "ld": s.get("listedDate") or None,
                "sec": secmap.get(c, {}).get("sec", "Khác"), "ind": secmap.get(c, {}).get("ind", "Khác"),
                "p": last.get("close"), "ref": last.get("basicPrice"), "ce": last.get("ceilingPrice"),
                "fl": last.get("floorPrice"), "o": last.get("open"), "h": last.get("high"), "l": last.get("low"),
@@ -350,7 +381,10 @@ def main():
                      "adv": l.get("advances"), "dec": l.get("declines"), "unch": l.get("noChange"),
                      "val": l.get("accumulatedVal"), "vol": l.get("accumulatedVol"),
                      "hist": [[r["date"], r["close"]] for r in rows]}
-    market = {"asOf": as_of, "generated": dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).strftime("%Y-%m-%dT%H:%M"),
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=7)))
+    # chạy trong giờ giao dịch: số liệu của phiên chưa chốt, trang cần nói rõ
+    live = as_of == now.date().isoformat() and now.hour < 15
+    market = {"asOf": as_of, "generated": now.strftime("%Y-%m-%dT%H:%M"), "live": live,
               "source": "VNDirect finfo API", "signals": signals.SIGNALS, "sectors": sectors, "indices": idx, "stocks": stocks}
     with open(os.path.join(OUT, "market.json"), "w", encoding="utf-8") as f:
         json.dump(market, f, ensure_ascii=False, separators=(",", ":"))

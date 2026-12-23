@@ -197,3 +197,14 @@ def recently_traded_missing(listed, last_dates, as_of, days=7):
     cut = (_dt.date.fromisoformat(as_of) - _dt.timedelta(days=days)).isoformat()
     listed = set(listed)
     return sorted(c for c, d in last_dates.items() if d and d >= cut and c not in listed)
+
+
+def untraded_dates(rows, date="date", vol="nmVolume"):
+    """Các ngày mà cả thị trường không khớp cổ phiếu nào.
+
+    Trước giờ mở cửa, API đã trả sẵn dòng của phiên hôm nay với khối lượng 0; nếu giữ lại
+    thì cả trang sẽ hiện "phiên hôm nay, mọi mã 0%"."""
+    tot = {}
+    for r in rows:
+        tot[r[date]] = tot.get(r[date], 0) + (r.get(vol) or 0)
+    return {d for d, v in tot.items() if not v}

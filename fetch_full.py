@@ -61,7 +61,8 @@ def months(start):
 def cached_month(kind, m, fetcher):
     os.makedirs(os.path.join(RAW, kind), exist_ok=True)
     path = os.path.join(RAW, kind, f"{m[0]:%Y-%m}.json.gz")
-    current = m[0].year == dt.date.today().year and m[0].month == dt.date.today().month
+    # Tải lại tháng hiện tại; đầu tháng tải lại cả tháng trước, phòng khi phiên cuối tháng chưa kịp lấy.
+    current = m[1] >= dt.date.today() - dt.timedelta(days=10)
     if os.path.exists(path) and not current:
         with gzip.open(path, "rt", encoding="utf-8") as f:
             return json.load(f)
@@ -113,6 +114,13 @@ def main():
         "foreigns", f"type:STOCK~tradingDate:gte:{m[0]}~tradingDate:lte:{m[1]}", FOREIGN_FIELDS))
     print("3/4 Chỉ số…")
     idx = get_all("vnmarket_prices", f"code:{','.join(INDICES)}", "code,floor,date,open,high,low,close,change,pctChange,accumulatedVol,accumulatedVal,advances,declines,noChange")
+    # Trước giờ mở cửa nguồn đã có dòng của phiên hôm nay với khối lượng 0: bỏ, không ghi vào lịch sử.
+    empty = signals.untraded_dates(prices)
+    prices = [r for r in prices if r["date"] not in empty]
+    foreign = [r for r in foreign if r["tradingDate"] not in empty]
+    idx = [r for r in idx if r["date"] not in empty]
+    if empty:
+        print(f"   bỏ {len(empty)} phiên không có giao dịch: {', '.join(sorted(empty)[-5:])}")
     print("4/4 Ghi file…")
     listed = {r["code"] for r in get("stocks", {"q": "type:stock~floor:HOSE,HNX,UPCOM~status:listed", "size": 5000, "fields": "code"})["data"]}
     # Đợt chuyển HNX sang HOSE: nguồn có thể tạm bỏ mã khỏi danh sách niêm yết; giữ mã vừa giao dịch để không mất lịch sử.

@@ -44,6 +44,11 @@ jobs:
       - name: Dữ liệu thị trường, sự kiện, cổ đông
         run: python fetch.py
 
+      # Mỗi phần tự dùng lại bản tốt gần nhất nếu nguồn lỗi, nên bước này hỏng cũng không chặn cập nhật giá.
+      - name: Báo cáo tài chính, tin tức, khuyến nghị, tự doanh, hàng hoá
+        run: python fetch_more.py
+        continue-on-error: true
+
       - name: Lịch sử đầy đủ và CSV
         run: python fetch_full.py
 
@@ -60,7 +65,9 @@ jobs:
       - name: Chuẩn bị trang
         run: |
           mkdir -p _site
-          cp index.html app.css app.js lib.js _site/
+          cp index.html app.css ./*.js _site/
+          # gắn số hiệu để trình duyệt không trộn file cũ với file mới
+          sed -i -E 's/(src|href)="([a-z]+\.(js|css))"/\1="\2?v=${{ github.run_id }}"/' _site/index.html
           rsync -a --exclude raw data _site/
           cp dist/vnviz-dashboard.html _site/
 

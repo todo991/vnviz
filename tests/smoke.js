@@ -1,39 +1,32 @@
-// Smoke test: mở từng màn hình, lỗi nếu có lỗi JS/console hoặc thiếu nội dung chính.
+// Smoke test: mỗi kiểm tra chạy trong một phiên trình duyệt riêng, nhiều phiên song song.
+// Hỏng nếu thiếu nội dung, có lỗi JS/console, hoặc trang tràn ngang ở màn hình 400px.
 const {chromium} = require('playwright');
-const BASE = process.argv[2] || 'http://localhost:8799';
-const VIEWS = [
-  ['tong-quan', 'h1', /VN-Index/],
-  ['bo-loc', 'h1', /Bộ lọc/],
-  ['ban-do', 'h1', /Bản đồ/],
-  ['ma-FPT', 'h1', /FPT/],
-];
+const BASE = process.argv[2] || 'http://localhost:8799', JOBS = 4;
+const VIEWS = {
+  'tong-quan': /VN-Index/, 'bo-loc': /Bộ lọc/, 'ban-do': /Bản đồ/, nganh: /Nhóm ngành/, 'dong-tien': /Dòng tiền/, 'tin-tuc': /Tin tức/, 'noi-bo': /Giao dịch nội bộ/,
+  lich: /Lịch sự kiện/, 'theo-doi': /theo dõi/, 'danh-muc': /Danh mục/, 'ma-FPT': /FPT/, 'ma-VCB': /VCB/, 'chi-so-VNINDEX': /VN-Index/, 'ma-KHONGCO': /Không tìm thấy/,
+};
 const extra = require('./smoke-extra.js');
 (async () => {
-  const b = await chromium.launch();
-  const p = await b.newPage({viewport: {width: 1280, height: 900}});
-  const errs = [];
-  p.on('pageerror', e => errs.push('pageerror: ' + e.message));
-  p.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
-  let fail = 0;
+  const b = await chromium.launch(); let fail = 0;
   const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!ok) fail++; };
-  await p.goto(BASE + '/#tong-quan'); await p.waitForSelector('h1', {timeout: 15000});
-  for (const [h, sel, re] of VIEWS) {
-    await p.evaluate(x => { location.hash = x; }, h); await p.waitForTimeout(700);
-    const t = await p.textContent(sel).catch(() => '');
-    check(re.test(t || ''), `#${h} ${sel} ~ ${re}`);
-  }
-  for (const [name, fn] of extra) {
+  const run = async (name, hash, fn, opt = {}) => {
+    const ctx = await b.newContext({viewport: {width: 1280, height: 900}, permissions: ['clipboard-read', 'clipboard-write'], ...opt}), p = await ctx.newPage(), errs = [];
+    p.setDefaultTimeout(12000);
+    p.on('pageerror', e => errs.push(e.message));
+    p.on('console', m => { if (m.type() === 'error' && !/fonts\.g|net::ERR_/.test(m.text() + (m.location().url || ''))) errs.push(m.text()); });
     let ok = false, msg = '';
-    try { ok = await fn(p, BASE); } catch (e) { msg = ' (' + e.message.split('\n')[0] + ')'; }
-    check(ok, name + msg);
+    try { await p.goto(`${BASE}/#${hash}`); await p.waitForSelector('h1'); ok = await fn(p); if (typeof ok === 'string') { msg = ok; ok = false; } } catch (e) { msg = e.message.split('\n')[0]; }
+    if (errs.length) { ok = false; msg += ' lỗi JS: ' + errs.slice(0, 2).join(' | '); }
+    check(ok, name + (msg ? ` (${msg})` : '')); await ctx.close();
+  };
+  const jobs = [];
+  for (const [h, re] of Object.entries(VIEWS)) {
+    jobs.push(() => run(`#${h} mở được`, h, async p => { await p.waitForLoadState('networkidle'); return re.test(await p.textContent('h1')) && !/Đang tải|undefined|NaN/.test(await p.innerText('main')); }));
+    jobs.push(() => run(`#${h} không tràn ngang ở 400px`, h, async p => { await p.waitForLoadState('networkidle'); const w = await p.evaluate(() => document.documentElement.scrollWidth); return w <= 400 || `scrollWidth ${w}`; }, {viewport: {width: 400, height: 850}, hasTouch: true}));
   }
-  await p.setViewportSize({width: 400, height: 850});
-  for (const h of ['tong-quan', 'bo-loc', 'ban-do', 'ma-FPT', ...extra.views || []]) {
-    await p.evaluate(x => { location.hash = x; }, h); await p.waitForTimeout(500);
-    const w = await p.evaluate(() => document.documentElement.scrollWidth);
-    check(w <= 400, `#${h} không tràn ngang ở 400px (scrollWidth ${w})`);
-  }
-  check(errs.length === 0, 'không có lỗi JS' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
+  for (const [name, hash, fn, opt] of extra) jobs.push(() => run(name, hash, fn, opt));
+  await Promise.all(Array.from({length: JOBS}, async () => { while (jobs.length) await jobs.shift()(); }));
   await b.close();
   console.log(fail ? `smoke: ${fail} FAIL` : 'smoke: all ok');
   process.exit(fail ? 1 : 0);

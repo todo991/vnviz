@@ -77,7 +77,7 @@
         r[f] = w ? v / w : null;
       }
       r.pe = median(a.map(s => s.pe > 0 ? s.pe : null)); r.pb = median(a.map(s => s.pb > 0 ? s.pb : null));
-      r.roe = median(a.map(s => s.roe)); r.fnet = a.reduce((t, s) => t + (s.fnet || 0), 0);
+      r.roe = median(a.map(s => s.roe)); r.dy = median(a.map(s => s.dy)); r.niG = median(a.map(s => s.niG)); r.fnet = a.reduce((t, s) => t + (s.fnet || 0), 0);
       return r;
     }).sort((x, y) => y.mc - x.mc);
   }

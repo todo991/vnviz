@@ -6,22 +6,33 @@ VNViz là website tĩnh, lấy cảm hứng từ Finviz, cho cổ phiếu HOSE, 
 
 | Trang | Đường dẫn | Nội dung |
 |---|---|---|
-| Tổng quan | `#tong-quan` | Chỉ số, bản đồ HOSE thu nhỏ, độ rộng thị trường, nhóm ngành, tín hiệu, các bảng tăng/giảm và khối ngoại mua/bán ròng |
-| Bộ lọc | `#bo-loc` | 24 bộ lọc (định giá, hiệu suất, kỹ thuật, khối ngoại, tín hiệu…), 7 nhóm cột, lưới biểu đồ nhỏ, chép CSV |
-| Bản đồ | `#ban-do` | Bản đồ nhiệt (treemap) theo vốn hoá và biểu đồ bong bóng với trục tuỳ chọn |
+| Tổng quan | `#tong-quan` | Chỉ số, bản đồ HOSE, độ rộng, nhóm ngành, tin mới, khối ngoại và tự doanh, hàng hoá và tỷ giá, tín hiệu, các bảng tăng/giảm |
+| Bộ lọc | `#bo-loc` | Hơn 50 tiêu chí với mức có sẵn hoặc khoảng tự nhập, 11 bộ lọc mẫu, lưu bộ lọc, link chia sẻ, cột tuỳ chọn, lưới biểu đồ, CSV |
+| Bản đồ | `#ban-do` | Bản đồ nhiệt 13 thước đo, phóng to từng ngành, biểu đồ bong bóng |
 | Ngành | `#nganh` | Thống kê theo nhóm ngành cấp 2 và cấp 3 |
+| Dòng tiền | `#dong-tien` | Khối ngoại và tự doanh theo phiên, luỹ kế, theo mã, theo ngành; độ rộng; khớp lệnh và thoả thuận |
+| Tin tức | `#tin-tuc`, `#noi-bo` | Tin và công bố thông tin 14 ngày; giao dịch nội bộ và cổ đông lớn 120 ngày |
 | Lịch | `#lich` | Cổ tức, phát hành, đại hội cổ đông… nhóm theo ngày |
-| Theo dõi | `#theo-doi` | Danh mục theo dõi (lưu trong trình duyệt) và so sánh hiệu suất |
-| Chi tiết mã | `#ma-FPT` | Biểu đồ nến từ 2013 (ngày/tuần/tháng, SMA, Bollinger, RSI, MACD, so với VN-Index), khối ngoại, sự kiện, cổ đông lớn |
+| Theo dõi | `#theo-doi` | Danh sách theo dõi và so sánh tối đa 6 mã (lưu trong trình duyệt) |
+| Danh mục | `#danh-muc` | Lãi lỗ, tỷ trọng ngành, so với VN-Index, nhập từ bảng tính (lưu trong trình duyệt) |
+| Chi tiết mã | `#ma-FPT` | Biểu đồ nến từ 2013 (kéo, phóng to, toàn màn hình, lưu ảnh, 9 lớp chỉ báo), báo cáo tài chính quý/năm, định giá so với 5 năm, giá mục tiêu, dòng tiền, tin tức, cổ tức, cổ đông, hồ sơ, cùng ngành |
+| Chỉ số | `#chi-so-VNINDEX` | Biểu đồ từ 2017, hiệu suất, mã kéo lên/kéo xuống (ước tính) |
 
 Quy ước hiển thị: màu bảng điện Việt Nam (tím trần, xanh tăng, vàng tham chiếu, đỏ giảm, xanh lam sàn). Giá tính bằng nghìn đồng, vốn hoá bằng tỷ đồng. Biểu đồ dùng giá đã điều chỉnh.
 
 ## Cấu trúc thư mục
 
 ```
-index.html, app.css, app.js   giao diện (JavaScript thuần, vẽ bằng canvas, không cần build)
+index.html, app.css           khung trang và kiểu dáng (JavaScript thuần, vẽ bằng canvas, không cần build)
+core.js                       phần dùng chung: định dạng số, tải dữ liệu, bản đồ nhiệt, chú giải thuật ngữ
+chart.js                      biểu đồ cột/đường và biểu đồ giá
+screener.js, quote.js         bộ lọc; trang mã và trang chỉ số
+pages.js                      các trang còn lại
+app.js                        tìm kiếm, nền sáng tối, điều hướng (nạp sau cùng)
 lib.js                        hàm tính toán dùng chung: SMA, EMA, RSI, MACD, Bollinger, gộp tuần/tháng, giải mã lịch sử
 fetch.py                      tải dữ liệu thị trường hiện tại, 400 phiên gần nhất, sự kiện, cổ đông
+fetch_more.py                 báo cáo tài chính, hồ sơ, tin tức, giá mục tiêu, tự doanh, hàng hoá (chạy sau fetch.py)
+fund.py                       công thức cho fetch_more.py: tăng trưởng, EV/EBITDA, Piotroski, giá mục tiêu, giao dịch nội bộ
 fetch_full.py                 tải lịch sử dài nhất (giá từ 2013, khối ngoại từ 2018, chỉ số từ 2017) và xuất CSV
 signals.py                    tín hiệu kỹ thuật, khối ngoại, chuẩn hoá sự kiện và cổ đông
 history.py                    định dạng lưu lịch sử theo cột, số nguyên
@@ -39,6 +50,7 @@ Cần Python 3.10 trở lên. Các script chỉ dùng thư viện chuẩn, khôn
 
 ```bash
 python3 fetch.py          # khoảng 2-3 phút: data/market.json, data/hist/, data/events.json, data/holders/
+python3 fetch_more.py     # khoảng 1 phút (lần đầu lâu hơn): data/fin/, data/info/, data/tin/, data/news.json, data/flow.json…
 python3 fetch_full.py     # lần đầu khoảng 20-25 phút, các lần sau vài phút: data/full/ và export/*.csv.gz
 python3 -m http.server 8000
 # mở http://localhost:8000
@@ -51,7 +63,7 @@ python3 -m http.server 8000
 ### Dashboard một file để chia sẻ
 
 ```bash
-python3 build_single.py   # tạo dist/vnviz-dashboard.html (khoảng 5-6 MB)
+python3 build_single.py   # tạo dist/vnviz-dashboard.html (khoảng 12 MB)
 ```
 
 File này chứa sẵn giao diện và dữ liệu nén, mở thẳng bằng trình duyệt, không cần máy chủ. Lịch sử biểu đồ trong file là khoảng 1 năm (lịch sử từ 2013 quá lớn để nhúng vào).
@@ -75,7 +87,7 @@ Bước 3 và 4 cần Playwright (`npm i playwright && npx playwright install ch
 
 Workflow `.github/workflows/update.yml` chạy lúc 15:30 giờ Việt Nam, từ thứ Hai đến thứ Sáu. Workflow làm các việc sau:
 
-1. Chạy kiểm thử Python, sau đó chạy `fetch.py` và `fetch_full.py`. Dữ liệu thô được lưu đệm bằng `actions/cache`, nên chỉ lần đầu là tải toàn bộ.
+1. Chạy kiểm thử Python, sau đó chạy `fetch.py`, `fetch_more.py` và `fetch_full.py`. Dữ liệu thô được lưu đệm bằng `actions/cache`, nên chỉ lần đầu là tải toàn bộ.
 2. Tạo dashboard một file.
 3. Xuất bản trang lên GitHub Pages. Trang gồm cả lịch sử từ 2013, dashboard tải được ở `/vnviz-dashboard.html`.
 4. Tải CSV lên Releases:

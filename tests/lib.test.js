@@ -62,7 +62,7 @@ test('sectorStats: hiệu suất theo vốn hoá, trung vị P/E dương, gom th
   assert.equal(a.pct, 0);            // (300*1 + 100*-3) / 400; mc=0 bị bỏ khỏi bình quân
   assert.equal(a.perfW, 2);          // chỉ mã có giá trị
   assert.equal(a.pe, 9);             // trung vị P/E dương: 10, 8
-  assert.equal(a.pb, 2); assert.equal(a.roe, 5);
+  assert.equal(a.pb, 2); assert.equal(a.roe, 5); assert.equal(a.dy, null);
   assert.equal(r[0].name, 'A');      // sắp xếp theo vốn hoá giảm dần
 });
 

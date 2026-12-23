@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VNViz chứng khoán</title>
-<meta name="claude:search" content="Trang phân tích cổ phiếu Việt Nam kiểu Finviz: tổng quan thị trường, khối ngoại mua bán ròng, bộ lọc cổ phiếu với tín hiệu kỹ thuật và lưới biểu đồ, bản đồ nhiệt và bản đồ bong bóng, hiệu suất nhóm ngành, lịch cổ tức và ĐHCĐ, trang mã có biểu đồ nến kèm RSI, MACD, Bollinger, cổ đông lớn, danh mục theo dõi và so sánh. Màu theo quy ước bảng điện. Còn gọi là stock screener, heatmap.">
+<meta name="claude:search" content="Trang phân tích cổ phiếu Việt Nam kiểu Finviz: bộ lọc hơn 50 tiêu chí, bản đồ nhiệt, báo cáo tài chính theo quý và năm, định giá so với lịch sử, giá mục tiêu, dòng tiền khối ngoại và tự doanh, tin tức, giao dịch nội bộ, lịch cổ tức, danh mục đầu tư, so sánh mã. Còn gọi là stock screener, heatmap.">
+<meta name="description" content="Bộ lọc cổ phiếu, bản đồ nhiệt, báo cáo tài chính, dòng tiền khối ngoại và tin tức cho HOSE, HNX và UPCoM.">
+<meta property="og:title" content="VNViz: bộ lọc và bản đồ cổ phiếu Việt Nam">
+<meta property="og:description" content="Bộ lọc hơn 50 tiêu chí, bản đồ nhiệt, báo cáo tài chính, dòng tiền khối ngoại và tin tức cho HOSE, HNX và UPCoM.">
+<meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='1' y='1' width='12' height='16' fill='%230fa958'/%3E%3Crect x='15' y='1' width='12' height='9' fill='%23e5383b'/%3E%3Crect x='15' y='12' width='12' height='15' fill='%230fa958'/%3E%3Crect x='1' y='19' width='12' height='8' fill='%23b44fd6'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('vnviz-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,19 +25,28 @@
     <a href="#bo-loc" data-v="bo-loc">Bộ lọc</a>
     <a href="#ban-do" data-v="ban-do">Bản đồ</a>
     <a href="#nganh" data-v="nganh">Ngành</a>
+    <a href="#dong-tien" data-v="dong-tien">Dòng tiền</a>
+    <a href="#tin-tuc" data-v="tin-tuc">Tin tức</a>
     <a href="#lich" data-v="lich">Lịch</a>
     <a href="#theo-doi" data-v="theo-doi">Theo dõi</a>
+    <a href="#danh-muc" data-v="danh-muc">Danh mục</a>
   </nav>
   <form class="search" id="search" autocomplete="off" role="search">
-    <input id="q" type="search" placeholder="Tìm mã hoặc tên…" aria-label="Tìm mã cổ phiếu" spellcheck="false">
+    <input id="q" type="search" placeholder="Tìm mã hoặc tên…" aria-label="Tìm mã cổ phiếu" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
     <ul id="sugg" class="sugg" role="listbox" hidden></ul>
   </form>
+  <button id="theme" class="theme" type="button" aria-label="Đổi nền sáng, tối"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
 </header>
 <main id="app">
   <div class="loading" id="loading"><p>Đang tải dữ liệu thị trường…</p><div class="bar"><i id="lp"></i></div><p class="muted" id="lt">0 KB</p></div>
 </main>
 <div id="tip" class="tip" hidden></div>
 <script src="lib.js"></script>
+<script src="core.js"></script>
+<script src="chart.js"></script>
+<script src="screener.js"></script>
+<script src="quote.js"></script>
+<script src="pages.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
