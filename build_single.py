@@ -30,7 +30,7 @@ SHIM = """<script>
     let p = 0;
     const next = () => { let n = 0, k = 1, x; do { x = u[p++]; n += (x & 127) * k; k *= 128; } while (x > 127); return n %% 2 ? -(n + 1) / 2 : n / 2; };
     const S = ['dd', 'o', 'h', 'l', 'c', 'v', 'f'], g = {};
-    for (const [c, t0] of m) g[c] = {t0};
+    for (const [c, t0, , q] of m) g[c] = q === 100 ? {t0} : {t0, q};
     for (const s of S) for (const [c, , n] of m) { const a = g[c][s] = new Array(n); for (let i = 0; i < n; i++) a[i] = next(); }
     for (const [c, , n] of m) { const e = g[c]; let prev = 0; for (let i = 0; i < n; i++) { e.o[i] += prev; e.c[i] += prev; e.h[i] += Math.max(e.o[i], e.c[i]); e.l[i] = Math.min(e.o[i], e.c[i]) - e.l[i]; prev = e.c[i]; } }
     return JSON.stringify(g);

@@ -15,8 +15,8 @@ VNViz là website tĩnh, lấy cảm hứng từ Finviz, cho cổ phiếu HOSE, 
 | Lịch | `#lich` | Cổ tức, phát hành, đại hội cổ đông… nhóm theo ngày |
 | Theo dõi | `#theo-doi` | Danh sách theo dõi và so sánh tối đa 6 mã (lưu trong trình duyệt) |
 | Danh mục | `#danh-muc` | Lãi lỗ, tỷ trọng ngành, so với VN-Index, nhập từ bảng tính (lưu trong trình duyệt) |
-| Chi tiết mã | `#ma-FPT` | Biểu đồ nến từ 2013 (kéo, phóng to, toàn màn hình, lưu ảnh, 9 lớp chỉ báo), báo cáo tài chính quý/năm, định giá so với 5 năm, giá mục tiêu, dòng tiền, tin tức, cổ tức, cổ đông, hồ sơ, cùng ngành |
-| Chỉ số | `#chi-so-VNINDEX` | Biểu đồ từ 2017, hiệu suất, mã kéo lên/kéo xuống (ước tính) |
+| Chi tiết mã | `#ma-FPT` | Biểu đồ nến từ ngày niêm yết, sớm nhất 28/07/2000 (kéo, phóng to, toàn màn hình, lưu ảnh, 9 lớp chỉ báo), báo cáo tài chính quý/năm, định giá so với 5 năm, giá mục tiêu, dòng tiền, tin tức, cổ tức, cổ đông, hồ sơ, cùng ngành |
+| Chỉ số | `#chi-so-VNINDEX` | Biểu đồ (VN-Index từ 28/07/2000, HNX-Index từ 02/11/2005, chỉ số khác từ 2017), hiệu suất, mã kéo lên/kéo xuống (ước tính) |
 
 Quy ước hiển thị: màu bảng điện Việt Nam (tím trần, xanh tăng, vàng tham chiếu, đỏ giảm, xanh lam sàn). Giá tính bằng nghìn đồng, vốn hoá bằng tỷ đồng. Biểu đồ dùng giá đã điều chỉnh.
 
@@ -33,7 +33,9 @@ lib.js                        hàm tính toán dùng chung: SMA, EMA, RSI, MACD,
 fetch.py                      tải dữ liệu thị trường hiện tại, 400 phiên gần nhất, sự kiện, cổ đông
 fetch_more.py                 báo cáo tài chính, hồ sơ, tin tức, giá mục tiêu, tự doanh, hàng hoá (chạy sau fetch.py)
 fund.py                       công thức cho fetch_more.py: tăng trưởng, EV/EBITDA, Piotroski, giá mục tiêu, giao dịch nội bộ
-fetch_full.py                 tải lịch sử dài nhất (giá từ 2013, khối ngoại từ 2018, chỉ số từ 2017) và xuất CSV
+fetch_full.py                 tải lịch sử dài nhất, nối phần 2000-2012, giữ giá điều chỉnh đúng khi có cổ tức/chia tách mới, và xuất CSV
+make_pre2013.py               tạo static/ từ bộ dữ liệu CafeF (đã chạy, không cần chạy lại)
+static/                       giá 2000-2012 của 653 mã và VN-Index, HNX-Index trước 08/2017 (không đổi nên lưu trong repo)
 signals.py                    tín hiệu kỹ thuật, khối ngoại, chuẩn hoá sự kiện và cổ đông
 history.py                    định dạng lưu lịch sử theo cột, số nguyên
 build_single.py               đóng gói toàn bộ thành một file HTML để chia sẻ
@@ -63,10 +65,10 @@ python3 -m http.server 8000
 ### Dashboard một file để chia sẻ
 
 ```bash
-python3 build_single.py   # tạo dist/vnviz-dashboard.html (khoảng 31 MB)
+python3 build_single.py   # tạo dist/vnviz-dashboard.html (khoảng 37 MB)
 ```
 
-File này chứa sẵn giao diện và dữ liệu nén, mở thẳng bằng trình duyệt, không cần máy chủ. File có đủ lịch sử giá từ 2013 của mọi mã đang niêm yết, chỉ giải nén khi mở mã đó.
+File này chứa sẵn giao diện và dữ liệu nén, mở thẳng bằng trình duyệt, không cần máy chủ. File có đủ lịch sử giá (từ 2000 nếu có) của mọi mã đang niêm yết, chỉ giải nén khi mở mã đó.
 
 ## Kiểm thử
 
@@ -89,7 +91,7 @@ Workflow `.github/workflows/update.yml` chạy lúc 15:30 giờ Việt Nam, từ
 
 1. Chạy kiểm thử Python, sau đó chạy `fetch.py`, `fetch_more.py` và `fetch_full.py`. Dữ liệu thô được lưu đệm bằng `actions/cache`, nên chỉ lần đầu là tải toàn bộ.
 2. Tạo dashboard một file.
-3. Xuất bản trang lên GitHub Pages. Trang gồm cả lịch sử từ 2013, dashboard tải được ở `/vnviz-dashboard.html`.
+3. Xuất bản trang lên GitHub Pages. Trang gồm cả lịch sử đầy đủ, dashboard tải được ở `/vnviz-dashboard.html`.
 4. Tải CSV lên Releases:
    - Bản `du-lieu-moi-nhat` luôn được ghi đè bằng dữ liệu mới.
    - Mỗi tháng có thêm một bản `du-lieu-YYYY-MM` để lưu lâu dài.
@@ -120,7 +122,9 @@ API VNDirect finfo v4. Các endpoint đang dùng:
 | `shareholders` | cổ đông |
 
 Giới hạn của nguồn này:
-- Giá ngày chỉ có từ 02/01/2013, khối ngoại từ 30/08/2018, chỉ số từ 24/08/2017.
+- Giá từ 02/01/2013, khối ngoại từ 30/08/2018 và chỉ số từ 24/08/2017 lấy từ VNDirect. Giá 2000-2012 và chỉ số trước 08/2017 lấy từ CafeF: chỉ nối mã có giá gốc hai nguồn khớp nhau ở đầu năm 2013 (548 mã đang niêm yết).
+- 104 mã niêm yết trước 2013 vẫn chỉ có giá từ 02/01/2013 (ACB, SHB, VND, VIX, VCG…), phần lớn là mã đã chuyển sàn: bộ dữ liệu CafeF không giữ phần trước đó.
+- Ở 8 mã (DGT, GIL, GMD, HAP, RAL, REE, SAM, TMS) nguồn bỏ sót hoặc đặt sai ngày điều chỉnh giá trong giai đoạn 2001-2010; `make_pre2013.py` sửa bằng suy luận từ biên độ giá.
 - Không có tin tức.
 - API có thể đổi hoặc chặn truy cập bất kỳ lúc nào. Nếu workflow báo lỗi ở bước tải dữ liệu, hãy kiểm tra lại API trước.
 - Đợt chuyển cổ phiếu niêm yết HNX sang HOSE (phiên cuối HNX 23/12/2026, tạm ngừng 24-25/12, HOSE từ 28/12): thẻ chỉ số ghi rõ phiên khi số liệu chậm hơn phiên mới nhất, và ẩn hẳn khi chậm hơn 10 ngày (HNX-Index sau khi ngừng tính); bản đồ ẩn nút sàn không còn mã; mã vừa giao dịch mà nguồn tạm bỏ khỏi danh sách niêm yết vẫn được giữ lại. Xem thêm `docs/du-lieu-csv.md`.

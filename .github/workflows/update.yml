@@ -76,7 +76,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          files="export/vn_stock_prices_daily.csv.gz export/vn_foreign_trading_daily.csv.gz export/vn_indices_daily.csv.gz export/summary.json dist/vnviz-dashboard.html"
+          files="export/vn_stock_prices_2000_2012_adjusted.csv.gz export/vn_stock_prices_daily.csv.gz export/vn_foreign_trading_daily.csv.gz export/vn_indices_daily.csv.gz export/summary.json dist/vnviz-dashboard.html"
           day=$(TZ=Asia/Ho_Chi_Minh date +%d/%m/%Y)
           gh release view du-lieu-moi-nhat >/dev/null 2>&1 || \
             gh release create du-lieu-moi-nhat --title "Dữ liệu mới nhất" --notes "Tự cập nhật sau mỗi phiên. Giá từ 2013, khối ngoại từ 08/2018, chỉ số từ 08/2017."

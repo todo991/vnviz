@@ -38,8 +38,8 @@ module.exports = [
     const r = await (await p.$('#bub')).boundingBox(); for (let i = 0; i < 120; i++) { await p.mouse.move(r.x + r.width * (.1 + .8 * (i % 12) / 12), r.y + r.height * (.1 + .08 * Math.floor(i / 12))); if (await p.$eval('#tip', e => !e.hidden)) return true; } return false; }],
   ['Ngành: cấp 3 nhiều dòng hơn, bấm ngành mở bộ lọc', 'nganh', async p => { const a = await p.$$eval('#gt tbody tr', r => r.length); await p.click('[data-lv="ind"]'); const b = await p.$$eval('#gt tbody tr', r => r.length); await p.click('[data-lv="sec"]'); await p.click('#gt tbody tr:first-child td:nth-child(2)'); await p.waitForSelector('#f-sec'); return a >= 15 && b > a && (await p.$eval('#f-sec', e => e.value)).length > 0; }],
   // ---- trang mã
-  ['Trang mã: biểu đồ đủ chỉ báo, khung thời gian, lịch sử từ 2013', 'ma-FPT', async p => {
-    await ready(p); if (!/2013/.test(await txt(p, '#since'))) return 'thiếu lịch sử 2013'; await p.click('.dd summary');
+  ['Trang mã: biểu đồ đủ chỉ báo, khung thời gian, lịch sử từ ngày niêm yết', 'ma-FPT', async p => {
+    await ready(p); if (!/13\/12\/2006/.test(await txt(p, '#since'))) return 'thiếu lịch sử từ 2006'; await p.click('.dd summary');
     for (const k of ['bb', 'rsi', 'macd', 's200', 'log', 'cmp']) await p.check(`[data-ind="${k}"]`); if (!/VN-Index/.test(await txt(p, '#lg'))) return 'so sánh'; await p.uncheck('[data-ind="cmp"]');
     await p.mouse.click(5, 500); for (const t of ['W', 'M', 'D']) await p.click(`[data-tf="${t}"]`); await p.click('[data-r="99999"]'); return /RSI/.test(await txt(p, '#ohlc')) && !(await p.$('.dd[open]')); }],
   ['Trang mã: kéo biểu đồ về quá khứ, phóng to bằng nút và phím', 'ma-FPT', async p => {

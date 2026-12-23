@@ -348,7 +348,7 @@ function viewWatch() {
 function drawCompare(cv, list, range, idx0) {
   const k0 = canvas2d(cv); if (!k0) return; const {g, W, H} = k0;
   const idx = (idx0 && idx0.length ? idx0 : (M.indices.VNINDEX && M.indices.VNINDEX.hist) || []).map(x => [x[0], 0, 0, 0, x[1]]);
-  // Trục ngày = hợp các ngày giao dịch của mọi đường (chỉ số chỉ có từ 2017, cổ phiếu từ 2013).
+  // Trục ngày = hợp các ngày giao dịch của mọi đường (mỗi mã bắt đầu ở một ngày khác nhau).
   const all = new Set(idx.map(x => x[0])); for (const [, rows] of list) for (const r of rows) all.add(r[0]);
   const dates = [...all].sort().slice(-range);
   if (!dates.length) return;

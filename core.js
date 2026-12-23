@@ -59,7 +59,7 @@ const getJson = (url, none) => files[url] ??= fetch(url).then(okJson).catch(e =>
 });
 const loadHist = c => getJson('data/hist/' + c[0] + '.json', {});
 const full = {};
-// Lịch sử đầy đủ (từ 2013) của một mã; nếu thiếu file thì dùng bản 1 năm.
+// Lịch sử đầy đủ (sớm nhất từ 2000) của một mã; nếu thiếu file thì dùng bản 1 năm.
 const loadFull = c => full[c] ??= getJson('data/full/' + c.slice(0, 2) + '.json')
   .then(g => { if (!g[c]) throw new Error('thiếu ' + c); return VL.decodeFull(g[c]); })
   .catch(() => { delete full[c]; return loadHist(c).then(h => h[c] || []); });

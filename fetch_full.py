@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Thu thập lịch sử dài nhất có thể từ API công khai VNDirect finfo:
-  - giá ngày cổ phiếu (từ 01/2013), cả giá gốc và giá điều chỉnh
+  - giá ngày cổ phiếu (từ 01/2013), cả giá gốc và giá điều chỉnh; phần 2000-2012 nối từ static/pre2013.json
   - mua/bán của khối ngoại (từ 08/2018)
   - chỉ số VN-Index, VN30, HNX, HNX30, UPCoM (từ 2017)
 
@@ -10,7 +10,7 @@ Kết quả:
   data/full/<AB>.json      lịch sử theo cột cho website, gộp theo 2 ký tự đầu của mã
   export/*.csv.gz          toàn bộ dữ liệu dạng CSV, gồm cả mã đã huỷ niêm yết
 """
-import csv, datetime as dt, gzip, json, os, sys, time, urllib.parse, urllib.request
+import base64, csv, datetime as dt, gzip, json, os, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 import history
@@ -83,6 +83,78 @@ def collect(kind, start, fetcher):
     return out
 
 
+def load_json(path, none):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except OSError:
+        return none
+
+
+def refresh_adjusted(by, steps, today, fetch):
+    """Mã có cổ tức/chia tách sau khi tháng cũ được lưu đệm sẽ có giá điều chỉnh cũ sai mức (biểu đồ gãy giả).
+    Tải lại trọn lịch sử mã đó; nếu nguồn lỗi thì quy đổi bằng hệ số hiện hành. Trả về {mã: độ lệch}."""
+    since = (today - dt.timedelta(days=380)).isoformat()
+    folder, off, online = os.path.join(RAW, "rebased"), {}, True
+    for code, rows in by.items():
+        k = history.drift(rows, steps.get(code), since)
+        if abs(k - 1) <= .005:
+            continue
+        off[code] = round(k, 4)
+        if online:
+            try:
+                fresh = fetch(code)
+                os.makedirs(folder, exist_ok=True)
+                with gzip.open(os.path.join(folder, f"{code}.json.gz"), "wt", encoding="utf-8") as f:
+                    json.dump(fresh, f, ensure_ascii=False, separators=(",", ":"))
+                apply_rebased(by, code, fresh)
+                k = history.drift(by[code], steps.get(code), since)
+            except Exception as e:  # noqa: BLE001
+                online = False
+                print(f"   không tải lại được {code} ({e}); quy đổi bằng hệ số", file=sys.stderr)
+        if abs(k - 1) > .005:
+            history.rescale(by[code], steps.get(code), since, k)
+    return off
+
+
+def apply_rebased(by, code, fresh):
+    new = {r["date"]: r for r in fresh}
+    for r in by.get(code, []):
+        r.update({f: new[r["date"]][f] for f in history.AD if f in new.get(r["date"], {})})
+
+
+def load_rebased(by):
+    folder = os.path.join(RAW, "rebased")
+    for f in os.listdir(folder) if os.path.isdir(folder) else []:
+        with gzip.open(os.path.join(folder, f), "rt", encoding="utf-8") as fh:
+            apply_rebased(by, f.split(".")[0], json.load(fh))
+
+
+def load_old():
+    """Lịch sử 2000-2012 (static/pre2013.json, tạo bằng make_pre2013.py): {mã: (ngày neo, các hàng)}."""
+    o = load_json(os.path.join(ROOT, "static", "pre2013.json"), None)
+    if not o:
+        return {}
+    return {c: (o["anchor"][c], history.decode(e)) for c, e in history.unpack(o["m"], base64.b64decode(o["b"])).items()}
+
+
+def build_groups(by, listed, fnet, old):
+    groups, spliced = {}, []
+    for code, rows in by.items():
+        if code not in listed:
+            continue
+        rows = [r for r in rows if r.get("adClose")]
+        if not rows:
+            continue
+        early = history.splice(rows, old[code][1], old[code][0]) if code in old else []
+        spliced += [[code] + r[:6] for r in early]
+        hrows = history.merge(early, [[r["date"], r.get("adOpen") or r["adClose"], r.get("adHigh") or r["adClose"],
+                                       r.get("adLow") or r["adClose"], r["adClose"], r.get("nmVolume") or 0,
+                                       fnet.get((code, r["date"]), 0)] for r in rows])
+        groups.setdefault(code[:2], {})[code] = history.encode(hrows)
+    return groups, spliced
+
+
 def write_groups(groups):
     """Mỗi file data/full/<2 ký tự đầu>.json chứa {MÃ: lịch sử theo cột} (ít file, tải nhỏ)."""
     os.makedirs(FULL, exist_ok=True)
@@ -137,15 +209,16 @@ def main():
     by = {}
     for r in prices:
         by.setdefault(r["code"], []).append(r)
-    groups = {}
-    for code, rows in by.items():
-        if code not in listed:
-            continue
+    for rows in by.values():
         rows.sort(key=lambda r: r["date"])
-        hrows = history.merge([[r["date"], r.get("adOpen") or r.get("adClose"), r.get("adHigh") or r.get("adClose"),
-                                r.get("adLow") or r.get("adClose"), r["adClose"], r.get("nmVolume") or 0,
-                                fnet.get((code, r["date"]), 0)] for r in rows if r.get("adClose")])
-        groups.setdefault(code[:2], {})[code] = history.encode(hrows)
+    load_rebased(by)
+    steps = load_json(os.path.join(RAW, "adjust.json"), None)
+    if steps is not None:
+        off = refresh_adjusted({c: v for c, v in by.items() if c in listed}, steps, dt.date.today(),
+                               lambda c: get_all("stock_prices", f"code:{c}~type:STOCK", "code,date," + ",".join(history.AD)))
+        if off:
+            print(f"   cập nhật giá điều chỉnh của {len(off)} mã có sự kiện mới: {', '.join(sorted(off)[:20])}")
+    groups, early = build_groups(by, listed, fnet, load_old())
     n_full = write_groups(groups)
 
     ix = {}
@@ -158,6 +231,7 @@ def main():
     cols = PRICE_FIELDS.split(",")
     p1 = write_csv("vn_stock_prices_daily.csv.gz", cols + ["listed_now"],
                    ([r.get(k) for k in cols] + [int(r["code"] in listed)] for r in prices))
+    p0 = write_csv("vn_stock_prices_2000_2012_adjusted.csv.gz", ["code", "date", "adOpen", "adHigh", "adLow", "adClose", "volume"], sorted(early))
     foreign.sort(key=lambda r: (r["code"], r["tradingDate"]))
     fcols = FOREIGN_FIELDS.split(",")
     p2 = write_csv("vn_foreign_trading_daily.csv.gz", fcols, ([r.get(k) for k in fcols] for r in foreign))
@@ -169,9 +243,10 @@ def main():
     summary = {
         "generated": dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).strftime("%Y-%m-%d %H:%M"),
         "prices": {"rows": len(prices), "codes": len(by), "listed_codes_with_history": n_full, "from_to": span(prices, "date")},
+        "prices_2000_2012": {"rows": len(early), "codes": len({r[0] for r in early}), "from_to": span([{"date": r[1]} for r in early], "date")},
         "foreign": {"rows": len(foreign), "codes": len({r["code"] for r in foreign}), "from_to": span(foreign, "tradingDate")},
         "indices": {c: span([r for r in idx if r["code"] == c], "date") for c in INDICES},
-        "files": {os.path.basename(p): os.path.getsize(p) for p in (p1, p2, p3)},
+        "files": {os.path.basename(p): os.path.getsize(p) for p in (p0, p1, p2, p3)},
     }
     with open(os.path.join(EXPORT, "summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)

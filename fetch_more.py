@@ -159,6 +159,11 @@ def get_index():
             br.setdefault(c, []).append([r["date"]] + [int(r.get(k) or 0) for k in ("advances", "declines", "noChange", "ceilingStocks", "floorStocks")])
         if c == "VNINDEX":
             val.append([r["date"], int(r.get("nmValue") or 0), int(r.get("ptValue") or 0)])
+    # Nguồn chính chỉ có chỉ số từ 24/08/2017; phần trước đó lấy từ static/index_pre2017.json.
+    with open(os.path.join(ROOT, "static", "index_pre2017.json"), encoding="utf-8") as f:
+        for c, old in json.load(f).items():
+            if idx.get(c):
+                idx[c] = [r + [0] for r in old if r[0] < idx[c][0][0]] + idx[c]
     return {"idx": idx, "br": {c: v[-260:] for c, v in br.items()}, "val": val[-260:]}
 
 

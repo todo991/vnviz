@@ -32,6 +32,37 @@ class Columnar(unittest.TestCase):
         self.assertEqual([r[0] for r in history.merge(a, b)], ["2013-01-02", "2013-01-03"])
         self.assertEqual(history.merge(a, b)[1][1], 9)  # bản sau thắng
 
+    def test_low_price_keeps_precision(self):
+        e = history.encode([["2005-01-04", .0305, .0312, .03, .0308, 5, 0]])
+        self.assertEqual(e["q"], 10000)
+        self.assertEqual(history.decode(e)[0][1:5], [.0305, .0312, .03, .0308])
+
+    def test_pack_roundtrip(self):
+        g = {"AAA": history.encode(self.ROWS), "ABC": history.encode([["2005-01-04", .5, .6, .4, .55, 987654321, -3e9], ["2005-01-05", .5, .5, .5, .5, 0, 0]])}
+        self.assertEqual(history.unpack(*history.pack(g)), g)
+
+
+class Adjusted(unittest.TestCase):
+    """Bộ đệm lưu lúc chưa chia tách; sau đó mã chia 2:1 ngày 12/01 nên giá điều chỉnh cũ phải giảm một nửa."""
+    def rows(self):
+        mk = lambda d, c, a: {"date": d, "close": c, "adOpen": a, "adHigh": a, "adLow": a, "adClose": a}
+        return [mk("2020-01-02", 10, 8), mk("2026-01-05", 20, 20), mk("2026-01-06", 22, 22), mk("2026-01-12", 11, 11)]
+    STEPS = [["2026-01-11", 2.0], ["2026-12-22", 1.0]]
+
+    def test_drift_and_rescale(self):
+        r = self.rows()
+        k = history.drift(r[:3], self.STEPS, "2026-01-01")
+        self.assertAlmostEqual(k, .5)
+        history.rescale(r, self.STEPS, "2026-01-01", k)
+        self.assertEqual([x["adClose"] for x in r], [4, 10, 11, 11])
+        self.assertAlmostEqual(history.drift(r[:3], self.STEPS, "2026-01-01"), 1)
+
+    def test_splice_scales_to_anchor_and_never_overlaps(self):
+        rows = [{"date": "2013-01-02", "close": 20, "adClose": 5}, {"date": "2013-01-03", "close": 22, "adClose": 5.5}]
+        old = [["2012-12-27", 16, 18, 16, 18, 100, 0], ["2012-12-28", 18, 20, 18, 20, 100, 0], ["2013-01-02", 20, 20, 20, 20, 9, 0]]
+        self.assertEqual(history.splice(rows, old, "2013-01-02"), [["2012-12-27", 4, 4.5, 4, 4.5, 100, 0], ["2012-12-28", 4.5, 5, 4.5, 5, 100, 0]])
+        self.assertEqual(history.splice(rows, old, "2013-02-01"), [])   # không có ngày neo thì không nối
+
 
 if __name__ == "__main__":
     unittest.main()
