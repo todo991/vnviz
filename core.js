@@ -66,7 +66,8 @@ const loadFull = c => full[c] ??= getJson('data/full/' + c.slice(0, 2) + '.json'
 const loadFlow = () => getJson('data/flow.json', {});
 const loadIdx = () => loadFlow().then(f => f.idx && f.idx.VNINDEX ? f.idx.VNINDEX.map(r => [r[0], r[4]]) : (M.indices.VNINDEX || {}).hist || [])
   .catch(() => (M.indices.VNINDEX || {}).hist || []);
-const loadHolders = c => getJson('data/holders/' + c[0] + '.json', {});
+// Cổ đông nằm trong data/info; chỉ đọc data/holders khi chưa chạy fetch_more.py.
+const loadHolders = c => loadInfo(c).then(o => Object.keys(o).length ? {[c]: o.h || []} : getJson('data/holders/' + c[0] + '.json', {}));
 const loadEvents = () => getJson('data/events.json', []);
 const loadFin = c => getJson('data/fin/' + c[0] + '.json', {}).then(o => o[c] || null);
 const loadInfo = c => getJson('data/info/' + c[0] + '.json', {}).then(o => o[c] || {});

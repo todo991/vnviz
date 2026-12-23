@@ -36,7 +36,7 @@ def read(p):
 def bundle():
     # File nào chưa có (ví dụ chưa chạy fetch_more.py) thì bỏ qua: trang tự hiện "chưa có dữ liệu".
     paths = [f"data/{n}.json" for n in ("market", "events", "flow", "news", "insider")]
-    for d in ("hist", "holders", "fin", "info", "tin"):
+    for d in ("hist", "fin", "info", "tin") if glob.glob(os.path.join(ROOT, "data", "info", "*.json")) else ("hist", "holders"):
         paths += sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "data", d, "*.json")))
     data = {p: read(p) for p in paths if os.path.exists(os.path.join(ROOT, p))}
     for p in data:

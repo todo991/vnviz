@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Thu thập phần "doanh nghiệp và thị trường" cho VNViz, chạy sau fetch.py:
   data/fin/<A-Z>.json    báo cáo tài chính quý và năm (tỷ đồng)
-  data/info/<A-Z>.json   hồ sơ, khuyến nghị, cổ tức, tự doanh, P/E và P/B theo tháng
+  data/info/<A-Z>.json   hồ sơ, khuyến nghị, cổ tức, tự doanh, P/E và P/B theo tháng, cổ đông
   data/tin/<A-Z>.json    tin và công bố thông tin theo mã
   data/news.json         tin mới của toàn thị trường
   data/insider.json      giao dịch nội bộ và cổ đông lớn
@@ -13,7 +13,7 @@ Mỗi phần tự lưu bản tốt gần nhất ở data/raw/more/; nguồn lỗ
 Chạy:  python3 fetch_more.py            (tất cả)
        python3 fetch_more.py fin news   (chỉ vài phần, để thử)
 """
-import calendar, datetime as dt, gzip, json, os, sys, time, traceback
+import calendar, datetime as dt, glob, gzip, json, os, sys, time, traceback
 from concurrent.futures import ThreadPoolExecutor
 
 import fund
@@ -301,6 +301,10 @@ def main(only=None):
         dates = [r[0] for r in (index or {}).get("idx", {}).get("VNINDEX", []) if r[0] <= as_of]
         val = section("valuation", lambda: get_valuation(month_ends(dates))) or {} if dates else {}
         sessions = sorted({r[0] for v in prop.values() for r in v if r[0] <= as_of})
+        holders = {}
+        for p in glob.glob(os.path.join(OUT, "holders", "*.json")):
+            with open(p, encoding="utf-8") as f:
+                holders.update(json.load(f))
         info = {}
         for c, s in stocks.items():
             o = {"p": prof.get(c)}
@@ -324,6 +328,7 @@ def main(only=None):
                     x = fund.percentile([r[i] for r in v[-61:] if r[i] and r[i] > 0], s.get("pe" if i == 1 else "pb"))
                     if x is not None and (s.get("pe" if i == 1 else "pb") or 0) > 0:
                         s[k] = x
+            o["h"] = holders.get(c)
             o = {k: v for k, v in o.items() if v}
             if o:
                 info[c] = o
