@@ -212,7 +212,6 @@ function drawBubble(cv, list, bx, by) {
   g.fillText(BXAX[bx] + ' →', L + PW / 2, H - 9);
   g.strokeStyle = ink; g.beginPath(); g.moveTo(L, Math.round(Y(0)) + .5); g.lineTo(L + PW, Math.round(Y(0)) + .5); g.stroke();
   const med = VL.median(xs); g.setLineDash([4, 4]); g.beginPath(); g.moveTo(Math.round(X(med)) + .5, T); g.lineTo(Math.round(X(med)) + .5, T + PH); g.stroke(); g.setLineDash([]);
-  g.textAlign = 'left'; g.fillText('Trung vị ' + n1.format(med), X(med) + 4, T + 8);
   g.save(); g.translate(14, T + PH / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText(/^perf|pct/.test(by) ? 'Hiệu suất ' + BYAX[by] : BYAX[by], 0, 0); g.restore();
   const mx = Math.max(...pts.map(s => s.mc)), rr = s => 2.5 + Math.sqrt(s.mc / mx) * Math.min(34, W / 30);
   const hits = pts.map(s => [X(s[bx]), Y(s[by]), rr(s), s]).sort((a, b) => b[2] - a[2]);
@@ -222,10 +221,15 @@ function drawBubble(cv, list, bx, by) {
   const used = [];
   for (const [x, y, r, s] of hits.slice(0, 40)) {
     if (r < 7) continue;
-    const w = g.measureText(s.c).width + 4, bx = [x - w / 2, y - r - 14, w, 13];
-    if (bx[1] < T || used.some(u => bx[0] < u[0] + u[2] && u[0] < bx[0] + bx[2] && bx[1] < u[1] + u[3] && u[1] < bx[1] + bx[3])) continue;
-    used.push(bx); g.fillText(s.c, x, y - r - 7);
+    // tên nằm trong bong bóng nếu đủ rộng, không thì phía trên, sát mép trên thì phía dưới
+    const w = g.measureText(s.c).width + 4, inside = r > w / 2 + 3, ty = inside ? y : y - r - 14 < T ? y + r + 8 : y - r - 7, bx = [x - w / 2, ty - 7, w, 13];
+    if (used.some(u => bx[0] < u[0] + u[2] && u[0] < bx[0] + bx[2] && bx[1] < u[1] + u[3] && u[1] < bx[1] + bx[3])) continue;
+    used.push(bx);
+    if (inside) g.fillStyle = '#fff'; else { g.fillStyle = fg; g.strokeStyle = col('mapbg'); g.lineWidth = 3; g.lineJoin = 'round'; g.strokeText(s.c, x, ty); }
+    g.fillText(s.c, x, ty);
   }
+  const mt = 'Trung vị ' + n1.format(med); g.font = '12px "Be Vietnam Pro",sans-serif'; g.textAlign = 'left'; g.lineWidth = 4; g.strokeStyle = col('mapbg'); g.fillStyle = ink;
+  g.strokeText(mt, X(med) + 4, T + PH - 8); g.fillText(mt, X(med) + 4, T + PH - 8);
   cv._find = (x, y) => { let best = null, bd = 1e9; for (const h of hits) { const d = Math.hypot(h[0] - x, h[1] - y) - h[2]; if (d < bd) { bd = d; best = h; } } return best && bd < 14 ? [0, 0, 0, 0, best[3]] : null; };
 }
 
