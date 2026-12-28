@@ -1,4 +1,4 @@
-== metrics VCB: 383 mã có tên; mã thuyết minh: 219
+== metrics VCB: 384 mã có tên; mã thuyết minh: 219
 Mã chọn theo tên: {"casa": "nob66", "loan_g1": "nob40", "loan_g2": "nob41", "loan_g3": "nob42", "loan_g4": "nob43", "loan_g5": "nob44"}
 == NOTE VCB: 43 dòng; quý mới nhất 2026-Q3; khoá đầu: ['createDate', 'lengthReport', 'nob1', 'nob10', 'nob100', 'nob101', 'nob102', 'nob103', 'nob104', 'nob105', 'nob106', 'nob107']
 Tiêu đề dòng: {"organCode": "VCB", "ticker": "VCB", "createDate": "2026-10-30T15:59:57.023", "updateDate": "2026-11-05T10:33:56.483", "yearReport": 2026, "lengthReport": 3, "publicDate": "2026-10-30T00:00:00"}
