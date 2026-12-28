@@ -102,6 +102,14 @@ class T(unittest.TestCase):
         self.assertNotIn("HNX30", body)
         self.assertNotIn("chuyển sang HOSE", body)
 
+    def test_flat_zero_volume_index_is_stale(self):
+        db.upsert(self.con, "fact_index_daily", [
+            vnd.map_index({"code": "HNX", "date": "2026-12-08", "close": 230, "pctChange": 0.1, "accumulatedVol": 4e7, "accumulatedVal": 1e12}),
+            vnd.map_index({"code": "HNX", "date": "2026-12-10", "close": 230, "pctChange": 0, "accumulatedVol": 0.0, "accumulatedVal": 0.0}),
+        ], "test")
+        D, body, _ = report.build(self.con)
+        self.assertIn("HNX (phiên 08/12/2026)", body)
+
     def test_hose_merge_note(self):
         d = "2026-12-28"
         db.upsert(self.con, "fact_index_daily", [vnd.map_index({"code": "VNINDEX", "date": d, "close": 1700, "pctChange": 0.3,

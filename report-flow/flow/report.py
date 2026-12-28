@@ -132,7 +132,9 @@ def build(con):
     # ===== 1. Thị trường =====
     rows = []
     for code in ("VNINDEX", "VN30", "HNX", "HNX30", "UPCOM"):
-        hist = q(con, "SELECT * FROM fact_index_daily WHERE index_code=? AND trade_date<=? ORDER BY trade_date", code, D)
+        # Bỏ phiên khối lượng 0 (HNX, HNX30 phẳng từ 24/12/2026 sau khi cổ phiếu chuyển sang HOSE).
+        hist = q(con, "SELECT * FROM fact_index_daily WHERE index_code=? AND trade_date<=? "
+                      "AND (volume IS NULL OR volume<>0) ORDER BY trade_date", code, D)
         if not hist:
             continue
         last = hist[-1]
