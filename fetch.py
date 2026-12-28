@@ -204,7 +204,9 @@ def index_history(days):
     empty = signals.untraded_dates(rows, vol="accumulatedVol")
     out = {}
     for r in sorted(rows, key=lambda r: r["date"]):
-        if r["date"] not in empty:
+        # Chỉ số không có phiên (khối lượng 0) trong ngày các chỉ số khác vẫn giao dịch: bỏ, để thẻ chỉ số
+        # biết số đã cũ. VNDirect trả HNX, HNX30 phẳng với khối lượng 0 từ 24/12/2026 (cổ phiếu chuyển sang HOSE).
+        if r["date"] not in empty and r.get("accumulatedVol") != 0:
             out.setdefault(r["code"], []).append(r)
     return out
 

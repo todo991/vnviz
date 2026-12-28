@@ -45,3 +45,18 @@ class KeepRecent(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IndexZeroVolume(unittest.TestCase):
+    def test_flat_hnx_rows_dropped(self):
+        rows = [
+            {"code": "VNINDEX", "date": "2026-12-23", "accumulatedVol": 5e8, "close": 1605},
+            {"code": "HNX", "date": "2026-12-23", "accumulatedVol": 4e7, "close": 245.72},
+            {"code": "VNINDEX", "date": "2026-12-24", "accumulatedVol": 6e8, "close": 1571},
+            {"code": "HNX", "date": "2026-12-24", "accumulatedVol": 0.0, "close": 245.72},
+            {"code": "VNINDEX", "date": "2026-12-29", "accumulatedVol": 0.0, "close": 1573},  # trước giờ mở cửa
+        ]
+        with mock.patch.object(fetch, "get", return_value={"data": rows}):
+            out = fetch.index_history(30)
+        self.assertEqual([r["date"] for r in out["HNX"]], ["2026-12-23"])
+        self.assertEqual([r["date"] for r in out["VNINDEX"]], ["2026-12-23", "2026-12-24"])
