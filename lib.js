@@ -101,6 +101,17 @@
     }
     return out;
   }
+  // Lịch sử dài cũ hơn lịch sử 1 năm (ví dụ bản lưu chưa đăng lại): nối các phiên mới vào.
+  // Mã có cổ tức/chia tách ở giữa thì quy phần cũ về mức giá điều chỉnh mới. Cả hai: [[d,o,h,l,c,v,fnet], ...] tăng dần.
+  function extend(full, recent) {
+    if (!recent.length) return full;
+    if (!full.length) return recent;
+    if (full[full.length - 1][0] >= recent[recent.length - 1][0]) return full;
+    const old = new Map(full.map(r => [r[0], r[4]])), both = recent.filter(r => old.get(r[0]) > 0 && r[4] > 0).slice(0, 20);
+    if (!both.length) return full;
+    let k = median(both.map(r => r[4] / old.get(r[0]))); if (Math.abs(k - 1) < .003) k = 1;
+    return full.filter(r => r[0] < recent[0][0]).map(r => [r[0], r[1] * k, r[2] * k, r[3] * k, r[4] * k, r[5], r[6]]).concat(recent);
+  }
   // Trạng thái số liệu một chỉ số so với phiên mới nhất của thị trường.
   // 'live': cùng phiên; 'stale': chậm 1-10 ngày (ví dụ HNX-Index khi cổ phiếu tạm ngừng 24-25/12/2026);
   // 'off': chậm hơn 10 ngày, chỉ số đã ngừng tính (HNX-Index, HNX30 từ 28/12/2026). Không có ngày thì coi là 'live'.
@@ -109,5 +120,5 @@
     const gap = (Date.parse(asOf + 'T00:00:00Z') - Date.parse(date + 'T00:00:00Z')) / 864e5;
     return gap > maxDays ? 'off' : 'stale';
   }
-  return {sma, ema, rsi, macd, bollinger, resample, median, sectorStats, quantile, normalize, decodeFull, idxState};
+  return {sma, ema, rsi, macd, bollinger, resample, median, sectorStats, quantile, normalize, decodeFull, extend, idxState};
 });

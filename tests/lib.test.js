@@ -94,3 +94,14 @@ test('idxState: cùng phiên, chậm vài ngày, đã ngừng tính', () => {
   assert.equal(L.idxState('2026-12-23', '2026-12-25'), 'stale');       // HNX-Index lúc tạm ngừng 24-25/12
   assert.equal(L.idxState('2026-12-23', '2027-01-05'), 'off');         // HNX-Index sau khi ngừng tính từ 28/12
 });
+
+test('extend: nối phiên mới, quy phần cũ về mức điều chỉnh mới', () => {
+  const r = (d, p) => [d, p, p, p, p, 100, 0];
+  const full = [r('2026-01-02', 10), r('2026-01-05', 12), r('2026-01-06', 14)];
+  assert.deepEqual(L.extend(full, [r('2026-01-05', 12), r('2026-01-06', 14), r('2026-01-07', 15)]).map(x => x[4]), [10, 12, 14, 15]);
+  // thưởng 1:1 ngày 07/01: phần cũ giảm một nửa, không gãy
+  assert.deepEqual(L.extend(full, [r('2026-01-05', 6), r('2026-01-06', 7), r('2026-01-07', 7.5)]).map(x => x[4]), [5, 6, 7, 7.5]);
+  assert.equal(L.extend(full, [r('2026-01-06', 14)]), full);          // đã mới nhất
+  assert.equal(L.extend(full, [r('2026-02-02', 9)]), full);           // không có phiên trùng thì không nối bừa
+  assert.deepEqual(L.extend([], [r('2026-01-07', 1)]).length, 1);
+});

@@ -62,6 +62,7 @@ const full = {};
 // Lịch sử đầy đủ (sớm nhất từ 2000) của một mã; nếu thiếu file thì dùng bản 1 năm.
 const loadFull = c => full[c] ??= getJson('data/full/' + c.slice(0, 2) + '.json')
   .then(g => { if (!g[c]) throw new Error('thiếu ' + c); return VL.decodeFull(g[c]); })
+  .then(rows => rows.length && rows[rows.length - 1][0] >= M.asOf ? rows : loadHist(c).then(h => VL.extend(rows, h[c] || []), () => rows))
   .catch(() => { delete full[c]; return loadHist(c).then(h => h[c] || []); });
 const loadFlow = () => getJson('data/flow.json', {});
 const loadIdx = () => loadFlow().then(f => f.idx && f.idx.VNINDEX ? f.idx.VNINDEX.map(r => [r[0], r[4]]) : (M.indices.VNINDEX || {}).hist || [])

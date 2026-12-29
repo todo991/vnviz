@@ -30,6 +30,41 @@ class ForeignSummary(unittest.TestCase):
         self.assertIsNone(signals.foreign_summary([frow("2026-11-01", 0, cur=0, tot=0)])["room"])
 
 
+
+class Reprice(unittest.TestCase):
+    ROWS = [{"date": "2026-12-25", "close": 41.0}, {"date": "2026-12-28", "close": 42.85}, {"date": "2026-12-29", "close": 44.5}]
+    RT = {"mc": 42850.0 * 1e6, "sh": 1e6, "pe": 8.0, "pb": 1.4, "dy": .02, "eps": 5000}
+
+    def test_uses_latest_close(self):
+        r = signals.reprice(self.RT, self.ROWS, [])
+        self.assertAlmostEqual(r["mc"], 44500e6)
+        self.assertAlmostEqual(r["pe"], 8 * 44.5 / 42.85)
+        self.assertAlmostEqual(r["dy"], .02 * 42.85 / 44.5)
+        self.assertEqual(r["eps"], 5000)
+
+    def test_already_current_or_unknown_is_untouched(self):
+        now = dict(self.RT, mc=44500.0 * 1e6)
+        self.assertEqual(signals.reprice(now, self.ROWS, []), now)
+        odd = dict(self.RT, mc=99000.0 * 1e6)
+        self.assertEqual(signals.reprice(odd, self.ROWS, []), odd)
+        self.assertEqual(signals.reprice({"pe": 5}, self.ROWS, []), {"pe": 5})
+
+    def test_upcom_average_price(self):
+        self.assertAlmostEqual(signals.reprice(dict(self.RT, mc=43111.0 * 1e6), self.ROWS, [])["mc"], 44500e6)
+
+    def test_recent_split_with_unknown_basis_is_untouched(self):
+        rt = dict(self.RT, mc=43111.0 * 1e6)
+        self.assertEqual(signals.reprice(rt, self.ROWS, [{"d": "2026-12-29", "type": "KINDDIV", "value": 10.0}]), rt)
+
+    def test_bonus_shares_raise_share_count_cash_does_not(self):
+        rows = self.ROWS[:2] + [{"date": "2026-12-29", "close": 21.425}]
+        ev = [{"d": "2026-12-29", "type": "KINDDIV", "value": 100.0}, {"d": "2026-12-29", "type": "DIVIDEND", "value": 500.0}, {"d": "2026-12-30", "type": "STOCKDIV", "value": 30.0}]
+        r = signals.reprice(self.RT, rows, ev)
+        self.assertAlmostEqual(r["mc"], self.RT["mc"])
+        self.assertAlmostEqual(r["sh"], 2e6)
+        self.assertAlmostEqual(r["pe"], 8)
+
+
 if __name__ == "__main__":
     unittest.main()
 

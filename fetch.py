@@ -309,9 +309,10 @@ def fetch_holders():
     print(f"   cổ đông của {len(by)} mã")
 
 
-def extras():
-    print("Sự kiện quyền…")
-    fetch_events()
+def extras(events=True):
+    if events:
+        print("Sự kiện quyền…")
+        fetch_events()
     print("Cổ đông lớn…")
     fetch_holders()
 
@@ -339,13 +340,21 @@ def main():
     # khối ngoại cũng có sẵn dòng 0 của phiên chưa diễn ra
     fh = {c: [r for r in v if r["tradingDate"] <= as_of] for c, v in fh.items()}
     fh = {c: v for c, v in fh.items() if v}
+    evs = {}
+    try:
+        fetch_events()
+        with open(os.path.join(OUT, "events.json"), encoding="utf-8") as f:
+            for e in json.load(f):
+                evs.setdefault(e["c"], []).append(e)
+    except Exception as e:  # noqa: BLE001
+        print(f"   chưa có sự kiện quyền ({e}); vốn hoá của mã chia cổ phiếu hôm nay có thể lệch tới phiên sau", file=sys.stderr)
     stocks, hfiles = [], {}
     for s in lst:
         c = s["code"]
         h = hist.get(c, [])
         last = h[-1] if h else {}
         fresh = last.get("date") == as_of
-        rt = rat.get(c, {})
+        rt = signals.reprice(rat.get(c, {}), h, evs.get(c, [])) if fresh else rat.get(c, {})
         row = {"c": c, "ex": s["floor"], "n": (s.get("shortName") or "").strip(),
                "nm": (s.get("companyName") or "").strip(),
                "idx": s.get("indexCode") or None, "ld": s.get("listedDate") or None,
@@ -403,4 +412,4 @@ if __name__ == "__main__":
         extras()
     else:
         main()
-        extras()
+        extras(events=not os.path.exists(os.path.join(OUT, "events.json")))

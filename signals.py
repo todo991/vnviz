@@ -154,6 +154,38 @@ def detect(rows):
     return out
 
 
+def reprice(rt, rows, events):
+    """Nguồn chỉ tính lại vốn hoá, P/E, P/B, P/S, tỷ suất cổ tức vào ban đêm, nên buổi tối chúng còn theo giá phiên trước.
+    Tính lại theo giá đóng cửa phiên mới nhất (với UPCoM, nguồn còn dùng giá bình quân thay cho giá đóng cửa).
+    Cổ tức cổ phiếu và cổ phiếu thưởng làm tăng số cổ phiếu ngay đêm chốt quyền: mã vừa có sự kiện đó thì phải biết chắc
+    nguồn đang tính theo phiên nào (vốn hoá / số cổ phiếu trùng giá đóng cửa phiên đó), không chắc thì để nguyên.
+    rt: chỉ số theo đơn vị gốc; rows: giá tăng dần theo ngày; events: sự kiện của mã (như data/events.json)."""
+    px = [(r["date"], r["close"] * 1000) for r in rows if r.get("close")][-7:]
+    if not px or not rt.get("mc") or not rt.get("sh"):
+        return rt
+    (today, p), src, grow = px[-1], rt["mc"] / rt["sh"], 1.0
+    split = [e for e in events if e["type"] in ("STOCKDIV", "KINDDIV") and e.get("value") and px[0][0] < e["d"] <= today]
+    if split:
+        day = next((d for d, q in reversed(px) if abs(q / src - 1) < .0015), None)
+        if day is None:
+            return rt
+        for e in split:
+            if e["d"] > day:
+                grow *= 1 + e["value"] / 100
+    elif not .5 < p / src < 2:
+        return rt
+    if grow == 1 and abs(p / src - 1) < .0005:
+        return rt
+    out = dict(rt, sh=rt["sh"] * grow, mc=p * rt["sh"] * grow)
+    k = out["mc"] / rt["mc"]
+    for f in ("pe", "pb", "ps"):
+        if out.get(f) is not None:
+            out[f] *= k
+    if out.get("dy") is not None:
+        out["dy"] /= k
+    return out
+
+
 EVENT_LABELS = {"DIVIDEND": "Cổ tức tiền mặt", "STOCKDIV": "Cổ tức cổ phiếu", "KINDDIV": "Cổ phiếu thưởng",
                 "ISSUE": "Phát hành thêm", "MEETING": "Họp ĐHCĐ", "meetingRight": "Chốt quyền ĐHCĐ"}
 
