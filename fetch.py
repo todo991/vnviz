@@ -9,6 +9,7 @@ Chỉ dùng thư viện chuẩn của Python.
 """
 import json, os, sys, time, math, datetime as dt, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
+import history as lib_history
 import signals
 
 BASE = "https://api-finfo.vndirect.com.vn/v4"
@@ -176,6 +177,7 @@ def history(days):
             by.setdefault(r["code"], []).append(r)
     for v in by.values():
         v.sort(key=lambda r: r["date"])
+        lib_history.to_last_close(v)
     return by
 
 

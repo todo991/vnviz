@@ -109,6 +109,26 @@ def factor(steps, day):
     return next((v for d, v in steps or [] if day <= d), 1.0)
 
 
+def to_last_close(rows):
+    """Đưa giá điều chỉnh về mức của phiên mới nhất trong `rows` (tăng dần theo ngày).
+    Tối trước ngày giao dịch không hưởng quyền, nguồn đã trừ sẵn cổ tức của ngày hôm sau vào giá điều chỉnh,
+    nên giá trên biểu đồ thấp hơn giá đóng cửa thật của chính phiên đó."""
+    last = next((r for r in reversed(rows) if r.get("close") and r.get("adClose")), None)
+    k = last["close"] / last["adClose"] if last else 1.0
+    if abs(k - 1) > .0005:
+        for r in rows:
+            for f in AD:
+                if r.get(f):
+                    r[f] = round(r[f] * k, 4)
+    return k
+
+
+def uneven(rows, steps, since):
+    """Có phiên nào kể từ `since` mà giá điều chỉnh không đúng mức hiện hành không."""
+    return any(abs(r["close"] / r["adClose"] / factor(steps, r["date"]) - 1) > max(.006, .01 / r["adClose"])
+               for r in rows if r["date"] >= since and r.get("close") and r.get("adClose"))
+
+
 def drift(rows, steps, since):
     """Giá điều chỉnh đã lưu lệch bao nhiêu lần so với hiện hành (1.0 = đúng). Đo ở 20 phiên cũ nhất kể từ `since`,
     vì sự kiện mới làm thay đổi mọi phiên trước nó."""

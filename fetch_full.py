@@ -99,6 +99,9 @@ def refresh_adjusted(by, steps, today, fetch):
     for code, rows in by.items():
         k = history.drift(rows, steps.get(code), since)
         if abs(k - 1) <= .005:
+            # Tháng cũ đúng nhưng tháng hiện tại có thể đã bị nguồn trừ trước cổ tức của ngày mai.
+            if history.uneven(rows, steps.get(code), since):
+                history.rescale(rows, steps.get(code), since, 1.0)
             continue
         off[code] = round(k, 4)
         if online:
@@ -112,7 +115,7 @@ def refresh_adjusted(by, steps, today, fetch):
             except Exception as e:  # noqa: BLE001
                 online = False
                 print(f"   không tải lại được {code} ({e}); quy đổi bằng hệ số", file=sys.stderr)
-        if abs(k - 1) > .005:
+        if abs(k - 1) > .005 or history.uneven(by[code], steps.get(code), since):
             history.rescale(by[code], steps.get(code), since, k)
     return off
 

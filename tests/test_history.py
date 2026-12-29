@@ -1,5 +1,7 @@
 import os, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+import fetch
+import fetch_full
 import history
 
 
@@ -56,6 +58,28 @@ class Adjusted(unittest.TestCase):
         history.rescale(r, self.STEPS, "2026-01-01", k)
         self.assertEqual([x["adClose"] for x in r], [4, 10, 11, 11])
         self.assertAlmostEqual(history.drift(r[:3], self.STEPS, "2026-01-01"), 1)
+
+    def eve(self):
+        """Tối 28/12: mã trả 1.000 đ ngày 29/12, nguồn đã trừ sẵn (10 -> 9) ở mọi phiên tải mới."""
+        mk = lambda d, c, a: {"date": d, "close": c, "adOpen": a, "adHigh": a, "adLow": a, "adClose": a}
+        return [mk("2026-11-30", 20, 18), mk("2026-12-25", 21, 18.9), mk("2026-12-28", 10, 9)]
+
+    def test_eve_of_ex_date_matches_real_close(self):
+        r = self.eve()
+        self.assertAlmostEqual(history.to_last_close(r), 10 / 9)
+        self.assertEqual([x["adClose"] for x in r], [20, 21, 10])
+        self.assertEqual(fetch.adjust_steps({"X": r}), {})
+        self.assertEqual(history.to_last_close(r), 1)
+
+    def test_eve_of_ex_date_no_false_gap_in_full_history(self):
+        import datetime as dt
+        r = self.eve()
+        r[0]["adClose"] = r[0]["adOpen"] = r[0]["adHigh"] = r[0]["adLow"] = 20   # tháng cũ lưu đệm từ trước, chưa bị trừ
+        r = [dict(r[0], date=f"2026-10-{d:02d}") for d in range(1, 26)] + r
+        def fetch_code(c):
+            raise AssertionError("tháng cũ đúng thì không cần tải lại")
+        self.assertEqual(fetch_full.refresh_adjusted({"X": r}, {}, dt.date(2026, 12, 28), fetch_code), {})
+        self.assertEqual([x["adClose"] for x in r[-3:]], [20, 21, 10])
 
     def test_splice_scales_to_anchor_and_never_overlaps(self):
         rows = [{"date": "2013-01-02", "close": 20, "adClose": 5}, {"date": "2013-01-03", "close": 22, "adClose": 5.5}]
